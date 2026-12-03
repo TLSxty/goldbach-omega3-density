@@ -4,6 +4,18 @@
 > Everything that *is* proved here is elementary and was checked pointwise by brute
 > force. The one step that would turn the reduction into a theorem is **not** proved.
 
+> **Update (2026-12-03): the reduction has been closed to a single statement.**
+> The target `T_N/|C_N| ≤ 0.30` now reduces to `P₃ = 0.144657` plus **one** unproven
+> lemma (H) on the distribution of `Ω_z = 3` integers in arithmetic progressions to
+> `z`-smooth moduli `d ≤ √N`. Everything else — the exact Möbius main term `N₃V₁`,
+> the `d > √N` tail (Dickman, elementary), the Buchstab volume asymptotics `J_k`
+> (with `J₂ = ln 4` exact), and the fundamental lemma for `|C_N|` — is unconditional.
+> Numerically (H) holds with **324× headroom**. See `docs/13-归约主链-*.md`.
+>
+> The earlier `d̃_S`-ledger result (L) below is **still valid and still unconditional**;
+> it is simply weaker (`0.1589 / 0.1754 / 0.1767` versus the threshold `0.30`) and has
+> been superseded as the main line of attack.
+
 ---
 
 ## 1. What is claimed
