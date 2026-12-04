@@ -24,11 +24,23 @@
 >   Fouvry–Tenenbaum Lemma 4.10 — and [`docs/30`](docs/30-有效化的可行性.md) shows that
 >   each of the six existing substitutes fails on our parameters for a precise,
 >   checkable reason.
+>
+>   [`docs/31`](docs/31-有效化-链条闭合.md) takes that lemma apart into four pieces and
+>   settles three of them: the small-modulus range goes through Khale's explicit
+>   Vinogradov–Korobov zero-free region, the large-modulus range was already explicit
+>   via Brun–Titchmarsh, and the one possible Siegel-zero modulus is subtracted by
+>   Johnston's alternating sum at a cost of `R ≤ 1.707` against an allowance of `2.075`.
+>   **What is left is exactly one thing: an effective version of the BFI dispersion
+>   argument.** If that is supplied, the theorem becomes explicit with
+>   `N₀ = exp(5.09·10^5) ≈ 10^{2.21·10^5}` (the threshold is dominated by the
+>   Vinogradov–Korobov input, not by the sieve: the sieve side is already fine from
+>   `log N ≥ 167`). Note that Khale's region still permits one real zero, so even that
+>   number carries the "no Siegel zero for a finite set of moduli" hypothesis.
 > * **Authorship:** written by an AI agent under human direction; see
 >   [Authorship](#authorship-a-humanai-collaboration-stated-plainly) below.
 >
 > Theorem and proof: `docs/24-PROOF-final-v4.md`. Appendices: `docs/25`, `docs/26`, `docs/27`.
-> `N₀` discussion: `docs/29`, `docs/30`.
+> `N₀` discussion: `docs/29`, `docs/30`, `docs/31`.
 
 ---
 
