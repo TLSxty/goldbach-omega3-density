@@ -19,24 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-=======================================================================
-SCOPE — READ THIS BEFORE REUSING
-=======================================================================
-
-This repository is dual-licensed. The MIT text above covers the *code*:
-
-  * scripts/           all Python
-  * lean/              all Lean 4 sources and Lake configuration
-
-The *prose* is licensed under Creative Commons Attribution 4.0
-International (CC BY 4.0), full legal code in LICENSE-CC-BY-4.0:
-
-  * README.md
-  * NOTICE.md
-  * FORMALIZATION.md
-  * docs/              every document in the documentation package
-
-In both cases attribution is required. A convenient citation is in the
-"Citation" section of README.md. If you reuse the mathematical argument,
-please cite it as a paper draft and note that it is unrefereed.

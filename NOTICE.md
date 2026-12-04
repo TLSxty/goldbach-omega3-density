@@ -46,8 +46,9 @@ reduces to one published theorem plus three elementary lemmas.
 * **Prose** — `docs/`, `README.md`, `NOTICE.md`, `FORMALIZATION.md` — is under
   **CC BY 4.0** (`LICENSE-CC-BY-4.0`).
 
-Attribution in both cases may be satisfied by the citation given in `README.md` and
-`CITATION.cff`. When reusing the argument, please carry its unrefereed status with it.
+`LICENSING.md` is the per-path map. Attribution in both cases may be satisfied by the
+citation given in `README.md` and `CITATION.cff`. When reusing the argument, please carry
+its unrefereed status with it.
 
 ## What is original here (in the search that was performed — not a claim of priority)
 

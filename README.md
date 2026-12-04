@@ -170,8 +170,10 @@ Licensing is split by material type:
 | `scripts/`, `lean/` (code) | **MIT** | Permissive, so the code can be dropped into a proof assistant project or a paper's companion repository without friction |
 | `docs/`, `README.md`, `NOTICE.md`, `FORMALIZATION.md` (prose) | **CC BY 4.0** | Attribution is the point: if this argument is reused, its provenance and its unrefereed status should travel with it |
 
-Attribution in both cases can be satisfied by the citation above. See `LICENSE` for the
-authoritative statement and `LICENSE-CC-BY-4.0` for the full legal code.
+Attribution in both cases can be satisfied by the citation above. [`LICENSING.md`](LICENSING.md)
+is the per-path map, [`LICENSE`](LICENSE) is the MIT text (this is what GitHub's badge
+detects, and it covers only the code), and [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0) is the
+unmodified Creative Commons legal code.
 
 ## Status
 
