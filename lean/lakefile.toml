@@ -1,0 +1,24 @@
+# Minimal Lake config for the machine-checked core of the Goldbach P3 note.
+#
+# This package is deliberately small: it contains ONLY the parts of the argument
+# that were actually formalised (see ../FORMALIZATION.md). The analytic inputs
+# (Siegel–Walsz, Brun–Titchmarsh, Fouvry–Tenenbaum Lemma 4.10, the volume
+# asymptotics) are NOT here — they are stated as hypotheses in `P3/Main.lean`.
+#
+# Mathlib is pinned to the commit of its v4.36.0 release. If you change
+# `lean-toolchain`, change `rev` too, or neither.
+name = "goldbach-p3"
+defaultTargets = ["P3"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The three modules that make up the checked core. `P3/Combined.lean` is a
+# self-contained concatenation of all three (plus `#print axioms`) so it can be
+# checked on its own with `lake env lean P3/Combined.lean`; it is deliberately
+# NOT a member of the library, to avoid compiling everything twice.
+[[lean_lib]]
+name = "P3"
+globs = ["P3.Basic", "P3.Density", "P3.Main"]

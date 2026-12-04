@@ -1,12 +1,21 @@
 # Central rough candidates: at most 20.63 % have a complement with exactly three prime factors
 
 > **Status.** A complete, **unconditional** analytic proof, written as a paper draft.
-> Not peer reviewed, not formalised in Lean. The volume-asymptotic constant is explicit
-> (`C₁ = 16`, Appendix A §A.8) and so is the Fundamental-Lemma error (`η₀ = 3.2·10⁻⁴`,
-> Lemma 9.1), but the implicit constant of the Fouvry–Tenenbaum convolution principle
-> is not, so the statement is "for all sufficiently large even `N`", not numerically quantified.
-> See `docs/24-PROOF-final-v4.md` for the theorem and `docs/25`, `docs/26`, `docs/27`
-> for the three appendices that close it.
+>
+> * **Not peer reviewed**, not submitted, not on arXiv. No qualified human has read it.
+> * **Not fully formalised in Lean.** The arithmetic core *is* machine-checked
+>   (`lean/P3/`: zero `sorry`, axioms `propext / Classical.choice / Quot.sound`); the
+>   analytic inputs are cited, not verified. The split is spelled out in
+>   [`FORMALIZATION.md`](FORMALIZATION.md) — **please read that file before quoting the
+>   word "verified".**
+> * The volume-asymptotic constant is explicit (`C₁ = 16`, Appendix A §A.8) and so is
+>   the Fundamental-Lemma error (`η₀ = 3.2·10⁻⁴`, Lemma 9.1), but the implicit constant
+>   of the Fouvry–Tenenbaum convolution principle is not, so the statement is "for all
+>   sufficiently large even `N`", not numerically quantified.
+> * **Authorship:** written by an AI agent under human direction; see
+>   [Authorship](#authorship-a-humanai-collaboration-stated-plainly) below.
+>
+> Theorem and proof: `docs/24-PROOF-final-v4.md`. Appendices: `docs/25`, `docs/26`, `docs/27`.
 
 ---
 
@@ -73,7 +82,7 @@ distribution level of `τ₃`, or the `x^{2/7}` threshold of Fouvry–Tenenbaum 
 
 ## What was ruled out along the way
 
-`docs/07`, `docs/19`–`docs/23`, `docs/28` record the dead ends, so they need not be
+`docs/06`, `docs/07`, `docs/14`–`docs/23` record the dead ends, so they need not be
 re-derived:
 
 * a `d̃_S`-weight combinatorial ledger (unconditional, but only reaches `0.159`–`0.177`
@@ -127,16 +136,30 @@ All satisfy `|c_k| < 16 = C₁`, and `c₄` is still moving toward `−6.15` —
 ```
 README.md          this file
 NOTICE.md          attribution, references, "not peer reviewed"
+FORMALIZATION.md   what is machine-checked and what is not  ← read this
 docs/24            the main theorem (14 sections, Chinese; mathematics is language-independent)
 docs/25, 26, 27    appendices A (volume asymptotics), B (weighted linear sieve), C (numeric enclosure)
-docs/00 .. 21, 23  the research trail, including every refuted route
-scripts/           171 reproducible scripts; h* are final, g* are exploratory
+docs/00 .. 23      the research trail, including every refuted route
+lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main)
+scripts/           reproducible scripts; h* are final, g* are exploratory
 data/              recorded stdout
 ```
 
 ## Status
 
 Draft, unpublished, not peer reviewed. Compiled `2026-12-04`.
+
+### Machine-checked vs. paper-only
+
+| | |
+|---|---|
+| **Machine-checked (Lean 4.36.0 + Mathlib)** | `Ω ≤ 4`; sieve density `g(p) = 1/(p−1)`; `density_bound` — the 40-line arithmetic implication that turns the sieve bound + Fundamental Lemma + volume asymptotics into `T ≤ (3/10)C` |
+| **Paper only** | Fouvry–Tenenbaum Lemma 4.10; Siegel–Walsz; Brun–Titchmarsh; the volume asymptotics `C₁ = 16`; the weighted linear sieve; the Selberg strengthening; every numerical enclosure |
+
+So: **the theorem is proved on paper, not verified by machine.** What the machine
+checks is the place where a stray factor of 3 or a missed `1/(1−2η₀)` would hide.
+Full detail, including what formalising the rest would cost, is in
+[`FORMALIZATION.md`](FORMALIZATION.md).
 
 **Reference verification (2026-12-04).** Fouvry–Tenenbaum, the only published
 ingredient, is *Trans. Amer. Math. Soc.* **375** (2022), no. 1, 245–299,
@@ -146,3 +169,87 @@ against arXiv v4 (the current version) and is identical to v2: Lemma 4.10 is the
 convolution principle, and its statement contains **no `x^{2/7}` restriction** —
 that threshold appears only in Lemmas 4.7/4.8/4.9, which additionally require the
 sifting condition (4.9) `P⁻(n) > e^{(log₂ n)²}`.
+
+## Authorship: a human–AI collaboration, stated plainly
+
+**This paper was written by an AI agent, working under human direction, in a single
+extended session.** We are stating this prominently and specifically, because the
+usual vague acknowledgement ("the authors thank an AI assistant for helpful
+discussions") would misrepresent what happened here.
+
+### Who did what
+
+| | Human | AI agent |
+|---|---|---|
+| **Role** | Direction, budget, source scepticism | All mathematics, all writing, all code |
+| **Model** | — | **DeepSeek-V4.1-Flash (build 1017)**, reasoning level **max** |
+| **Harness** | — | DeepSeek Harness (DSH), agentic coding environment |
+| **Time** | Continuous supervision over ~2 days | One session, ~10⁸ input tokens |
+
+**The AI did the load-bearing work.** Specifically, the agent:
+
+* found the reduction to a one-dimensional sieve and the **threefold counting** identity
+  `|𝒜_N| = 3N₃` that makes the sieve one-dimensional (§2);
+* discovered that the sieve factor `V₁` **cancels exactly** between numerator and
+  denominator, which is the entire reason the bound reaches `0.206` instead of `0.35`;
+* located **Fouvry–Tenenbaum Lemma 4.10** as the distribution-level input, and verified
+  it against the published version line by line;
+* computed the volume asymptotics, the constant `C₁ = 16`, the strict enclosures
+  `J₃, J₄`, and every number in §10;
+* wrote the Lean formalisation, found and fixed its own errors, and produced the
+  numerical scripts;
+* **found and corrected its own three serious mistakes** — the `O(1/L)` error order
+  (three orders of magnitude wrong), the `𝒟_k` ordering constraint (which had
+  corrupted `J₃` and `J₄`), and the `1_𝒬 ∉ SW(1,K)` misreading.
+
+The human's contribution was two conceptual observations, both of which were decisive
+at the moment they were made:
+
+1. **The threefold counting of §2** — replacing the earlier `c(W) ∈ {1,2}` case analysis
+   by counting each product three times. (Suggested from a non-specialist's intuition
+   about "why not count the factorisations directly"; it took the agent several hours
+   to see that it worked.)
+2. **The `1_𝒬` correction** — the observation that in Fouvry–Tenenbaum the set `𝒬` is
+   the **sums of two squares**, not the primes, so `1_𝒬 ∉ SW(1,K)` says nothing about
+   the prime indicator. This unblocked a bottleneck the agent had declared closed. It
+   is the single most important step in the whole project.
+
+Plus: deciding to abandon the original platform framing, insisting on honest
+bookkeeping of what had been refuted, and paying for the tokens.
+
+> **A note on the platform framing.** This work started life as an attempt at a
+> competitive "lemma-claiming" platform, where the deliverable is a single Lean file
+> and the reward is a leaderboard. That framing was abandoned early, for two reasons:
+> the deliverable here is a paper, not a Lean module; and the platform's incentive
+> structure (claim fast, submit often) is directly opposed to the one that makes an
+> analytic proof work (slow down, write down what you refuted, and check the constants).
+> Nothing in this repository was submitted to, or derived from, that platform's
+> infrastructure; all the numbers come from scripts included in `scripts/`.
+
+### Why we are saying this
+
+Three reasons, in order of importance.
+
+1. **Honesty about provenance.** A reader is entitled to know that no human number
+   theorist checked this. The corrections listed in `NOTICE.md` are exactly the kind of
+   error a referee catches and a lone agent does not; there may well be more.
+2. **Calibration.** Claims about what large language models can and cannot do in
+   mathematics are usually made without a concrete artefact. This is one: a complete
+   unconditional proof draft, with its mistakes documented, its formalised core
+   machine-checked, and its unformalised inputs named. Judge it on its merits.
+3. **It is a data point about a Chinese model.** DeepSeek-V4.1-Flash is a domestic
+   (Chinese) model. That a model of this class produced a publishable-shaped proof
+   draft in analytic number theory — with the human supplying direction and two key
+   insights, and the model supplying everything else — is, we think, worth recording
+   regardless of whether the theorem survives review.
+
+### What this does **not** claim
+
+* It is **not** a claim that the theorem is correct. No referee has seen it.
+* It is **not** a claim that AI "solved Goldbach". It proves a bound on
+  `Ω(N−m) = 3` inside a sifted set; the actual conjecture is about `Ω(N−m) = 1`.
+* It is **not** a claim that the human contribution was small. Insight (2) above is
+  the reason this paper exists at all; without it the project was dead.
+
+If you are a number theorist and you find an error, please open an issue. The
+repository's purpose is to be checked.

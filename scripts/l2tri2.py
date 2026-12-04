@@ -18,7 +18,7 @@ import sys
 from math import isqrt
 import numpy as np
 
-sys.path.insert(0, r"D:\goldbach")
+sys.path.insert(0, r".")
 from l2theta3 import primes_upto  # noqa: E402
 
 

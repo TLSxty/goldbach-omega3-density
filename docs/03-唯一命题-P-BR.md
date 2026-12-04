@@ -2,7 +2,7 @@
 title: 03 唯一命题 P-BR(γ) —— 精确陈述、证明、为什么弱
 tags: [goldbach, P-BR, equidistribution, L2]
 description: 整个 r5 只剩这一个未证命题；本节给出精确定义、定理陈述、证明与四尺度实测
-source: D:\goldbach\pbr_clean.py, pbr_clean2.py, pbr_final.py
+source: pbr_clean.py, pbr_clean2.py, pbr_final.py
 date: 2026-12-03
 type: note
 ---

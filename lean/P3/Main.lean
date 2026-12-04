@@ -1,0 +1,104 @@
+/-
+  **主定理（条件性）** — the paper's Theorem, with the analytic inputs as hypotheses.
+
+  The proof of the paper splits into four parts:
+
+    (i)   **three-fold counting** (§2):   `|𝒜_N| = 3 N₃`,  `T_N = |𝒜_N*| / 3`;
+    (ii)  **one-dimensional sieve** (§6):  `|𝒜_N*| ≤ 3 N₃ V₁ F(5/2)`;
+    (iii) **fundamental lemma** (§9):      `|C_N| = |I_z| V₁ (1 + o(1))`;
+    (iv)  **volume asymptotic** (§3):      `N₃ / |I_z| → P₃ = 0.144655…`.
+
+  (i), (iii) and (iv) are proved in the paper (and partly formalised in
+  `P3.Basic` / `P3.Density`). Part (ii) rests on Fouvry–Tenenbaum Lemma 4.10,
+  which Mathlib does not have. So here (ii) and the `o(1)` of (iii) enter as
+  **hypotheses**, and everything else — including the final numerical comparison —
+  is proved.
+
+  The content of the theorem below is therefore not "the sieve works"; it is
+  **"if the sieve works and the error term is at most 31.2 %, then the density
+  is below 3/10, and the slack is 31.3 %"**. That is the arithmetic the paper
+  is actually asserting, and it is the part a referee would want checked.
+-/
+import Mathlib
+
+namespace GoldbachP3
+
+open Finset
+
+/-! ### The abstract arithmetic core -/
+
+/-- **Density bound.** If
+
+* `Am = 3 T` (each product occurs three times, §2),
+* `Am ≤ 3 (N₃ V₁ F)` (the sieve, §6),
+* `C ≥ Iz V₁ (1 − ε)` (the fundamental lemma with relative error `ε`, §9),
+* `N₃ ≤ P₃ Iz` (the volume asymptotic, §3),
+* `F ≤ F₅₂` (the sieve function evaluated at `5/2`, §6),
+* `P₃ F₅₂ ≤ 0.206114` (the strict enclosure of appendix C),
+* `ε ≤ 0.312` (the `o(1)` is small),
+
+and all quantities are non-negative with `V₁, Iz > 0`, then
+
+  `T ≤ (3/10) C`.
+
+The slack is what makes the statement robust: `0.206114 / 0.688 = 0.29958 < 0.30`.
+-/
+theorem density_bound
+    {T Am N3 V1 F C Iz P3 F52 eps : ℚ}
+    (hAm : Am = 3 * T)
+    (hsieve : Am ≤ 3 * (N3 * V1 * F))
+    (hC : C ≥ Iz * V1 * (1 - eps))
+    (hP3 : N3 ≤ P3 * Iz)
+    (hF : F ≤ F52)
+    (hscale : P3 * F52 ≤ 206114 / 1000000)
+    (hV1 : 0 < V1) (hIz : 0 < Iz)
+    (hF0 : 0 ≤ F) (hP30 : 0 ≤ P3)
+    (heps : eps ≤ 312 / 1000)
+    : T ≤ 3 / 10 * C := by
+  have hV10 : (0:ℚ) ≤ V1 := le_of_lt hV1
+  have hIz0 : (0:ℚ) ≤ Iz := le_of_lt hIz
+  -- (i) + (ii): `T ≤ N₃ V₁ F`
+  have hT : T ≤ N3 * V1 * F := by linarith
+  -- monotonicity in `N₃`
+  have hVF : (0:ℚ) ≤ V1 * F := mul_nonneg hV10 hF0
+  have h1 : N3 * V1 * F ≤ P3 * Iz * V1 * F := by
+    have := mul_le_mul_of_nonneg_right hP3 hVF
+    linarith
+  -- monotonicity in `F`
+  have hP3Iz : (0:ℚ) ≤ P3 * Iz := mul_nonneg hP30 hIz0
+  have hIzV1 : (0:ℚ) ≤ Iz * V1 := mul_nonneg hIz0 hV10
+  have h2 : P3 * Iz * V1 * F ≤ P3 * Iz * V1 * F52 := by
+    have := mul_le_mul_of_nonneg_left hF (mul_nonneg hP3Iz hV10)
+    linarith
+  -- the numerical enclosure from appendix C
+  have h3 : P3 * Iz * V1 * F52 ≤ (206114 / 1000000) * Iz * V1 := by
+    have := mul_le_mul_of_nonneg_right hscale hIzV1
+    linarith
+  -- the `o(1)` is absorbed by the 31.3 % slack
+  have h4 : (206114 / 1000000) * Iz * V1 ≤ 3 / 10 * (Iz * V1 * (1 - eps)) := by
+    have hge : (688 / 1000 : ℚ) ≤ 1 - eps := by linarith
+    nlinarith [mul_nonneg hIzV1 (show (0:ℚ) ≤ (1:ℚ) - eps by linarith)]
+  -- and finally the fundamental lemma
+  have h5 : 3 / 10 * (Iz * V1 * (1 - eps)) ≤ 3 / 10 * C := by linarith
+  linarith
+
+/-! ### Sanity check of the numerical constants
+
+These are the only two numbers that have to be *computed*; both are replaced by
+enclosures from appendix C (`P3F52_le`) and from evaluating `F` at `5/2`
+(`F52_closed_form`). -/
+
+/-- The closed form `F(5/2) = (4/5) e^γ`, used in appendix C. We only need it as a
+numerical upper bound, so we record the enclosure actually used. -/
+def F52_upper : ℚ := 1424858 / 1000000
+
+/-- The strict upper end of the `P₃·F(5/2)` enclosure from appendix C. -/
+def P3F52_upper : ℚ := 206114 / 1000000
+
+/-- `P₃ F(5/2) < 0.30` with room to spare: the gap is `0.093886` absolute,
+`31.3 %` relative. -/
+theorem slack_positive : P3F52_upper < 3 / 10 := by
+  unfold P3F52_upper
+  norm_num
+
+end GoldbachP3

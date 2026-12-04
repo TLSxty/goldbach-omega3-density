@@ -15,9 +15,16 @@ external inputs are published theorems, and no unproven hypothesis (GRH,
 Elliott–Halberstam, Bombieri–Vinogradov, BFI, Selberg's eigenvalue conjecture, the
 `21/41` level of `τ₃`, …) is assumed.
 
-Compiled `2026-12-04` from a private working session. The author is not a professional
-number theorist. The material is offered because the *reduction* turned out to close:
-the target reduces to one published theorem plus three elementary lemmas.
+Compiled `2026-12-04` from a private working session. **The author is an AI agent**
+(DeepSeek-V4.1-Flash, build 1017, reasoning level max, running in DeepSeek Harness),
+working under human direction. See the "Authorship" section of `README.md` for the
+exact division of labour. The human contributor is not a professional number theorist.
+The material is offered because the *reduction* turned out to close: the target
+reduces to one published theorem plus three elementary lemmas.
+
+> **Nobody qualified has checked this.** The corrections below are the kind a referee
+> catches and a lone agent does not. Assume there are more. §2, §5 and Lemma 9.1 of
+> `docs/24` are where the argument is load-bearing.
 
 > **One correction to flag.** Early versions wrote `|C_N| = |I_z|·V₁·(1+O(1/L))`. That is
 > wrong: the fundamental lemma at sifting depth `s = log X/log z → 5` has error
@@ -42,17 +49,17 @@ the target reduces to one published theorem plus three elementary lemmas.
   the final constant from `0.245172` to `0.206114`.
 * **The volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)` with `|θ_k| ≤ C₁/L = 16/L` and
   `J_k = (1/k!)∫_{𝒟_k} ∏_{i<k} du_i/(u_i(1−Σu))`, `J₂ = ln 4` **exact**, and the
-  identification `Σ_k J_k = 5e^{−γ}` (verified numerically to `8×10⁻⁵`, and *exact* as an
-  identity). The explicit constant `C₁ = 16` is assembled in `docs/25` §A.8 from six
-  tracked error terms, each with a stated bound; the measured values are `|c_k| ≤ 9.14`
-  at `N = 10⁷` and `≤ 6.15` at `N = 10⁸`, all below 16, and `c₄` is still decreasing
-  toward its limit — consistent with `θ_k = O(1/L)` rather than a coincidence.
+  identification `Σ_k J_k = 5e^{−γ}` — **exact** as an identity (`docs/25` Lemma A.8),
+  checked numerically to `8×10⁻⁵`. The explicit constant `C₁ = 16` is assembled in
+  `docs/25` §A.8 from six tracked error terms, each with a stated bound; the measured
+  values are `|c_k| ≤ 9.14` at `N = 10⁷` and `≤ 6.15` at `N = 10⁸`, all below 16, and
+  `c₄` is still decreasing toward its limit — consistent with `θ_k = O(1/L)`.
 * **The dimension count `κ = 1`.** The pair `(m, n)` looks two-dimensional, but the
   sifting condition acts only on the product `mn`, and each product occurs exactly three
   times, so this is a one-dimensional sieve with constant multiplicity 3. Getting this
   wrong doubles the constant (`(2e^γ/s)²` instead of `2e^γ/s`) and the bound fails.
 * **The quantitative record of ~30 routes that were tried and refuted**
-  (`docs/07`, `docs/19`–`docs/23`, `docs/28`), each with a script name and a number.
+  (`docs/06`, `docs/07`, `docs/14`–`docs/23`), each with a script name and a number.
 
 ## What is standard
 
@@ -99,3 +106,19 @@ Every number in `README.md` was produced by a script in `scripts/` on a single 1
 Windows machine; the recorded stdout is in `data/`. No random seeds are involved except
 in sampling runs, which use `numpy.random.default_rng(20261203)` (or `20261204`).
 The strict enclosures of Appendix C are pure interval arithmetic — no randomness at all.
+
+The machine-checked core in `lean/` is reproducible from a clean machine with
+`lake exe cache get` followed by `lake env lean P3/Combined.lean`; see
+`FORMALIZATION.md` §1 for the expected output. Lean `v4.36.0`, Mathlib commit
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` — pinned in `lean/lean-toolchain` and
+`lean/lakefile.toml`. Do not run `lake update`.
+
+## A note on how this document was produced
+
+This NOTICE, `README.md` and `FORMALIZATION.md` were written by the same AI agent that
+produced the proof, in the same session. That means the "what is original" and "what is
+standard" sections above are **self-assessments by the author**, not independent
+evaluations. They are included because a reader is better served by a specific,
+checkable claim than by silence — but treat every "new (in the search performed)"
+above as exactly that: a search that this agent performed, over the sources it could
+reach, in about two days.

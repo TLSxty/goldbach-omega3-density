@@ -2,7 +2,7 @@
 title: 04 L² Selberg–Bombieri 框架 —— 分层 CS + 乘性偏置拆分
 tags: [goldbach, L2, selberg, bombieri, stratification]
 description: 把 P-BR 的界从「允许值的 19-32%」压到「5-6%」的两步框架，以及它在 a-层遇到的结构性事实
-source: D:\goldbach\l2frame.py ... l2frame5.py（三尺度）
+source: l2frame.py ... l2frame5.py（三尺度）
 date: 2026-12-03
 type: note
 ---
@@ -164,7 +164,7 @@ $$\lambda_\phi \approx -\big\langle \tfrac1a + \tfrac1b \big\rangle.$$
 ### 8.1 复现命令
 
 ```powershell
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\l2scale.py 7 8 9
+python l2scale.py 7 8 9
 ```
 
 ### 8.2 三尺度结果（两套口径对照）
@@ -218,8 +218,8 @@ D:\Anaconda3\anaconda3\python.exe D:\goldbach\l2scale.py 7 8 9
 ### 9.1 复现命令
 
 ```powershell
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\l2var.py  8
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\l2bias.py 8
+python l2var.py  8
+python l2bias.py 8
 ```
 
 ### 9.2 `l2var.py`：把 `S_a` 解释成「除子计数的方差」
@@ -340,8 +340,8 @@ SD(S_a) ≈ sqrt(|C_a| · Var_a)
 ### 10.1 复现命令
 
 ```powershell
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\l2diag.py 8 9
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\gcdsum.py 8 0.05
+python l2diag.py 8 9
+python gcdsum.py 8 0.05
 ```
 
 ### 10.2 `l2diag.py`：`ΣD²` 相对 `ΣE²` 只有 0.6–1.3%
@@ -504,7 +504,7 @@ h(m) := Σ_{Q ∈ 𝓠, Q | m} 1/φ(Q)          (m ∈ C)
 ### 11.2 复现命令与实测
 
 ```powershell
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\pbr_elem.py 8
+python pbr_elem.py 8
 ```
 
 **N=1e8（`|C| = 495,835`，`#Q = 4,743`）：**
@@ -585,8 +585,8 @@ D:\Anaconda3\anaconda3\python.exe D:\goldbach\pbr_elem.py 8
 ### 12.1 复现命令
 
 ```powershell
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\lcmident.py 7
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\lcmident.py 8
+python lcmident.py 7
+python lcmident.py 8
 ```
 
 ### 12.2 关键发现：`M(e)` 恒等于 `1_{e ∈ 𝓠}`
@@ -677,7 +677,7 @@ M(e) = Σ_{Q ∈ 𝓠} Σ_{g: Q|g, g|e} μ(e/g)
 ### 13.1 复现
 
 ```powershell
-D:\Anaconda3\anaconda3\python.exe D:\goldbach\l2multi.py 7 8 9
+python l2multi.py 7 8 9
 ```
 
 ### 13.2 拟合系数跨尺度**变号**

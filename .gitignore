@@ -1,0 +1,15 @@
+# Lean build artifacts (the sources are tracked; the oleans are not)
+lean/.lake/
+lean/lake-manifest.json
+*.olean
+*.ilean
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -6,7 +6,7 @@
 import sys
 import math
 import numpy as np
-sys.path.insert(0, r"D:\goldbach")
+sys.path.insert(0, r".")
 from g12lin import build, V_prod
 
 EG = 0.5772156649015329

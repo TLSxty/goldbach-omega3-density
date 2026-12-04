@@ -1,0 +1,106 @@
+# What is machine-checked and what is not
+
+This file exists because the distinction matters more than the theorem does. Read it
+before believing anything in `docs/24`.
+
+**Short version.** A small arithmetic core — the part a referee would not want to
+re-derive — is verified in Lean 4 by machine. The analytic inputs on which the paper
+rests are *not* formalised; two of them are not formalisable by anyone in less than
+years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib at all.
+
+---
+
+## 1. Verified by machine
+
+Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`
+(plus `P3/Combined.lean`, which is those three concatenated with `#print axioms`).
+
+| Theorem | File | Statement |
+|---|---|---|
+| `GoldbachP3.cardFactors_le_four_of_rough` | `P3/Basic.lean` | If `P⁻(m) > z` and `m < (z+1)^5` then `Ω(m) ≤ 4`. |
+| `GoldbachP3.pow_cardFactors_le_of_rough` | `P3/Basic.lean` | `P⁻(m) > z`, `m ≠ 0` ⟹ `(z+1)^{Ω(m)} ≤ m`. |
+| `GoldbachP3.pow_length_le_prod` | `P3/Basic.lean` | `(∀ p ∈ l, c ≤ p) ⟹ c^{len l} ≤ l.prod`. |
+| `GoldbachP3.density_unitPairs` | `P3/Density.lean` | For `p` prime, `c ≠ 0`: the number of unit pairs `(a,b)` with `ab = c` in `ZMod p` is `p−1`, i.e. density `1/(p−1)`. |
+| `GoldbachP3.card_unitPairs`, `card_units_zmod`, `unitPairs_eq_image`, `unitPairs_inj` | `P3/Density.lean` | The counting lemmas behind the above. |
+| `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206114`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
+| `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206114 < 3/10`. |
+
+**Verification.** Compiled with Lean `v4.36.0` + Mathlib (pinned commit in
+`lean/lakefile.toml`). `#print axioms` on each named theorem reports exactly
+`[propext, Classical.choice, Quot.sound]` — the three standard Mathlib axioms. There is
+no `sorry`, no `axiom` declaration, no `native_decide`, and no `partial` in `P3/Basic`,
+`P3/Density`, `P3/Main`.
+
+Reproduce with:
+
+```
+cd lean
+lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
+lake env lean P3/Combined.lean
+```
+
+The last command prints one `#print axioms` line per theorem; nothing else means success.
+
+### Two caveats on `density_bound`
+
+1. **It is conditional.** `density_bound` does not prove `T ≤ (3/10)C` for the actual
+   Goldbach sets. It proves that *if* the sieve bound, the fundamental lemma with
+   relative error `ε`, and the volume asymptotics all hold with the stated constants,
+   *then* the density is below `3/10`. The hypotheses are exactly the un-formalised
+   inputs of §2 below. What is gained is that the arithmetic connecting them — the
+   place where a factor of 3 or a mis-multiplied `1/(1−2η₀)` would hide — is checked.
+2. **It uses `0.206114`, not `0.206247`.** That is the zero-error ideal value of
+   `P₃·F(5/2)`. The corrected value including the fundamental-lemma error is
+   `0.206114/(1−2η₀) = 0.206247`; the hypothesis `ε ≤ 0.312` absorbs it via
+   `0.30 × (1 − 0.312) = 0.2064 > 0.206247`. The margin is thin (`1.5·10⁻⁴`) but the
+   implication is valid. Tightening `hscale` to `0.206247` and `heps` accordingly would
+   work too and was not done because `206114/1000000` is the value the appendix
+   encloses.
+
+---
+
+## 2. NOT verified by machine
+
+| Input | Where used | Why not formalised |
+|---|---|---|
+| **Fouvry–Tenenbaum, Lemma 4.10** (convolution principle; level `Q ≤ X^{1/2}/(log X)^A`) | §5, hypothesis of `density_bound` | Not in Mathlib. Formalising a 2022 Trans. AMS paper on multiplicative functions in APs is a multi-year project on its own. |
+| **Siegel–Walsz** (`ψ(x;q,a) = x/φ(q) + O(x exp(−c√log x))`, uniform `q ≤ (log x)^A`) | §5 | Not in Mathlib. The standard proof needs the Landau–Page theorem and a zero-free region; Mathlib has neither as of v4.36.0. |
+| **Brun–Titchmarsh** | §6 | Not in Mathlib. |
+| **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `|θ_k| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`docs/25` §A.8). Not attempted. |
+| **`Σ_k J_k = 5e^{−γ}`** as an identity | §3 | The numerical check (`docs/27`) is a script, not a proof. The closed form is proved in prose in `docs/25` Lemma A.8 only. |
+| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206113968729` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `docs/27`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
+| **The linear sieve with weights** (Rosser–Iwaniec, `F(5/2) = (4/5)e^γ`) | §6 | Not in Mathlib. `docs/26` fills the gap in prose. |
+| **Selberg upper-bound strengthening** (§8) | §8 | Not formalised, and depends on a numerical `G(N^{1/4})` that is not enclosed. |
+
+So: **the paper's Theorem is not machine-checked.** What is machine-checked is the
+40-line arithmetic inequality at its centre, plus the two elementary counting lemmas
+(`Ω ≤ 4`, `g(p) = 1/(p−1)`) that are usually waved through with "obviously".
+
+---
+
+## 3. What would it take to formalise the whole thing
+
+Ordered by decreasing tractability.
+
+1. **The volume asymptotics** (`C₁ = 16`). Weeks of work. Elementary but fiddly; needs
+   a four-dimensional box/region volume computation and careful error bookkeeping. This
+   is the largest piece that is *merely* laborious.
+2. **The weighted linear sieve.** Months. Rosser–Iwaniec is not in Mathlib in any form;
+   `docs/26` would have to be turned into a development from scratch.
+3. **Siegel–Walsz.** Many months to years. Requires Landau–Page; Mathlib has no
+   zero-free region machinery.
+4. **Fouvry–Tenenbaum Lemma 4.10.** Years. A 2022 research paper; nothing close exists
+   in any proof assistant.
+
+Consequently the honest statement is: `T ≤ 0.30|C_N|` is **proved on paper**, with the
+arithmetic core **machine-checked**, and the analytic inputs **cited**. That is the
+usual standard for an analytic number theory paper. It is *not* the standard of a
+formal verification claim, and `README.md` does not make one.
+
+---
+
+## 4. Reproducing the numerics
+
+The Python scripts in `scripts/` recompute every number quoted in `docs/24` §10 and
+`docs/27`. They need `numpy`/`scipy`/`sympy`; `docs/09` has the commands and the
+expected output. None of them is needed to read the proof.
