@@ -178,9 +178,65 @@ $$
 
 > **注意 $Q$ 的位置.** 引理 5.1 的界 $X/(\log X)^A$ **已在内部对 $\sum_{q\le Q}$ 求和**，故取出单个 $d$ 的界时不能再用 $N/L^A$（会丢掉 $Q$ 个模数的平均化）；好在 (5.1) 本身就是求和形式，直接可用。
 
+### 5.4 $\beta\in SW(1,K)$ 的逐项核验
+
+引理 5.1 要求 $\beta\in SW(D,K)$。取 $D=1$，即需对**一切** $d,k\ge1$、$(\ell,k)=1$、
+$$
+\Bigl|\sum_{\substack{n\sim N_1\\ (n,d)=1\\ n\equiv\ell\ (k)}}\!\!\beta_n-\frac1{\varphi(k)}\!\!\sum_{\substack{n\sim N_1\\ (n,dk)=1}}\!\!\beta_n\Bigr|\ \ll\ \|\beta\|_{N_1}\,\tau(d)^K\frac{\sqrt{N_1}}{(\log 2N_1)^A} \tag{5.2}
+$$
+一致成立，其中 $\beta_n=1_{\{n>z,\ n\ \text{素}\}}$。此时 $\|\beta\|_{N_1}^2=\#\{n\sim N_1:n\ \text{素}\}\asymp N_1/L$，故 (5.2) 的右端 $\asymp N_1\tau(d)^K/L^{A+1/2}$。
+
+**第一步：去掉 $(n,d)=1$ 约束。** 因 $n$ 是素数，$(n,d)>1\iff n\mid d$，这样的 $n$ 至多 $\omega(d)\le\tau(d)$ 个。故
+$$
+\text{LHS}_{(5.2)}\ \le\ \Bigl|\sum_{\substack{n\sim N_1\\ n\equiv\ell\,(k)}}\!\!\beta_n-\frac1{\varphi(k)}\!\!\sum_{\substack{n\sim N_1\\ (n,k)=1}}\!\!\beta_n\Bigr|+2\tau(d).
+$$
+第二项 $2\tau(d)\le 2\tau(d)^K$ 而右端含 $\tau(d)^K\cdot N_1/L^{A+1/2}\gg\tau(d)^K$，可吸收。于是只需证无 $d$ 的版本
+$$
+\max_{(\ell,k)=1}\Bigl|\pi(N_1;k,\ell)-\frac{\pi(N_1;(k))}{\varphi(k)}\Bigr|\ \ll\ \frac{N_1}{L^{A+1/2}}\,\tau(d)^K . \tag{5.3}
+$$
+
+**第二步：分两个 $k$ 区间。**
+
+*小 $k$：$k\le(\log N_1)^{A+2}$.* 经典 Siegel–Walfisz 定理（PNT-AP 的显式一致形式）给出对任意 $C>0$
+$$
+\pi(N_1;k,\ell)=\frac{\operatorname{li}N_1}{\varphi(k)}+O\bigl(N_1e^{-c\sqrt{\log N_1}}\bigr),
+$$
+一致于 $k\le(\log N_1)^C$。取 $C=A+2$ 即得 (5.3)（右端 $N_1/L^{A+1/2}$ 远大于误差 $N_1e^{-c\sqrt L}$）。
+
+*大 $k$：$k>(\log N_1)^{A+2}$.* 用 Brun–Titchmarsh 定理：对 $k<N_1$、$(\ell,k)=1$，
+$$
+\pi(N_1;k,\ell)\ \le\ \frac{2N_1}{\varphi(k)\log(N_1/k)} .
+$$
+又标准下界 $\varphi(k)\ \gg\ \frac{k}{\log\log k}$（$k\ge3$）。于是
+$$
+\Bigl|\pi(N_1;k,\ell)-\frac{\pi(N_1;(k))}{\varphi(k)}\Bigr|
+\ \le\ \frac{2N_1}{\varphi(k)\log(N_1/k)}+\frac{N_1}{\varphi(k)\log N_1}
+\ \ll\ \frac{N_1\log\log N_1}{k}\Bigl(\frac1{\log(N_1/k)}+\frac1{\log N_1}\Bigr).
+$$
+分两种情形：
+
+- $k\le N_1/2$：则 $\log(N_1/k)\ge\log2$，故上式 $\ll N_1\log\log N_1/k< N_1\log\log N_1/(\log N_1)^{A+2}\ll N_1/L^{A+1/2}$ ✓
+- $k>N_1/2$：则 $\pi(N_1;k,\ell)\le1$，且 $\pi(N_1;(k))/\varphi(k)\ll N_1/(\varphi(k)\log N_1)\ll\log\log N_1$ ✓
+
+**结论.** 两种情形都给出 (5.3)，故 $\beta\in SW(1,K)$（取 $K=2$ 即可），且**不依赖 GRH**。
+
+> **为什么这一步不能省.** 经典 SW 定理的一致性范围只到 $k\le(\log N_1)^C$；而 $SW(D,K)$ 的定义要求对**一切** $k\ge1$ 成立。大 $k$ 情形必须靠 Brun–Titchmarsh 加上 $\varphi(k)\gg k/\log\log k$ 补足，两者缺一不可。
+
 ---
 
 ## 6. 线性筛上界
+
+**先把多重性理清.** 第 2 节的 $\mathcal A_N$ 是**带重数的配对集**：每个 $W$（$\Omega_z(W)=3$）恰好被数 3 次。故若记
+$$
+\mathcal W_N=\{W\in(\tfrac N3,\tfrac{2N}3]:\ \Omega_z(W)=3\},
+$$
+则 $|\mathcal A_N|=3|\mathcal W_N|=3N_3$，$|\mathcal A_N^{*}|=3\,|\{W\in\mathcal W_N:P^-(N-W)>z\}|=3T_N$。
+**重数是常数 3**，在筛法里作为整体因子提出，不改变任何局部密度：对 $p\le z$，$W$ 是 $z$-粗糙的故 $p\nmid W$，
+于是 $W\equiv N\pmod p$ 当且仅当 $N\not\equiv0$；而 $q_3$ 在 $\mathbb F_p^*$ 中的分布给出密度 $\frac1{p-1}$（第 4 节引理 4.1）。
+故
+$$
+X=3N_3,\qquad g(p)=\frac1{p-1}\ (p\le z,\ p\nmid N),\qquad g(p)=0\ (p\mid N),\qquad V(z)=V_1(z).
+$$
 
 **引理 6.1（Rosser–Iwaniec，线性筛的上、下界函数）.** 设 $\mathcal A$ 为带非负权的整数序列，权总和 $X$，筛 $P(z)$ 的局部密度 $g(p)$，$V(z)=\prod_{p\le z}(1-g(p))$，$s=\log D/\log z$。则
 $$
