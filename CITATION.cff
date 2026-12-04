@@ -11,7 +11,7 @@ abstract: >-
   m in (N/3, 2N/3] such that both m and N - m are free of prime factors
   at most z. Writing Omega for the number of prime factors counted with
   multiplicity, it is shown unconditionally that
-  #{m in C_N : Omega(N - m) = 3} <= 0.206247 * |C_N| * (1 + o(1)),
+  #{m in C_N : Omega(N - m) = 3} <= 0.206248 * |C_N| * (1 + o(1)),
   which is below 3/10. The proof is elementary in its inputs: the only
   external ingredients are the prime number theorem in arithmetic
   progressions (Siegel-Walfsz), Brun-Titchmarsh, phi(k) >> k/loglog k,

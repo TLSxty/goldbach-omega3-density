@@ -29,7 +29,7 @@ reduces to one published theorem plus three elementary lemmas.
 > **One correction to flag.** Early versions wrote `|C_N| = |I_z|·V₁·(1+O(1/L))`. That is
 > wrong: the fundamental lemma at sifting depth `s = log X/log z → 5` has error
 > `e^{−s log s + O(s)} → 3.2·10⁻⁴`, not `O(1/L) ≈ 10⁻⁷`. The correction costs the factor
-> `1/(1−2η₀) = 1.00064` and the theorem survives (`0.206247` instead of `0.206114`), but it
+> `1/(1−2η₀) = 1.00064` and the theorem survives (`0.206248` instead of `0.206116`), but it
 > also **rules out the lower-bound-sieve alternative**: `|C_N| ≥ |I_z|V₁f(5/2)` gives
 > `0.3568 > 0.30`, a hard failure. See `docs/24` Lemma 9.1.
 
@@ -63,10 +63,10 @@ its unrefereed status with it.
   three prime factors counted with multiplicity, hence exactly three pairs `(m, n)` with
   `mn = W`. This removes a non-multiplicative constraint (`m ≤ n²`) that an earlier draft
   imposed to sharpen the count, and thereby *loosens* the sieve input while *tightening*
-  the final constant from `0.245172` to `0.206114`.
+  the final constant from `0.245172` to `0.206116`.
 * **The volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)` with `|θ_k| ≤ C₁/L = 16/L` and
   `J_k = (1/k!)∫_{𝒟_k} ∏_{i<k} du_i/(u_i(1−Σu))`, `J₂ = ln 4` **exact**, and the
-  identification `Σ_k J_k = 5e^{−γ}` — **exact** as an identity (`docs/25` Lemma A.8),
+  identification `Σ_k J_k = 5ω(5)` — **exact** as an identity (`docs/25` Lemma A.8),
   checked numerically to `8×10⁻⁵`. The explicit constant `C₁ = 16` is assembled in
   `docs/25` §A.8 from six tracked error terms, each with a stated bound; the measured
   values are `|c_k| ≤ 9.14` at `N = 10⁷` and `≤ 6.15` at `N = 10⁸`, all below 16, and

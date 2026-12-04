@@ -6,7 +6,7 @@
     (i)   **three-fold counting** (§2):   `|𝒜_N| = 3 N₃`,  `T_N = |𝒜_N*| / 3`;
     (ii)  **one-dimensional sieve** (§6):  `|𝒜_N*| ≤ 3 N₃ V₁ F(5/2)`;
     (iii) **fundamental lemma** (§9):      `|C_N| = |I_z| V₁ (1 + o(1))`;
-    (iv)  **volume asymptotic** (§3):      `N₃ / |I_z| → P₃ = 0.144655…`.
+    (iv)  **volume asymptotic** (§3):      `N₃ / |I_z| → P₃ = 0.144657…`.
 
   (i), (iii) and (iv) are proved in the paper (and partly formalised in
   `P3.Basic` / `P3.Density`). Part (ii) rests on Fouvry–Tenenbaum Lemma 4.10,
@@ -34,14 +34,15 @@ open Finset
 * `C ≥ Iz V₁ (1 − ε)` (the fundamental lemma with relative error `ε`, §9),
 * `N₃ ≤ P₃ Iz` (the volume asymptotic, §3),
 * `F ≤ F₅₂` (the sieve function evaluated at `5/2`, §6),
-* `P₃ F₅₂ ≤ 0.206114` (the strict enclosure of appendix C),
+* `P₃ F₅₂ ≤ 0.206248` (the strict enclosure of appendix C,
+    `0.206115827491 × 1/(1−2η₀)` rounded up),
 * `ε ≤ 0.312` (the `o(1)` is small),
 
 and all quantities are non-negative with `V₁, Iz > 0`, then
 
   `T ≤ (3/10) C`.
 
-The slack is what makes the statement robust: `0.206114 / 0.688 = 0.29958 < 0.30`.
+The slack is what makes the statement robust: `0.206248 / 0.688 = 0.29978 < 0.30`.
 -/
 theorem density_bound
     {T Am N3 V1 F C Iz P3 F52 eps : ℚ}
@@ -50,7 +51,7 @@ theorem density_bound
     (hC : C ≥ Iz * V1 * (1 - eps))
     (hP3 : N3 ≤ P3 * Iz)
     (hF : F ≤ F52)
-    (hscale : P3 * F52 ≤ 206114 / 1000000)
+    (hscale : P3 * F52 ≤ 206248 / 1000000)
     (hV1 : 0 < V1) (hIz : 0 < Iz)
     (hF0 : 0 ≤ F) (hP30 : 0 ≤ P3)
     (heps : eps ≤ 312 / 1000)
@@ -71,11 +72,11 @@ theorem density_bound
     have := mul_le_mul_of_nonneg_left hF (mul_nonneg hP3Iz hV10)
     linarith
   -- the numerical enclosure from appendix C
-  have h3 : P3 * Iz * V1 * F52 ≤ (206114 / 1000000) * Iz * V1 := by
+  have h3 : P3 * Iz * V1 * F52 ≤ (206248 / 1000000) * Iz * V1 := by
     have := mul_le_mul_of_nonneg_right hscale hIzV1
     linarith
   -- the `o(1)` is absorbed by the 31.3 % slack
-  have h4 : (206114 / 1000000) * Iz * V1 ≤ 3 / 10 * (Iz * V1 * (1 - eps)) := by
+  have h4 : (206248 / 1000000) * Iz * V1 ≤ 3 / 10 * (Iz * V1 * (1 - eps)) := by
     have hge : (688 / 1000 : ℚ) ≤ 1 - eps := by linarith
     nlinarith [mul_nonneg hIzV1 (show (0:ℚ) ≤ (1:ℚ) - eps by linarith)]
   -- and finally the fundamental lemma
@@ -93,7 +94,7 @@ numerical upper bound, so we record the enclosure actually used. -/
 def F52_upper : ℚ := 1424858 / 1000000
 
 /-- The strict upper end of the `P₃·F(5/2)` enclosure from appendix C. -/
-def P3F52_upper : ℚ := 206114 / 1000000
+def P3F52_upper : ℚ := 206248 / 1000000
 
 /-- `P₃ F(5/2) < 0.30` with room to spare: the gap is `0.093886` absolute,
 `31.3 %` relative. -/

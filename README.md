@@ -66,11 +66,11 @@ factors `≤ z`). Write `Ω(·)` for the number of prime factors counted with
 multiplicity. Then
 
 ```
-#{ m ∈ C_N : Ω(N − m) = 3 }  ≤  0.206247 · |C_N| · (1 + o(1))  <  0.30 · |C_N| .
+#{ m ∈ C_N : Ω(N − m) = 3 }  ≤  0.206248 · |C_N| · (1 + o(1))  <  0.30 · |C_N| .
 ```
 
-Sharper, and rigorous: `P₃·F(5/2) ≤ 0.206113968729` and the Fundamental-Lemma
-error factor is `1/(1−2η₀) = 1.00064`, giving `≤ 0.206247`, i.e. **headroom 1.4546×**,
+Sharper, and rigorous: `P₃·F(5/2) ≤ 0.206115827491` and the Fundamental-Lemma
+error factor is `1/(1−2η₀) = 1.00064`, giving `≤ 0.206248`, i.e. **headroom 1.454561×**,
 absolute gap `≥ 0.093753` (31.25 % of the threshold).
 
 Replacing the linear sieve by a Selberg upper-bound sieve improves the constant to
@@ -84,8 +84,8 @@ T_N = ⅓·|𝒜_N*|                       threefold counting  (§2)
 ⟹  T_N/|C_N| ≤ (N₃/|I_z|)·F(5/2)·(1+η)/(1−η)
                                       V₁ cancels exactly  (Fund. Lemma, §9, |η| ≤ η₀)
              = P₃·F(5/2)/(1−2η₀)
-             ≤ 0.144655803 × 1.424857934 / (1 − 6.4·10⁻⁴)
-             = 0.206247  <  0.30 .
+             ≤ 0.144657108 × 1.424857934 / (1 − 6.4·10⁻⁴)
+             = 0.206248  <  0.30 .
 ```
 
 The technical core is the **exact cancellation of the sieve factor `V₁`** between
@@ -97,7 +97,7 @@ so the two `V₁`'s are literally the same number.
 > has error `e^{−s log s + O(s)} → 3.2·10⁻⁴`, not `O(1/L) ≈ 10⁻⁷` — three orders of
 > magnitude larger. Fixing it costs only the factor `1.00064` and the theorem survives,
 > but it also **rules out the "safer" alternative of using a lower-bound sieve**:
-> `|C_N| ≥ |I_z|V₁ f(5/2)` gives `0.1446558 × 1.424858 / 0.577730 = 0.3568 > 0.30`,
+> `|C_N| ≥ |I_z|V₁ f(5/2)` gives `0.1446571 × 1.424858 / 0.577730 = 0.3568 > 0.30`,
 > a hard failure. The asymptotic form is indispensable; see Lemma 9.1.
 
 | ingredient | what it is | status |
@@ -152,7 +152,7 @@ Measured values (full enumeration):
 | `10⁷` | 545,289 | 60,510 | 0.110969 | 158,418 | 17,515 | **0.110562** | 181,530 ✓ | 52,545 ✓ |
 | `10⁸` | 4,957,370 | 618,183 | 0.124700 | 1,305,242 | 162,830 | **0.124751** | 1,854,549 ✓ | 488,490 ✓ |
 
-Both converge from below to `P₃ = 0.1446558`, and the bound-to-truth ratio converges to
+Both converge from below to `P₃ = 0.1446571`, and the bound-to-truth ratio converges to
 `F(5/2) = 1.424858` — i.e. the only waste in the argument is the sieve loss itself.
 
 The explicit constants, checked numerically (`h21C1.py` solves for `c_k = θ_k·L`):

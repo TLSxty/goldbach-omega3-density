@@ -13,7 +13,8 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 ## 1. Verified by machine
 
 Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`
-(plus `P3/Combined.lean`, which is those three concatenated with `#print axioms`).
+(plus `P3/Combined.lean`, which is those three concatenated, ending in eight `#print axioms`
+lines — this is the single entry point, and the one we actually run).
 
 | Theorem | File | Statement |
 |---|---|---|
@@ -22,8 +23,8 @@ Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`
 | `GoldbachP3.pow_length_le_prod` | `P3/Basic.lean` | `(∀ p ∈ l, c ≤ p) ⟹ c^{len l} ≤ l.prod`. |
 | `GoldbachP3.density_unitPairs` | `P3/Density.lean` | For `p` prime, `c ≠ 0`: the number of unit pairs `(a,b)` with `ab = c` in `ZMod p` is `p−1`, i.e. density `1/(p−1)`. |
 | `GoldbachP3.card_unitPairs`, `card_units_zmod`, `unitPairs_eq_image`, `unitPairs_inj` | `P3/Density.lean` | The counting lemmas behind the above. |
-| `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206114`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
-| `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206114 < 3/10`. |
+| `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206248`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
+| `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206248 < 3/10`. |
 
 **Verification.** Compiled with Lean `v4.36.0` + Mathlib (pinned commit in
 `lean/lakefile.toml`). `#print axioms` on each named theorem reports exactly
@@ -39,7 +40,10 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints one `#print axioms` line per theorem; nothing else means success.
+The last command prints exactly **eight** `#print axioms` lines —
+`cardFactors_le_four_of_rough`, `pow_cardFactors_le_of_rough`, `card_unitPairs`,
+`density_unitPairs`, `unitPairs_eq_image`, `card_units_zmod`, `density_bound`,
+`slack_positive` — and nothing else means success.
 
 ### Two caveats on `density_bound`
 
@@ -49,13 +53,13 @@ The last command prints one `#print axioms` line per theorem; nothing else means
    *then* the density is below `3/10`. The hypotheses are exactly the un-formalised
    inputs of §2 below. What is gained is that the arithmetic connecting them — the
    place where a factor of 3 or a mis-multiplied `1/(1−2η₀)` would hide — is checked.
-2. **It uses `0.206114`, not `0.206247`.** That is the zero-error ideal value of
+2. **It uses `0.206248`, not `0.206116`.** That is the Fundamental-Lemma-corrected value of
    `P₃·F(5/2)`. The corrected value including the fundamental-lemma error is
-   `0.206114/(1−2η₀) = 0.206247`; the hypothesis `ε ≤ 0.312` absorbs it via
-   `0.30 × (1 − 0.312) = 0.2064 > 0.206247`. The margin is thin (`1.5·10⁻⁴`) but the
-   implication is valid. Tightening `hscale` to `0.206247` and `heps` accordingly would
-   work too and was not done because `206114/1000000` is the value the appendix
-   encloses.
+   `0.206115827491/(1−2η₀) = 0.206248`; the hypothesis `ε ≤ 0.312` absorbs it via
+   `0.30 × (1 − 0.312) = 0.2064 > 0.206248`. The margin is thin (`1.52·10⁻⁴`) but the
+   implication is valid. Tightening `hscale` to `0.206116` and `heps` accordingly would
+   work too; it was not done because `206248/1000000` is the rounded-up value that
+   `P3/Main.lean` actually checks, and `0.2064 > 0.206248` leaves room.
 
 ---
 
@@ -67,8 +71,8 @@ The last command prints one `#print axioms` line per theorem; nothing else means
 | **Siegel–Walsz** (`ψ(x;q,a) = x/φ(q) + O(x exp(−c√log x))`, uniform `q ≤ (log x)^A`) | §5 | Not in Mathlib. The standard proof needs the Landau–Page theorem and a zero-free region; Mathlib has neither as of v4.36.0. |
 | **Brun–Titchmarsh** | §6 | Not in Mathlib. |
 | **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `|θ_k| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`docs/25` §A.8). Not attempted. |
-| **`Σ_k J_k = 5e^{−γ}`** as an identity | §3 | The numerical check (`docs/27`) is a script, not a proof. The closed form is proved in prose in `docs/25` Lemma A.8 only. |
-| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206113968729` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `docs/27`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
+| **`Σ_k J_k = 5ω(5)`** as an identity | §3 | The numerical check (`docs/27`) is a script, not a proof. The closed form is proved in prose in `docs/25` Lemma A.8 only. (`J₅ = 0` because `𝒟₅` is a null set — this is the analytic shadow of the machine-checked `cardFactors_le_four_of_rough`.) |
+| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206115827491` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `docs/27`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
 | **The linear sieve with weights** (Rosser–Iwaniec, `F(5/2) = (4/5)e^γ`) | §6 | Not in Mathlib. `docs/26` fills the gap in prose. |
 | **Selberg upper-bound strengthening** (§8) | §8 | Not formalised, and depends on a numerical `G(N^{1/4})` that is not enclosed. |
 
