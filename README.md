@@ -156,7 +156,7 @@ is included, so GitHub's "Cite this repository" button works.
 TLSxty (dir.), written by an AI agent (DeepSeek-V4.1-Flash, build 1017, reasoning max,
 DeepSeek Harness) under human direction. Central rough candidates: at most 20.63 % have a
 complement with exactly three prime factors. Unrefereed paper draft, 2026.
-https://github.com/TLSxty/goldbach-p3-notes
+https://github.com/TLSxty/goldbach-omega3-density
 ```
 
 **Please cite it as an unrefereed preprint draft and say so when you do.** If the
