@@ -71,7 +71,7 @@ multiplicity. Then
 
 Sharper, and rigorous: `P₃·F(5/2) ≤ 0.206115827491` and the Fundamental-Lemma
 error factor is `1/(1−2η₀) = 1.00064`, giving `≤ 0.206248`, i.e. **headroom 1.454561×**,
-absolute gap `≥ 0.093753` (31.25 % of the threshold).
+absolute gap `≥ 0.093752` (31.2507 % of the threshold).
 
 Replacing the linear sieve by a Selberg upper-bound sieve improves the constant to
 `0.163581` (headroom 1.834×), at the cost of an unquantified `G(N^{1/4})`.
@@ -79,7 +79,7 @@ Replacing the linear sieve by a Selberg upper-bound sieve improves the constant 
 ## The one-page logic
 
 ```
-T_N = ⅓·|𝒜_N*|                       threefold counting  (§2)
+T_N ≤ ⅓·|𝒜_N*|                        tripling count      (§2)
     ≤ ⅓·3N₃·V₁(z)·F(5/2)              linear sieve        (§6)
 ⟹  T_N/|C_N| ≤ (N₃/|I_z|)·F(5/2)·(1+η)/(1−η)
                                       V₁ cancels exactly  (Fund. Lemma, §9, |η| ≤ η₀)
@@ -102,7 +102,7 @@ so the two `V₁`'s are literally the same number.
 
 | ingredient | what it is | status |
 |---|---|---|
-| §2 threefold counting | each `W` with `Ω_z = 3` has exactly 3 prime factors, hence exactly 3 pairs `(m,n)` with `mn = W` | elementary |
+| §2 tripling count | each `W` with `Ω_z = 3` gives 3 *slots*; distinct pairs are `μ(W) ∈ {1,2,3}`, so `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`. Only `|𝒜_N*| ≤ 3N₃` is used (upper bound ⇒ defect is harmless) | elementary |
 | §3 `N_k = (N/3L)·J_k·(1+θ_k)`, `\|θ_k\| ≤ 16/L` | Buchstab volume asymptotics; `J₁ = 1`, `J₂ = ln 4` **exact** | Appendix A §A.8 |
 | §4 local density `1/φ(d)` | `p ≤ z` ⟹ `p ∤ m`, `p ∤ n`; one residue class out of `p−1` | elementary |
 | §5 distribution level `θ = 1/2` | Fouvry–Tenenbaum convolution principle (Lemma 4.10), `Q ≤ X^{1/2}/(log X)^A`; `β = 1_{n>z prime} ∈ SW(1,K)` unconditionally | published theorem (Trans. AMS **375** (2022) 245–299, DOI 10.1090/tran/8442) + §5.4 |
@@ -134,7 +134,7 @@ re-derived:
 ## Reproduction
 
 ```bash
-python scripts/h16v4.py 7          # N = 10^7: |I_z|, N3, |C_N|, T_N, |𝒜_N| = 3N3, |𝒜_N*| = 3T_N
+python scripts/h16v4.py 7          # N = 10^7: |I_z|, N3, |C_N|, T_N, slots vs. de-duplicated counts, e(N)
 python scripts/h16v4.py 8          # N = 10^8, ~11 min
 python scripts/h17dyadic.py        # dyadic block count B(N) = O(L)
 python scripts/h20rigor3.py        # strict enclosures for J3, J4, P3, P3*F(5/2)   (~5 min)
@@ -149,8 +149,10 @@ Measured values (full enumeration):
 
 | `N` | `\|I_z\|` | `N₃` | `N₃/\|I_z\|` | `\|C_N\|` | `T_N` | `T_N/\|C_N\|` | `\|𝒜_N\|` vs `3N₃` | `\|𝒜_N*\|` vs `3T_N` |
 |---|---|---|---|---|---|---|---|---|
-| `10⁷` | 545,289 | 60,510 | 0.110969 | 158,418 | 17,515 | **0.110562** | 181,530 ✓ | 52,545 ✓ |
-| `10⁸` | 4,957,370 | 618,183 | 0.124700 | 1,305,242 | 162,830 | **0.124751** | 1,854,549 ✓ | 488,490 ✓ |
+| `10⁷` | 545,289 | 60,510 | 0.110969 | 158,418 | 17,515 | **0.110562** | 181,530 ✓ (set: 177,816) | 52,545 ✓ (set: 51,471) |
+| `10⁸` | 4,957,370 | 618,183 | 0.124700 | 1,305,242 | 162,830 | **0.124751** | 1,854,549 ✓ (set: 1,833,930) | 488,490 ✓ |
+
+> The "set" figures are the de-duplicated counts: `|𝒜_N| = 3N₃ − e(N)` with `e(N) = 3,714` at `10⁷` (2.05 %) and `20,619` at `10⁸` (1.11 %), i.e. the defect decays like `N^{−1/5}`. Only `|𝒜_N*| ≤ 3N₃` is ever used, so the defect cannot weaken the bound; see `docs/24` Lemma 2.1.
 
 Both converge from below to `P₃ = 0.1446571`, and the bound-to-truth ratio converges to
 `F(5/2) = 1.424858` — i.e. the only waste in the argument is the sieve loss itself.
@@ -168,6 +170,7 @@ All satisfy `|c_k| < 16 = C₁`, and `c₄` is still moving toward `−6.15` —
 ## Layout
 
 ```
+PAPER.md           self-contained paper draft (English; every step marked ⟦HERE⟧ or ⟦EXT⟧)
 README.md          this file
 NOTICE.md          attribution, references, "not peer reviewed"
 FORMALIZATION.md   what is machine-checked and what is not  ← read this
@@ -252,8 +255,9 @@ discussions") would misrepresent what happened here.
 
 **The AI did the load-bearing work.** Specifically, the agent:
 
-* found the reduction to a one-dimensional sieve and the **threefold counting** identity
-  `|𝒜_N| = 3N₃` that makes the sieve one-dimensional (§2);
+* found the reduction to a one-dimensional sieve and the **tripling count**
+  `T_N ≤ ⅓|𝒜_N^*|` (as a set, `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`) that makes
+  the sieve one-dimensional (§3 of `PAPER.md`, §2 of `docs/24`);
 * discovered that the sieve factor `V₁` **cancels exactly** between numerator and
   denominator, which is the entire reason the bound reaches `0.206` instead of `0.35`;
 * located **Fouvry–Tenenbaum Lemma 4.10** as the distribution-level input, and verified
@@ -262,21 +266,32 @@ discussions") would misrepresent what happened here.
   `J₃, J₄`, and every number in §10;
 * wrote the Lean formalisation, found and fixed its own errors, and produced the
   numerical scripts;
-* **found and corrected its own three serious mistakes** — the `O(1/L)` error order
+* **found and corrected its own serious mistakes** — the `O(1/L)` error order
   (three orders of magnitude wrong), the `𝒟_k` ordering constraint (which had
-  corrupted `J₃` and `J₄`), and the `1_𝒬 ∉ SW(1,K)` misreading.
+  corrupted `J₃` and `J₄`), the `1_𝒬 ∉ SW(1,K)` misreading, the normalisation
+  `Σₖ Jₖ = 5e^{−γ}` (wrong; it is `5ω(5)`, where `ω` is Buchstab), and the claim
+  `|𝒜_N| = 3N₃` as an identity between sets (wrong; the equality holds only for
+  counted slots, with defect `e(N) = O(N^{4/5})`).
 
-The human's contribution was two conceptual observations, both of which were decisive
-at the moment they were made:
+The human's contribution was two conceptual observations — both decisive at the moment
+they were made — plus one persistent line of questioning:
 
-1. **The threefold counting of §2** — replacing the earlier `c(W) ∈ {1,2}` case analysis
-   by counting each product three times. (Suggested from a non-specialist's intuition
-   about "why not count the factorisations directly"; it took the agent several hours
-   to see that it worked.)
+1. **The tripling count** (§3 of `PAPER.md`) — replacing the earlier `c(W) ∈ {1,2}` case
+   analysis by counting each product three times. (Suggested from a non-specialist's
+   intuition about "why not count the factorisations directly"; it took the agent several
+   hours to see that it worked. The multiplicity defect `e(N)` came later, and the human's
+   original suggestion was in the *slot* form, which is the form that is correct.)
 2. **The `1_𝒬` correction** — the observation that in Fouvry–Tenenbaum the set `𝒬` is
    the **sums of two squares**, not the primes, so `1_𝒬 ∉ SW(1,K)` says nothing about
    the prime indicator. This unblocked a bottleneck the agent had declared closed. It
    is the single most important step in the whole project.
+3. **Asking *why*, twice, instead of accepting a verdict.** On being told "the `SW`
+   step is ineffective, `N₀` cannot be given", the human pushed back rather than
+   accepting it; on being told the only route was BFI's dispersion argument, the human
+   again said "let us try anyway". That is what produced `docs/30`–`docs/31` and the
+   split of the gap into `(S1)`–`(S4)`. Whether the tokens were worth it is still open;
+   the honest answer is that it changed the *description* of the result — from "a gap"
+   to "one identifiable gap with three of its four parts closed" — without closing it.
 
 Plus: deciding to abandon the original platform framing, insisting on honest
 bookkeeping of what had been refuted, and paying for the tokens.

@@ -21,7 +21,7 @@ import numpy as np
 EG = 0.5772156649015329
 EULER_GAMMA = EG
 TWOV = 2.0 * math.exp(EG)          # 2e^gamma = 3.5621448
-P3_ASYM = 0.144657013684           # J3/SumJ
+P3_ASYM = 0.144657013684           # J3/Sum_{k<=4} J_k ; 区间 [0.144656919795, 0.144657107572]
 
 
 # ---------- 筛法原语 ----------
@@ -222,8 +222,12 @@ def run(N):
     print(f"  F(5/2) = {F52:.9f}   f(5/2) = {f52:.9f}")
     print(f"  界 = (N3/|I_z|)*F(5/2) = {bd:.6f}   (真值 {T/Cn:.6f}, "
           f"比值 {bd/(T/Cn):.4f}, 余量 {0.30/bd:.4f})")
+    # 最终界要用 /(1-2*eta0)：eta0 = e^{-5 log 5} = 3.2e-4（基本引理 / 补篇 A §A.8）
+    eta0 = 5.0 ** -5
     bd_inf = P3_ASYM * F52
-    print(f"  渐近界 = P3*F(5/2) = {bd_inf:.6f}   余量 {0.30/bd_inf:.4f}")
+    bd_fin = bd_inf / (1 - 2 * eta0)
+    print(f"  渐近界 = P3*F(5/2) = {bd_inf:.9f}   (P3 = J3/SumJ_k, k<=4)")
+    print(f"  最终界 = P3*F(5/2)/(1-2*eta0) = {bd_fin:.9f}   余量 {0.30/bd_fin:.6f}")
 
     # ------- Selberg 加强 -------
     V1 = float(np.prod([1.0 - 1.0 / (p - 1) for p in primes_upto(z)

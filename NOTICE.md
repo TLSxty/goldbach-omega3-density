@@ -59,22 +59,29 @@ its unrefereed status with it.
   purely multiplicative question about `Ω_z` alone. Measured agreement:
   `|C_N|/(|I_z|V₁) = 0.999979 / 1.000011` and `Num/(N₃V₁) = 0.996313 / 1.000420`
   at `N = 10⁷ / 10⁸`.
-* **The threefold counting** `T_N = ⅓|𝒜_N*|`. Each `W` with `Ω_z(W) = 3` has exactly
-  three prime factors counted with multiplicity, hence exactly three pairs `(m, n)` with
-  `mn = W`. This removes a non-multiplicative constraint (`m ≤ n²`) that an earlier draft
-  imposed to sharpen the count, and thereby *loosens* the sieve input while *tightening*
-  the final constant from `0.245172` to `0.206116`.
+* **The tripling count** `T_N ≤ ⅓|𝒜_N*|`. Each `W` with `Ω_z(W) = 3` has exactly
+  three prime factors counted *with multiplicity*, hence three *slots* `(W/qᵢ, qᵢ)` with
+  `mn = W`. Two honest qualifications: the slots are not always distinct pairs (for
+  `W = q²r` two coincide, for `W = q³` all three do), so as a **set**
+  `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`, measured `e/(3N₃) = 2.05%` at `10⁷` and
+  `1.11%` at `10⁸`; and the multiplicity is `3/2/1/0` per `W`, not the constant `3`, which
+  the sieve absorbs because its bound is monotone in the total weight. What survives is the
+  inequality needed. This removes a non-multiplicative constraint (`m ≤ n²`) that an
+  earlier draft imposed to sharpen the count, and thereby *loosens* the sieve input while
+  *tightening* the final constant from `0.245172` to `0.206248`.
 * **The volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)` with `|θ_k| ≤ C₁/L = 16/L` and
   `J_k = (1/k!)∫_{𝒟_k} ∏_{i<k} du_i/(u_i(1−Σu))`, `J₂ = ln 4` **exact**, and the
   identification `Σ_k J_k = 5ω(5)` — **exact** as an identity (`docs/25` Lemma A.8),
-  checked numerically to `8×10⁻⁵`. The explicit constant `C₁ = 16` is assembled in
+  checked numerically to `6.4×10⁻²¹` (three independent quadrature routes for `J₃, J₄`, and `5ω(5)` against their sum). The explicit constant `C₁ = 16` is assembled in
   `docs/25` §A.8 from six tracked error terms, each with a stated bound; the measured
   values are `|c_k| ≤ 9.14` at `N = 10⁷` and `≤ 6.15` at `N = 10⁸`, all below 16, and
   `c₄` is still decreasing toward its limit — consistent with `θ_k = O(1/L)`.
 * **The dimension count `κ = 1`.** The pair `(m, n)` looks two-dimensional, but the
-  sifting condition acts only on the product `mn`, and each product occurs exactly three
-  times, so this is a one-dimensional sieve with constant multiplicity 3. Getting this
-  wrong doubles the constant (`(2e^γ/s)²` instead of `2e^γ/s`) and the bound fails.
+  sifting condition acts only on the product `mn`, and each product occurs at most three
+  times, so this is a one-dimensional sieve with multiplicity bounded by 3. Getting the
+  dimension wrong doubles the constant (`(2e^γ/s)²` instead of `2e^γ/s`) and the bound
+  fails; getting the multiplicity slightly wrong costs at most a factor `3/1` on a count
+  that is then compared against `3N₃` itself, which is why the defect `e(N)` is harmless.
 * **The quantitative record of ~30 routes that were tried and refuted**
   (`docs/06`, `docs/07`, `docs/14`–`docs/23`), each with a script name and a number.
 
