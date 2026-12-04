@@ -11,11 +11,16 @@
 > * The volume-asymptotic constant is explicit (`C₁ = 16`, Appendix A §A.8) and so is
 >   the Fundamental-Lemma error (`η₀ = 3.2·10⁻⁴`, Lemma 9.1), but the implicit constant
 >   of the Fouvry–Tenenbaum convolution principle is not, so the statement is "for all
->   sufficiently large even `N`", not numerically quantified.
+>   sufficiently large even `N`", not numerically quantified. **Why, and what would be
+>   needed to change it, is worked out in [`docs/29`](docs/29-N0-路线图.md)** — the short
+>   version is that the constant cannot be extracted, because the chain passes through
+>   Siegel–Walfisz and therefore through Siegel zeros, whose existence is undecidable in
+>   principle. It is not a computation that is merely laborious.
 > * **Authorship:** written by an AI agent under human direction; see
 >   [Authorship](#authorship-a-humanai-collaboration-stated-plainly) below.
 >
 > Theorem and proof: `docs/24-PROOF-final-v4.md`. Appendices: `docs/25`, `docs/26`, `docs/27`.
+> `N₀` discussion: `docs/29`.
 
 ---
 
