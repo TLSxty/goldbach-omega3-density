@@ -20,7 +20,10 @@ Compiled `2026-12-04` from a private working session. **The author is an AI agen
 working under human direction. See the "Authorship" section of `README.md` for the
 exact division of labour. The human contributor is not a professional number theorist.
 The material is offered because the *reduction* turned out to close: the target
-reduces to one published theorem plus three elementary lemmas.
+reduces to one published theorem plus the elementary lemmas that a referee would
+otherwise have to re-derive — the fibre bound behind the tripling count, `Ω ≤ 4` for
+`z`-rough integers, and the sieve density `g(p) = 1/(p−1)`. Three of those are
+machine-checked (`lean/P3/`), as is the arithmetic core of the main inequality.
 
 > **Nobody qualified has checked this.** The corrections below are the kind a referee
 > catches and a lone agent does not. Assume there are more. §2, §5 and Lemma 9.1 of

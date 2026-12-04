@@ -81,7 +81,7 @@ The last command prints exactly **eleven** `#print axioms` lines —
 | **Selberg upper-bound strengthening** (§8) | §8 | Not formalised, and depends on a numerical `G(N^{1/4})` that is not enclosed. |
 
 So: **the paper's Theorem is not machine-checked.** What is machine-checked is the
-40-line arithmetic inequality at its centre, plus three elementary counting lemmas that
+40-line arithmetic inequality at its centre, plus the elementary counting lemmas that
 are usually waved through with "obviously":
 
 - `Ω(m) ≤ 4` for `z`-rough `m < (z+1)^5` (`P3/Basic.lean`), which is why `J₅ = 0`;
@@ -89,7 +89,10 @@ are usually waved through with "obviously":
 - `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
 
 None of the three is deep. They are formalised because each is a place where an
-off-by-one would silently change a constant in the final bound.
+off-by-one would silently change a constant in the final bound. (The count of *named
+theorems* is eleven, but three of those are re-statements of the same fibre argument in
+increasingly aggregated form, and four more are counting bookkeeping for the density
+computation.)
 
 ---
 
