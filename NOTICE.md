@@ -33,6 +33,22 @@ reduces to one published theorem plus three elementary lemmas.
 > also **rules out the lower-bound-sieve alternative**: `|C_N| ≥ |I_z|V₁f(5/2)` gives
 > `0.3568 > 0.30`, a hard failure. See `docs/24` Lemma 9.1.
 
+> **The one number that is not explicit.** The Fouvry–Tenenbaum convolution principle
+> supplies its error with a constant `C(A, K, ε)` that we neither extract nor bound. So
+> the theorem reads "for all sufficiently large even `N`", not "for all `N ≥ N₀`" with an
+> `N₀` you could write down. This is not a gap in the logic — the lemma holds for each
+> fixed choice of the parameters — but a reader who wants a numerical threshold will find
+> this unsatisfying. `docs/24` §14 lists it as the first open item.
+
+## Licensing
+
+* **Code** — `scripts/`, `lean/` — is under the **MIT** licence (`LICENSE`).
+* **Prose** — `docs/`, `README.md`, `NOTICE.md`, `FORMALIZATION.md` — is under
+  **CC BY 4.0** (`LICENSE-CC-BY-4.0`).
+
+Attribution in both cases may be satisfied by the citation given in `README.md` and
+`CITATION.cff`. When reusing the argument, please carry its unrefereed status with it.
+
 ## What is original here (in the search that was performed — not a claim of priority)
 
 * **The exact cancellation of the sieve factor.** The target quantity is

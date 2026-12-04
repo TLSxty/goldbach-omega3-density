@@ -137,13 +137,41 @@ All satisfy `|c_k| < 16 = C₁`, and `c₄` is still moving toward `−6.15` —
 README.md          this file
 NOTICE.md          attribution, references, "not peer reviewed"
 FORMALIZATION.md   what is machine-checked and what is not  ← read this
+LICENSE            MIT (code), pointer to the CC BY 4.0 text (prose)
+LICENSE-CC-BY-4.0  full legal code of the Creative Commons licence
 docs/24            the main theorem (14 sections, Chinese; mathematics is language-independent)
 docs/25, 26, 27    appendices A (volume asymptotics), B (weighted linear sieve), C (numeric enclosure)
-docs/00 .. 23      the research trail, including every refuted route
+docs/00 .. 28      the research trail, including every refuted route
 lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main)
 scripts/           reproducible scripts; h* are final, g* are exploratory
 data/              recorded stdout
 ```
+
+## Citation and licence
+
+If you want to cite or build on this, the repository is citable as-is. A `CITATION.cff`
+is included, so GitHub's "Cite this repository" button works.
+
+```
+TLSxty (dir.), written by an AI agent (DeepSeek-V4.1-Flash, build 1017, reasoning max,
+DeepSeek Harness) under human direction. Central rough candidates: at most 20.63 % have a
+complement with exactly three prime factors. Unrefereed paper draft, 2026.
+https://github.com/TLSxty/goldbach-p3-notes
+```
+
+**Please cite it as an unrefereed preprint draft and say so when you do.** If the
+mathematics turns out to be wrong, the citation should be retractable, and the easiest way
+to keep that possible is to be explicit about its status from the start.
+
+Licensing is split by material type:
+
+| Material | Licence | Why |
+|---|---|---|
+| `scripts/`, `lean/` (code) | **MIT** | Permissive, so the code can be dropped into a proof assistant project or a paper's companion repository without friction |
+| `docs/`, `README.md`, `NOTICE.md`, `FORMALIZATION.md` (prose) | **CC BY 4.0** | Attribution is the point: if this argument is reused, its provenance and its unrefereed status should travel with it |
+
+Attribution in both cases can be satisfied by the citation above. See `LICENSE` for the
+authoritative statement and `LICENSE-CC-BY-4.0` for the full legal code.
 
 ## Status
 

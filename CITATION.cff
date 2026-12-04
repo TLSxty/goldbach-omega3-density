@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  If you cite or build on this work, please cite it as an UNREFEREED
+  PAPER DRAFT, not as a published result. The preferred entry is below;
+  a BibTeX rendering is given in README.md.
+title: >-
+  Central rough candidates: at most 20.63 % have a complement with
+  exactly three prime factors
+abstract: >-
+  Fix a large even N, let z = floor(N^(1/5)), and let C_N be the set of
+  m in (N/3, 2N/3] such that both m and N - m are free of prime factors
+  at most z. Writing Omega for the number of prime factors counted with
+  multiplicity, it is shown unconditionally that
+  #{m in C_N : Omega(N - m) = 3} <= 0.206247 * |C_N| * (1 + o(1)),
+  which is below 3/10. The proof is elementary in its inputs: the only
+  external ingredients are the prime number theorem in arithmetic
+  progressions (Siegel-Walfsz), Brun-Titchmarsh, phi(k) >> k/loglog k,
+  the Fouvry-Tenenbaum convolution principle (Trans. Amer. Math. Soc.
+  375 (2022) 245-299), and the Rosser-Iwaniec linear sieve. No GRH,
+  no Elliott-Halberstam, no Bombieri-Vinogradov, no BFI.
+type: unpublished
+authors:
+  - name: TLSxty
+    website: "https://github.com/TLSxty"
+date-released: 2026-12-04
+repository-code: "https://github.com/TLSxty/goldbach-p3-notes"
+url: "https://github.com/TLSxty/goldbach-p3-notes"
+license: MIT
+keywords:
+  - analytic number theory
+  - Goldbach conjecture
+  - sieve methods
+  - Rosser-Iwaniec linear sieve
+  - Buchstab identity
+  - Fouvry-Tenenbaum convolution principle
+  - parity barrier
+  - Lean 4
+  - formalisation
+notes: >-
+  Licensing is split by material type: the code (scripts/, lean/) is MIT,
+  which is what the `license` field above records because CFF takes a
+  single SPDX identifier; the prose (docs/, README.md, NOTICE.md,
+  FORMALIZATION.md) is CC BY 4.0. Both require attribution, satisfiable
+  by the citation above. See LICENSE and LICENSE-CC-BY-4.0.
+  Authorship and status, stated plainly: the mathematics and the writing
+  were produced by an AI agent (DeepSeek-V4.1-Flash, build 1017,
+  reasoning level max, running in DeepSeek Harness) working under human
+  direction; the human supplied two decisive conceptual observations and
+  the direction. See the "Authorship" section of README.md. The
+  arithmetic core (Omega <= 4, the local sieve density g(p) = 1/(p-1),
+  and the conditional inequality that turns the sieve bound into
+  T <= (3/10)C) is machine-checked in Lean 4.36.0 + Mathlib with zero
+  `sorry`; everything analytic is cited from the literature, not
+  verified. FORMALIZATION.md gives the exact split. This work has not
+  been peer reviewed, has not been submitted anywhere, and is not on
+  arXiv. Corrections found after release are recorded in NOTICE.md.
