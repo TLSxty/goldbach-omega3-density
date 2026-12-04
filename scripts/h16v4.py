@@ -4,7 +4,11 @@ h16v4.py -- 验证 PROOF_final_v4.md 的"三倍计数"表述与最终常数.
 要点:
   A_N   = {(m,n): n>z 素, P^-(m)>z, Omega_z(m)=2, mn in (N/3, 2N/3]}
   A_N^* = {(m,n) in A_N : P^-(N-mn) > z}
-  引理 2.1:  |A_N| = 3*N3,  |A_N^*| = 3*T_N,  T_N = |A_N^*|/3
+  引理 2.1:  |A_N| = 3*N3 - e(N),  |A_N^*| = 3*T_N - e*(N)
+             e(N) = sum_{W in I_z, Omega_z(W)=3} (3 - mu(W))  = O(N^{4/5})
+             （mu = 互异素因子个数；W=q^2 r 时少 1，W=q^3 时少 2）
+             由 e>=0 得  |A_N| <= 3*N3,  T_N <= |A_N^*|/3
+             本脚本同时报告「按槽计」与「去重」两个数。
 
   最终:      T_N/|C_N| <= (N3/|I_z|) * F(5/2)
   Selberg:   T_N/|C_N| <= P3 / (G(N^{1/4}) * V1)
@@ -178,10 +182,38 @@ def run(N):
                     if len(f2) == 2 and min(f2) > z:
                         ok += 1
         cnt_pairs += ok
-    print(f"  组合校验: #{W} 个 W, 其中分解失败 {bad} 个; "
-          f"累计合法配对数 = {cnt_pairs}, 3*N3 = {3*N3}, T*3 = {3*T}")
-    print(f"  ==> |A_N| = {cnt_pairs} (应 = 3N3 = {3*N3}), "
-          f"|A_N^*| = {3*T} (应 = 3T = {3*T})")
+    def facs_of(w, spf):
+        x = int(w); fs = []
+        while x > 1:
+            pp = int(spf[x]); fs.append(pp)
+            while x % pp == 0: x //= pp
+        return fs
+    # 去重版：互异数对个数 = 互异素因子个数 mu(W)
+    def mu_of(w):
+        x = int(w); last = -1; c = 0
+        while x > 1:
+            pp = int(spf[x])
+            if pp == last: return -1        # 不应发生：W 是 Omega=3 的平方自由？否，见下
+            last = pp; c += 1
+            while x % pp == 0: x //= pp
+        return c
+    e_cnt = 0
+    for w in W:
+        x = int(w); mu = 0
+        while x > 1:
+            pp = int(spf[x]); mu += 1
+            while x % pp == 0: x //= pp
+        e_cnt += 3 - mu
+    slots = cnt_pairs
+    dedup = slots - e_cnt
+    print(f"  组合校验: #{W} 个 W, 其中分解失败 {bad} 个")
+    print(f"    按槽计  (对数, 带重数) = {slots}   应等于 3*N3 = {3*N3}"
+          f"   {'OK' if slots == 3*N3 else 'FAIL'}")
+    print(f"    e(N) = sum(3-mu(W)) = {e_cnt}"
+          f"   (其中 W=q^2r 计 {sum(1 for w in W if len(set(facs_of(w, spf)))== 2)} 个)")
+    print(f"    去重后  |A_N| = 3*N3 - e(N) = {3*N3} - {e_cnt} = {dedup}"
+          f"   <= 3N3 {'OK' if dedup <= 3*N3 else 'FAIL'}")
+    print(f"  ==> 引理 2.1 的等式形式只对「按槽计」成立；集合形式必须减 e(N)")
 
     # ------- 界 -------
     F52 = TWOV / 2.5
