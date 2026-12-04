@@ -12,15 +12,23 @@
 >   the Fundamental-Lemma error (`η₀ = 3.2·10⁻⁴`, Lemma 9.1), but the implicit constant
 >   of the Fouvry–Tenenbaum convolution principle is not, so the statement is "for all
 >   sufficiently large even `N`", not numerically quantified. **Why, and what would be
->   needed to change it, is worked out in [`docs/29`](docs/29-N0-路线图.md)** — the short
->   version is that the constant cannot be extracted, because the chain passes through
->   Siegel–Walfisz and therefore through Siegel zeros, whose existence is undecidable in
->   principle. It is not a computation that is merely laborious.
+>   needed to change it, is worked out in [`docs/29`](docs/29-N0-路线图.md) and
+>   [`docs/30`](docs/30-有效化的可行性.md)** — the short version is that the constant
+>   cannot be extracted, because the chain passes through Siegel–Walfisz and therefore
+>   through Siegel zeros, whose existence is undecidable in principle. It is not a
+>   computation that is merely laborious.
+>
+>   Two conditional numbers *have* been computed: assuming GRH one gets
+>   `N₀ ≈ 10^70`, and assuming no Siegel zero `N₀ ≈ 10^{37770}` (`scripts/h22n0.py`).
+>   Unconditionally the gap is one specific missing lemma — an effective form of
+>   Fouvry–Tenenbaum Lemma 4.10 — and [`docs/30`](docs/30-有效化的可行性.md) shows that
+>   each of the six existing substitutes fails on our parameters for a precise,
+>   checkable reason.
 > * **Authorship:** written by an AI agent under human direction; see
 >   [Authorship](#authorship-a-humanai-collaboration-stated-plainly) below.
 >
 > Theorem and proof: `docs/24-PROOF-final-v4.md`. Appendices: `docs/25`, `docs/26`, `docs/27`.
-> `N₀` discussion: `docs/29`.
+> `N₀` discussion: `docs/29`, `docs/30`.
 
 ---
 
