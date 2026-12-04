@@ -3,16 +3,28 @@
 ## Status
 
 **A paper draft containing a complete, unconditional analytic proof.** It has *not* been
-peer reviewed, *not* submitted anywhere, and *not* formalised in Lean. Two `o(1)`
-constants are not made explicit, so the theorem is "for all sufficiently large even `N`",
-not numerically quantified. "Unconditional" here means: the only external inputs are
-published theorems, and no unproven hypothesis (GRH, Elliott–Halberstam,
-Bombieri–Vinogradov, BFI, Selberg's eigenvalue conjecture, the `21/41` level of `τ₃`, …)
-is assumed.
+peer reviewed, *not* submitted anywhere, and *not* formalised in Lean
+(a **conditional** core — the arithmetic inequality plus the `Ω_z ≤ 4` and local-density
+lemmas — *is* machine-checked in Lean 4.36.0 + Mathlib: `P3/Basic.lean`,
+`P3/Density.lean`, `P3/Main.lean`, no `sorry`, axioms only `propext / Classical.choice /
+Quot.sound`). The volume-asymptotic constant `C₁ = 16` and the Fundamental-Lemma error
+`η₀ = e^{−s log s + O(s)} → 3.2·10⁻⁴` are explicit; the implicit constant of the
+Fouvry–Tenenbaum convolution principle is not, so the theorem is "for all sufficiently
+large even `N`", not numerically quantified. "Unconditional" here means: the only
+external inputs are published theorems, and no unproven hypothesis (GRH,
+Elliott–Halberstam, Bombieri–Vinogradov, BFI, Selberg's eigenvalue conjecture, the
+`21/41` level of `τ₃`, …) is assumed.
 
 Compiled `2026-12-04` from a private working session. The author is not a professional
 number theorist. The material is offered because the *reduction* turned out to close:
 the target reduces to one published theorem plus three elementary lemmas.
+
+> **One correction to flag.** Early versions wrote `|C_N| = |I_z|·V₁·(1+O(1/L))`. That is
+> wrong: the fundamental lemma at sifting depth `s = log X/log z → 5` has error
+> `e^{−s log s + O(s)} → 3.2·10⁻⁴`, not `O(1/L) ≈ 10⁻⁷`. The correction costs the factor
+> `1/(1−2η₀) = 1.00064` and the theorem survives (`0.206247` instead of `0.206114`), but it
+> also **rules out the lower-bound-sieve alternative**: `|C_N| ≥ |I_z|V₁f(5/2)` gives
+> `0.3568 > 0.30`, a hard failure. See `docs/24` Lemma 9.1.
 
 ## What is original here (in the search that was performed — not a claim of priority)
 
@@ -28,9 +40,13 @@ the target reduces to one published theorem plus three elementary lemmas.
   `mn = W`. This removes a non-multiplicative constraint (`m ≤ n²`) that an earlier draft
   imposed to sharpen the count, and thereby *loosens* the sieve input while *tightening*
   the final constant from `0.245172` to `0.206114`.
-* **The volume asymptotics** `N_k = (N/3L)J_k(1+O(1/L))` with
+* **The volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)` with `|θ_k| ≤ C₁/L = 16/L` and
   `J_k = (1/k!)∫_{𝒟_k} ∏_{i<k} du_i/(u_i(1−Σu))`, `J₂ = ln 4` **exact**, and the
-  identification `Σ_k J_k = 5e^{−γ}` (verified numerically to `9×10⁻⁶`).
+  identification `Σ_k J_k = 5e^{−γ}` (verified numerically to `8×10⁻⁵`, and *exact* as an
+  identity). The explicit constant `C₁ = 16` is assembled in `docs/25` §A.8 from six
+  tracked error terms, each with a stated bound; the measured values are `|c_k| ≤ 9.14`
+  at `N = 10⁷` and `≤ 6.15` at `N = 10⁸`, all below 16, and `c₄` is still decreasing
+  toward its limit — consistent with `θ_k = O(1/L)` rather than a coincidence.
 * **The dimension count `κ = 1`.** The pair `(m, n)` looks two-dimensional, but the
   sifting condition acts only on the product `mn`, and each product occurs exactly three
   times, so this is a one-dimensional sieve with constant multiplicity 3. Getting this
@@ -48,10 +64,19 @@ arithmetic progressions (Siegel–Walfisz) and Brun–Titchmarsh.
 ## References (statements and constants only — no proof of theirs is reproduced)
 
 * É. Fouvry, G. Tenenbaum — *Multiplicative functions in large arithmetic progressions
-  and applications*, `arXiv:2004.04766v2`. **Lemma 4.10 (the convolution principle)** is
-  the one external analytic input: it gives level of distribution `1/2` for convolutions
-  `α ∗ β` with `β` of Siegel–Walsz type. The paper's own `x^{2/7}` threshold belongs to
-  its §5 application to `Λ(n₁)Λ(n₂)Λ(n₃)` and does **not** constrain Lemma 4.10.
+  and applications*, **Trans. Amer. Math. Soc. 375 (2022), no. 1, 245–299**,
+  DOI [10.1090/tran/8442](https://doi.org/10.1090/tran/8442) (arXiv:2004.04766).
+  **Formally published**, so it may be cited by journal. **Lemma 4.10 (the convolution
+  principle)** is the one external analytic input: it gives level of distribution `1/2`
+  for convolutions `α ∗ β` with `β` of Siegel–Walsz type, `Q ≤ X^{1/2}/(log X)^A`.
+  The lemma numbering was checked against arXiv **v4** and is identical to v2; the
+  paper's own `x^{2/7}` threshold appears **only** in Lemmas 4.7/4.8/4.9 (which
+  additionally require the sifting condition (4.9) `P⁻(n) > e^{(log₂ n)²}`) and does
+  **not** constrain Lemma 4.10.
+  **Caution:** the `𝒬` in their `1_𝒬 ∉ SW(1,K)` is the set of **sums of two squares**,
+  not the primes; the prime indicator satisfies `SW(1,K)` unconditionally
+  (`‖β‖_N = π(N)^{1/2}`, so the allowed error is `N/(log N)^{A+1/2}`, far above the main
+  term `π(N) = N/log N`).
 * H. Iwaniec — *On the error term in the linear sieve*; and *Sieve Methods* (with
   J. Friedlander, *Opera de Cribro*, AMS Colloq. Publ. **57** (2010), §6) — the linear
   sieve and the fundamental lemma.
