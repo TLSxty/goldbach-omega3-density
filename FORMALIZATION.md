@@ -12,9 +12,9 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 
 ## 1. Verified by machine
 
-Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`
-(plus `P3/Combined.lean`, which is those three concatenated, ending in eight `#print axioms`
-lines — this is the single entry point, and the one we actually run).
+Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`,
+`P3/Triple.lean` (plus `P3/Combined.lean`, which is those four concatenated, ending in
+eleven `#print axioms` lines — this is the single entry point, and the one we actually run).
 
 | Theorem | File | Statement |
 |---|---|---|
@@ -23,6 +23,9 @@ lines — this is the single entry point, and the one we actually run).
 | `GoldbachP3.pow_length_le_prod` | `P3/Basic.lean` | `(∀ p ∈ l, c ≤ p) ⟹ c^{len l} ≤ l.prod`. |
 | `GoldbachP3.density_unitPairs` | `P3/Density.lean` | For `p` prime, `c ≠ 0`: the number of unit pairs `(a,b)` with `ab = c` in `ZMod p` is `p−1`, i.e. density `1/(p−1)`. |
 | `GoldbachP3.card_unitPairs`, `card_units_zmod`, `unitPairs_eq_image`, `unitPairs_inj` | `P3/Density.lean` | The counting lemmas behind the above. |
+| `GoldbachP3.card_fibre_le` | `P3/Triple.lean` | For `W ≠ 0`, the fibre of `(m,n) ↦ mn` over `W` has at most `Ω_z(W)` elements. |
+| `GoldbachP3.card_fibre_le_three` | `P3/Triple.lean` | If in addition `Ω_z(W) = 3`, the fibre has at most `3` elements. |
+| `GoldbachP3.card_biUnion_fibre_le` | `P3/Triple.lean` | **The tripling count.** For a finite set `S` of nonzero `W` with `Ω_z(W) = 3`, the union of the fibres has at most `3·|S|` elements, i.e. `|𝒜_N| ≤ 3N₃`. |
 | `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206248`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
 | `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206248 < 3/10`. |
 
@@ -30,7 +33,7 @@ lines — this is the single entry point, and the one we actually run).
 `lean/lakefile.toml`). `#print axioms` on each named theorem reports exactly
 `[propext, Classical.choice, Quot.sound]` — the three standard Mathlib axioms. There is
 no `sorry`, no `axiom` declaration, no `native_decide`, and no `partial` in `P3/Basic`,
-`P3/Density`, `P3/Main`.
+`P3/Density`, `P3/Main`, `P3/Triple`.
 
 Reproduce with:
 
@@ -40,7 +43,8 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints exactly **eight** `#print axioms` lines —
+The last command prints exactly **eleven** `#print axioms` lines —
+`card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
 `cardFactors_le_four_of_rough`, `pow_cardFactors_le_of_rough`, `card_unitPairs`,
 `density_unitPairs`, `unitPairs_eq_image`, `card_units_zmod`, `density_bound`,
 `slack_positive` — and nothing else means success.
@@ -77,8 +81,15 @@ The last command prints exactly **eight** `#print axioms` lines —
 | **Selberg upper-bound strengthening** (§8) | §8 | Not formalised, and depends on a numerical `G(N^{1/4})` that is not enclosed. |
 
 So: **the paper's Theorem is not machine-checked.** What is machine-checked is the
-40-line arithmetic inequality at its centre, plus the two elementary counting lemmas
-(`Ω ≤ 4`, `g(p) = 1/(p−1)`) that are usually waved through with "obviously".
+40-line arithmetic inequality at its centre, plus three elementary counting lemmas that
+are usually waved through with "obviously":
+
+- `Ω(m) ≤ 4` for `z`-rough `m < (z+1)^5` (`P3/Basic.lean`), which is why `J₅ = 0`;
+- `g(p) = 1/(p−1)` for the sieve density, i.e. `κ = 1` and not `2` (`P3/Density.lean`);
+- `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
+
+None of the three is deep. They are formalised because each is a place where an
+off-by-one would silently change a constant in the final bound.
 
 ---
 

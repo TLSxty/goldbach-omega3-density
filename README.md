@@ -179,7 +179,7 @@ LICENSE-CC-BY-4.0  full legal code of the Creative Commons licence
 docs/24            the main theorem (14 sections, Chinese; mathematics is language-independent)
 docs/25, 26, 27    appendices A (volume asymptotics), B (weighted linear sieve), C (numeric enclosure)
 docs/00 .. 28      the research trail, including every refuted route
-lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main)
+lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main, Triple)
 scripts/           reproducible scripts; h* are final, g* are exploratory
 data/              recorded stdout
 ```
@@ -220,7 +220,7 @@ Draft, unpublished, not peer reviewed. Compiled `2026-12-04`.
 
 | | |
 |---|---|
-| **Machine-checked (Lean 4.36.0 + Mathlib)** | `Ω ≤ 4`; sieve density `g(p) = 1/(p−1)`; `density_bound` — the 40-line arithmetic implication that turns the sieve bound + Fundamental Lemma + volume asymptotics into `T ≤ (3/10)C` |
+| **Machine-checked (Lean 4.36.0 + Mathlib)** | `Ω ≤ 4`; sieve density `g(p) = 1/(p−1)`; the tripling-count fibre bound `|𝒜_N| ≤ 3N₃`; `density_bound` — the 40-line arithmetic implication that turns the sieve bound + Fundamental Lemma + volume asymptotics into `T ≤ (3/10)C` |
 | **Paper only** | Fouvry–Tenenbaum Lemma 4.10; Siegel–Walsz; Brun–Titchmarsh; the volume asymptotics `C₁ = 16`; the weighted linear sieve; the Selberg strengthening; every numerical enclosure |
 
 So: **the theorem is proved on paper, not verified by machine.** What the machine

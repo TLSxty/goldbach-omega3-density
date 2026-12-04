@@ -87,6 +87,7 @@ $T_N=\#\{m\in C_N:\Omega(N-m)=3\}$，$N_3=\#\{m\in I_z:\Omega_z(m)=3\}$。
 **已机器验证**（Lean 4.36.0 + Mathlib，零 `sorry`，公理只有 `propext / Classical.choice / Quot.sound`）：
 - $\Omega\le 4$（`cardFactors_le_four_of_rough`）
 - 筛密度 $g(p)=1/(p-1)$（`density_unitPairs`）
+- **三倍计数的纤维界** $|\mathcal A_N|\le 3N_3$（`card_biUnion_fibre_le`，`P3/Triple.lean`）
 - **主定理的算术内核** `density_bound`：由筛界 + 基本引理 + 体积渐近推出 $T\le(3/10)C$
 
 **未形式化**：Fouvry–Tenenbaum 引理 4.10、Siegel–Walsz、Brun–Titchmarsh、

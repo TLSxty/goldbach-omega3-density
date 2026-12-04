@@ -15,10 +15,10 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
-# The three modules that make up the checked core. `P3/Combined.lean` is a
-# self-contained concatenation of all three (plus `#print axioms`) so it can be
+# The four modules that make up the checked core. `P3/Combined.lean` is a
+# self-contained concatenation of all four (plus `#print axioms`) so it can be
 # checked on its own with `lake env lean P3/Combined.lean`; it is deliberately
 # NOT a member of the library, to avoid compiling everything twice.
 [[lean_lib]]
 name = "P3"
-globs = ["P3.Basic", "P3.Density", "P3.Main"]
+globs = ["P3.Basic", "P3.Density", "P3.Main", "P3.Triple"]

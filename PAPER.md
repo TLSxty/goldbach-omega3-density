@@ -174,6 +174,14 @@ $$
 
 The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 
+> **Machine-checked.** The fibre bound behind Lemma 3.1 — for $W\ne0$ the fibre of
+> $(m,n)\mapsto mn$ over $W$ has at most $\Omega_z(W)$ elements, hence at most $3$
+> when $\Omega_z(W)=3$, hence $|\mathcal A_N|\le3N_3$ after summing over $W$ — is
+> formalised as `card_fibre_le`, `card_fibre_le_three` and `card_biUnion_fibre_le`
+> in `lean/P3/Triple.lean` (no `sorry`, axioms `propext / Classical.choice /
+> Quot.sound`). What is *checked* is the inequality, not the identity
+> $|\mathcal A_N|=3N_3-e(N)$: the bound is what Theorem 1.1 consumes.
+
 > **Remark 3.2 (size of the defect).** $\mu(W)<3$ happens only for $W=q^2r$
 > (loses 1) or $W=q^3$ (loses 2), so
 > $$
@@ -695,7 +703,8 @@ $N$; and this manuscript has not been refereed by anyone.
 | Buchstab / Mertens | §5.2, §5.3 | normalisation of $J_k$ |
 
 Machine-checked companion: the arithmetic core of the inequality, together with
-three elementary lemmas, is formalised in Lean 4.36.0 with Mathlib and has no
+four elementary lemmas — including the fibre bound behind the tripling count of
+Section 3 — is formalised in Lean 4.36.0 with Mathlib and has no
 `sorry` and no extra axioms — see `FORMALIZATION.md` and `lean/P3/`. The four
 analytic inputs above are **not** formalised; Mathlib has none of them, and
 formalising them is a multi-year project.
