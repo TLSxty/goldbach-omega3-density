@@ -222,6 +222,28 @@ $$
 
 > **为什么这一步不能省.** 经典 SW 定理的一致性范围只到 $k\le(\log N_1)^C$；而 $SW(D,K)$ 的定义要求对**一切** $k\ge1$ 成立。大 $k$ 情形必须靠 Brun–Titchmarsh 加上 $\varphi(k)\gg k/\log\log k$ 补足，两者缺一不可。
 
+> **$\mathcal{CN}^*$ 与 $\tau_K$.** $\alpha_m=1_{\{P^-(m)>z,\ \Omega_z(m)=2\}}$ 是 $0/1$ 序列，$\beta_n=1_{\{n>z\ \text{素}\}}$ 亦然。故 (4.11) 的 $|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$ 对 $K=2$ 平凡成立（$\tau_2(m)\ge1$ 恒真），两者都属 $\mathcal{CN}^*$。
+
+### 5.5 筛维数是 1（不是 2）
+
+这一点必须单独说明，否则 $F(\frac52)=2e^\gamma/\frac52$ 这个常数就用错了。
+
+$(m,n)$ 看似是二维对象，但筛条件只作用在**乘积** $W=mn$ 上：$\mathcal A_N$ 中 $mn$ 恰好跑遍
+$$
+\{W\in(\tfrac N3,\tfrac{2N}3]:\ \Omega_z(W)=3\},
+$$
+且每个 $W$ 恰出现 $3$ 次（引理 2.1）。故筛问题等价于**对一个整数集合**（带常数重数 3）筛小素数，是**一维筛**。
+
+再核局部密度：$p\le z$ 时 $m,n$ 都是 $z$-粗糙的，故 $p\nmid mn$ 恒成立；
+在 $(\mathbb F_p^*)^2$ 上方程 $mn\equiv N$ 的解数为 $p-1$（每个 $m\not\equiv0$ 唯一确定 $n$），占 $(p-1)^2$ 的 $1/(p-1)$。
+故
+$$
+g(p)=\frac1{p-1}\ \ (p\le z,\ p\nmid N),\qquad\sum_{p\le z}g(p)\sim\log\log z\to\infty
+$$
+即**维数 $\kappa=1$**（若真是二维则 $g(p)=1-(1-1/p)^2\approx2/p$，$\kappa=2$，常数会是 $(2e^\gamma/s)^2$ 而非 $2e^\gamma/s$）。
+
+**核对**：由引理 4.1，$\mathcal A_N$ 的元素在模 $d\mid\mathcal P(z)$ 的各既约类中的期望数是 $|\mathcal A_N|/\varphi(d)=\prod_{p\mid d}\frac1{p-1}\cdot|\mathcal A_N|$，与 $\varphi(d)=\prod(p-1)$ 相容——正是 $\kappa=1$、$g(p)=1/(p-1)$ 的特征。
+
 ---
 
 ## 6. 线性筛上界
