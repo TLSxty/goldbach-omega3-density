@@ -188,13 +188,26 @@ $\text{bound}\approx0.20640<0.30$，余量 $1.4534$ 倍）。
 瓶颈已经完全移到 (S4)：筛法侧在 $L\ge167$ 就合格，Vinogradov–Korobov 侧要 $L\ge5.09\times10^{5}$，
 而 $N_0$ 由后者决定。
 
-与前三条不同，这条缺口不是「查表 / 算常数」，而是「重做一篇 Acta Mathematica 的论证并追踪常数」：
-BFI 原文在付费墙后不可得，FT 只引用不给证明（原文只写 *"a straightforward variation of
-[2, Theorem 0(b)]"*），Fouvry–Radziwiłł 复述的是结论而非推导。
+与前三条不同，这条缺口不是「查表 / 算常数」，而是「追踪一篇 Acta Mathematica 的证明里的常数」。
+**但它不是「材料拿不到」**——查证结果如下：
+
+| 材料 | 可获得性 |
+|---|---|
+| BFI 1986（Acta Math. 156） | Springer 付费墙；PDF 端点返回 259,043 字节 HTML 壳 |
+| **BFI 的官方更正**（arXiv:1903.01371，2019，3 页） | **公开可下载**，明写 *"The corrections do not affect the statements of any of the theorems in the paper"* |
+| BFI II（Math. Ann. 277） | **已下载**（GDZ，2,271,042 字节 / 35 页），纯扫描无文本层，需 OCR |
+| BFI III（JAMS 2） | ams.org 返回 403；**本文不需要**（它才把 level 推到 4/7，本文只要 1/2） |
+
+补丁的两处内容对本项目**都无害**：①Kloosterman 多重和的末项从 $D^2NRS^{-1}$ 削弱为 $D^2NR$，
+但原作者注明 *"In most of our uses of this lemma we have $S=1$ so things remain as before"*，
+而本文的用法正是 $S=1$（`24` 引理 5.1 的 $D=1$ 情形）；②分离变量论证改为按整体模数 $\delta q_0k$
+处理，代价只有 $x^{\varepsilon}$。因此 (S4) 的剩余难点是：(S4-a) 把 dispersion 中间那步
+对 $\beta$ 用 SW 的地方换成 §2–§4 的显式版本；(S4-b) 把 $(\log X)^{C}$ 型常数写成显式的
+$B(A,K,\varepsilon)$。**这两条是工作量问题，不是可获得性问题。**
 
 补一条**解析上的**确认，说明为什么现成品都不行：Fouvry–Radziwiłł 定理 1.1 的两项
 在 $M=X^a$、$N=X^{1-a}$、$Q=X^\theta$ 下分别要求 $a>(19+33\theta)/36$（$\theta=1/2$ 时 $a>71/72$）
-与 $a>29/14>1$（恒不可能），而我们 $a=p\in(3/5,4/5)$。
+与 $a>29/14>1$（恒不可能），而我们 $a=p\in(2/5,4/5)$。
 
 全部推导与数值见 **`29-N0-路线图.md`**，路线判据见 **`30-有效化的可行性.md`**，
 四段拆解与代价核算见 **`31-有效化-链条闭合.md`**。

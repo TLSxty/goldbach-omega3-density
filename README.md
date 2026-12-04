@@ -36,6 +36,15 @@
 >   Vinogradov–Korobov input, not by the sieve: the sieve side is already fine from
 >   `log N ≥ 167`). Note that Khale's region still permits one real zero, so even that
 >   number carries the "no Siegel zero for a finite set of moduli" hypothesis.
+>
+>   That last item is **not** blocked on access: BFI published their own correction
+>   ([arXiv:1903.01371](https://arxiv.org/abs/1903.01371), 2019), which states that
+>   *"the corrections do not affect the statements of any of the theorems in the
+>   paper"*, and both of its provisions are harmless here (the weakened Kloosterman
+>   bound reverts to its old form when `S = 1`, which is our case, and the other costs
+>   only `x^ε`). BFI II is downloadable as a scan (GDZ) and needs OCR; BFI III, which
+>   is the one that pushes the level to `4/7`, is not needed at all. What remains is
+>   constant-chasing in a published argument — months of work, not a missing paper.
 > * **Authorship:** written by an AI agent under human direction; see
 >   [Authorship](#authorship-a-humanai-collaboration-stated-plainly) below.
 >
