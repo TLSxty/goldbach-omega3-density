@@ -23,7 +23,7 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 
 ### 2.1 已机器验证（Lean 4.36.0 + Mathlib）
 
-`lake env lean P3/Combined.lean` 退出码 0，**35 条** `#print axioms` **全部只含**
+`lake env lean P3/Combined.lean` 退出码 0，**34 条** `#print axioms` **全部只含**
 `propext`、`Classical.choice`、`Quot.sound`（`pow_length_le_prod` 更少，只需 `propext`），
 **无 `sorry`、无自定义公理、无 `native_decide`、无 `partial`**（见 `FORMALIZATION.md`）。
 
@@ -47,8 +47,8 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 
 | # | 定理 | 内容 |
 |---|---|---|
-| 7 | `mem_fibre` | 纤维成员展开式 |
-| 8 | `isRoughL_of_dvd` | $`z`$-rough 沿正除数传递 |
+| 7 | `mem_fibre` *（助手，不受审计）* | 纤维成员展开式 |
+| 8 | `isRoughL_of_dvd` *（助手，不受审计）* | $`z`$-rough 沿正除数传递 |
 | 9 | `fibre_eq_image` | **$`\text{fibre}\,z\,W=(\text{大素因子集}).\text{image}\,(q\mapsto(W/q,q))`$** |
 | 10 | `card_fibre_eq` | 纤维大小 = 大素因子个数 |
 | 11 | `card_fibre_eq_primeFactors_card` | **$`\lvert\text{fibre}\,z\,W\rvert=\omega(W)`$** |
@@ -89,11 +89,18 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 | 22 | `p3f52_le_inflated_ceiling` | 等价的另一写法 |
 | 23 | `eta0_lt_eps` | $`\eta_0\le0.312`$，即 $`o(1)`$ 被 31.2% 的余量吸收 |
 | 24 | `final_constant_lt` | 端到端：$`0.206248/(1-2\eta_0)\lt3/10`$ |
+| 25 | `p3f52_le_plain` | $`P_3F(\tfrac52)\le0.206248`$ — 把膨胀后的界归为紧界，因为 $`1-2\eta_0\le1`$ |
+| 26 | `main_bound_concrete` | **端到端的定理形式**：假设里只剩四条解析输入与 $`\varepsilon\le0.312`$，再无 $`P_3`$/$`F`$/天花板符号 |
 
 > 第 21 条值得单独说明：它把附录 C 里「$`P_3F(5/2)`$ 上界 × $`1/(1-2\eta_0)`$ 之后仍 $`<0.206248`$」
 > 这一步变成一行 `norm_num`，而**余量只有 $`3.26\times10^{-8}`$**。也就是说，若把
 > $`P_3F(5/2)`$ 先按六位小数向上取整再除以 $`1-2\eta_0`$，结论会**假**；除法必须在包围内部完成。
 > 这正是论文为什么把天花板写在**膨胀后**的量上。
+
+> 上表的 **34 条受审计定理**就是 `Combined.lean` 里 34 行 `#print axioms` 的全部；
+> 差出的 5 条助手（`le_of_mem_primeFactorsList`、`mem_fibre`、
+> `isRoughL_of_dvd`、`filter_primeFactors_of_rough`、`fibre_pairwiseDisjoint`）只在其他证明
+> 内部使用，故不单独列入。
 
 **没有形式化的**：$`J_k`$ 的积分定义、$`\Sigma_kJ_k=5\omega(5)`$、线性筛、Fouvry–Tenenbaum、Siegel–Walfisz、Brun–Titchmarsh、体积渐近 $`C_1=16`$、数值包围。
 
@@ -168,12 +175,12 @@ python scripts/run_all.py             # 加上 N=10^8 那一项，约 16 分钟
 | 5 | `python scripts/chk_norm2.py` | 184 s | 归一化恒等式 `ΣJ_k = nω(n)`（k 维直接积分，最慢但最独立） |
 | 6 | `python scripts/h8ledger.py 7` | 9 s | Möbius 恒等式 `Σ_d μ(d)A_d = T_N` |
 | 7 | `python scripts/h15verify.py` / `h22n0.py` / `h23nstar.py` / `h17dyadic.py` / `h21C1.py` | 各 < 10 s | 其余数值断言 |
-| 8 | `lake env lean P3/Combined.lean`（在 `work/lean` 下，需 `lake exe cache get`） | 首跑 665 s（含 Mathlib 装载）；有缓存后更快 | 11 条数学定理 |
+| 8 | `lake env lean P3/Combined.lean`（在 `work/lean` 下，需 `lake exe cache get`） | 首跑 665 s（含 Mathlib 装载）；有缓存后更快 | 39 个定理中受审计的 34 条 |
 | 9 | 通读 `PAPER.md` §3、§7.3 | 数小时 | 唯二可能藏致命错误的段落 |
 
 > 实测环境：Windows / Python 3（Anaconda）/ 单核串行 / Lean 4.36.0 + Mathlib。
 > `python scripts/run_all.py --fast` → 12 个脚本全 exit 0，289 s；
-> `lake env lean P3/Combined.lean` → exit 0，11 行 `#print axioms` 全部只含
+> `lake env lean P3/Combined.lean` → exit 0，34 行 `#print axioms` 全部只含
 > `propext, Classical.choice, Quot.sound`。**以上两组都在 2026-12-06 重跑确认过。**
 
 ---

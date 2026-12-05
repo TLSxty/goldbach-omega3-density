@@ -1,3 +1,38 @@
+## 2026-12-06 (round 11) — Lean counts corrected again: 39 theorems, 34 audits
+
+**What changed.** `FORMALIZATION.md` and `VERIFICATION.md`.
+
+**What was wrong.** Both files still said "thirty-five `#print axioms` lines" and
+`FORMALIZATION.md` still said "There are 37 named theorems", with a per-file split
+of 6/5/19/7. Recounted directly from the sources:
+
+    P3/Basic.lean     6 theorems
+    P3/Density.lean   5
+    P3/Triple.lean   19
+    P3/Main.lean      9        (not 7 -- p3f52_le_plain and main_bound_concrete
+    total            39         were added later and never counted)
+
+`Combined.lean` prints **34** audit lines. Five of the 39 are helpers used only
+inside other proofs and are deliberately not audited: `le_of_mem_primeFactorsList`,
+`mem_fibre`, `isRoughL_of_dvd`, `filter_primeFactors_of_rough`,
+`fibre_pairwiseDisjoint`. 39 − 5 = 34.
+
+**Why it kept drifting.** The counts were maintained by hand in three places
+(`FORMALIZATION.md` prose, `FORMALIZATION.md` name list, `VERIFICATION.md` tables)
+and each addition updated one or two of them. The name list is now generated from
+`Combined.lean` itself, and the per-file counts were checked by a script that
+partitions the theorem names by file and diffs them against the audit list -- both
+directions must come out empty.
+
+**Does the conclusion change?** No. Every one of the 34 audited theorems compiles
+and depends only on `[propext, Classical.choice, Quot.sound]`; the numbers were
+wrong, not the verification.
+
+**Evidence.** `Combined.lean` re-parsed: 39 `^theorem` declarations in the sources,
+39 in `Combined`, zero set difference either way, zero duplicates; 34
+`^#print axioms` lines. MathJax 4.1.3 `total pieces: 3861, bad: 0`; malformed
+delimiters 0.
+
 ## 2026-12-06 (round 10) — §10 was telling referees to check a wrong formula
 
 **What changed.** `PAPER.md` §10, items 1, 2 and 3.

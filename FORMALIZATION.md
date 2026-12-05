@@ -14,7 +14,7 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 
 Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`,
 `P3/Triple.lean` (plus `P3/Combined.lean`, which is those four concatenated, ending in
-thirty-five `#print axioms` lines — this is the single entry point, and the one we actually
+thirty-four `#print axioms` lines — this is the single entry point, and the one we actually
 run).
 
 | Theorem | File | Statement |
@@ -64,14 +64,19 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints exactly **thirty-five** `#print axioms` lines —
-`pow_length_le_prod`, `pow_cardFactors_le_of_rough`, `cardFactors_le_four_of_rough`,
-`unitPairs_inj`, `unitPairs_eq_image`, `card_units_zmod`, `card_unitPairs`,
-`density_unitPairs`, `card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
-`fibre_eq_image`, `card_fibre_eq`, `card_fibre_eq_primeFactors_card`,
-`card_fibre_eq_three`, `card_fibre_eq_two`, `card_fibre_eq_one`, `density_bound`,
-`slack_positive`, `eta0_eq`, `p3f52_inflated_le`, `p3f52_le_inflated_ceiling`,
-`eta0_lt_eps`, `final_constant_lt` — and nothing else means success.
+The last command prints exactly **thirty-four** `#print axioms` lines —
+`pow_length_le_prod`, `pow_cardFactors_le_of_rough`,
+`cardFactors_le_four_of_rough`, `OmegaZ_eq_cardFactors_of_rough`,
+`OmegaZ_le_cardFactors`, `unitPairs_inj`, `unitPairs_eq_image`,
+`card_units_zmod`, `card_unitPairs`, `density_unitPairs`, `card_fibre_le`,
+`card_fibre_le_three`, `card_biUnion_fibre_le`, `fibre_eq_image`,
+`card_fibre_eq`, `card_fibre_eq_primeFactors_card`, `card_fibre_eq_omega`,
+`card_fibre_eq_three`, `card_fibre_eq_two`, `card_fibre_eq_one`,
+`fibre_disjoint`, `card_biUnion_fibre`, `deficit_eq_sum`,
+`deficit_eq_sum_of_omega3`, `deficit_mem`, `density_bound`, `slack_positive`,
+`eta0_eq`, `p3f52_inflated_le`, `p3f52_le_inflated_ceiling`, `eta0_lt_eps`,
+`final_constant_lt`, `p3f52_le_plain`, `main_bound_concrete` —
+and nothing else means success.
 
 ### Two caveats on `density_bound`
 
@@ -120,15 +125,16 @@ are usually waved through with "obviously":
 - `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
 
 None of the three is deep. They are formalised because each is a place where an
-off-by-one would silently change a constant in the final bound. (There are 37 named
+off-by-one would silently change a constant in the final bound. (There are 39 named
 theorems in all: **6** in `P3/Basic.lean` — four roughness lemmas and two bridging
 `Ω_z` to Mathlib's `Ω`; **5** in `P3/Density.lean` — the mod-`p` unit-pair count and its
 density; **19** in `P3/Triple.lean` — three forms of the fibre *bound*, four
 exact-structure statements, three row restatements, five disjointness/deficit results
-and four supporting lemmas; and **7** in `P3/Main.lean` — the constant arithmetic. Four
-of the 37 are helpers used only inside other proofs (`le_of_mem_primeFactorsList`,
-`mem_fibre`, `isRoughL_of_dvd`, `filter_primeFactors_of_rough`) and are not audited, so
-the command above prints 35 `#print axioms` lines for the remaining 35. None of them is
+and four supporting lemmas; and **9** in `P3/Main.lean` — the constant arithmetic. Five
+of the 39 are helpers used only inside other proofs (`le_of_mem_primeFactorsList`,
+`mem_fibre`, `isRoughL_of_dvd`, `filter_primeFactors_of_rough`,
+`fibre_pairwiseDisjoint`) and are not audited, so the command above prints 34
+`#print axioms` lines for the remaining 34. None of them is
 deep — the point is that each is a place where an off-by-one would silently change a
 constant.)
 
