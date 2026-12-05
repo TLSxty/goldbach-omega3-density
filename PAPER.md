@@ -758,7 +758,7 @@ At $`N=10^7`$, $`z=25`$:
 The bound at this $`N`$ is $`(N_3/|I_z|)F(5/2)=0.158115`$, i.e. $`1.4301`$ times the
 truth, and the ratio of bound to truth converges to $`F(5/2)=1.424858`$ — exactly as
 §2 predicts, since the sieve factor $`V_1`$ cancels between numerator and
-denominator. At $`N=10^8`$, $`z=40`$: $`|I_z|=4{,}957{,}370`$, $`N_3=618{,}183`$,
+denominator. At $`N=10^8`$, $`z=39`$ (since $`\lfloor (10^8)^{1/5}\rfloor=\lfloor 39.81\rfloor=39`$): $`|I_z|=4{,}957{,}370`$, $`N_3=618{,}183`$,
 $`|C_N|=1{,}305{,}242`$, $`T_N=162{,}830`$, $`T_N/|C_N|=0.124751`$, bound ratio $`1.4243`$.
 
 The combinatorial content of §3 was checked pointwise: the number of admissible
