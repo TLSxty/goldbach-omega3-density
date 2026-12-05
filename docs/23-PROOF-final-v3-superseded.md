@@ -126,7 +126,7 @@ $$
 *证明.* 只需对 $d=p$（$p\mid\mathcal P(z)$，即 $p\le z$，$p\nmid N$）验证，再用 CRT 乘性。
 
 固定 $p\mid d$，$3\le p\le z< n$，且 $m$ 是 $z$-粗糙的，故 $p\nmid m$、$p\nmid n$。
-在"$p\nmid m$ 且 $p\nmid n$"的条件下，$mn \bmod p$ 在 $\mathbb F_p^*$ 上均匀分布，
+在"$p\nmid m$ 且 $p\nmid n$"的条件下，$mn \bmod p$ 在 $\mathbb F_p^{*}$ 上均匀分布，
 故 $mn\equiv N$ 的比例恰为 $1/(p-1)$。又 $\varphi(p)=p-1$。乘性延拓到 $d$ 即得 (4.1)
 （$m\le n^2$ 与 $mn\in(N/3,2N/3]$ 是对 $(m,n)$ 的整体约束，与 $p$ 无关，两侧同时受限，比值不变）。
 
@@ -144,7 +144,7 @@ $SW$ 允许误差 $\\|\beta\\|_N\sqrt N/(\log N)^A=N/(\log N)^{A+1/2}$，远小�
 由 PNT-AP（Siegel–Walfisz）即得。
 
 **引理 5.1（FT, Lemma 4.10）.** 设 $A,K>0$，$D\ge1$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$，
-$\alpha\in\mathcal{CN}^*$、$\beta\in\mathcal{CN}^*\cap SW(D,K)$、$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$。则
+$\alpha\in\mathcal{CN}^{*}$、$\beta\in\mathcal{CN}^{*}\cap SW(D,K)$、$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$。则
 $$
 \sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl|\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr|\ll \frac{X}{(\log X)^A},\qquad X:=MN_1 .
 $$
@@ -207,11 +207,14 @@ $$
 
 代入数值：
 $$
-\langle c\rangle F = 1.318712\times1.424857934=1.878977,$$
+\langle c\rangle F = 1.318712\times1.424857934=1.878977,
 $$
-(\langle c\rangle-1)f=0.318712\times0.577730176=0.184130,$$
 $$
-\langle c\rangle F-(\langle c\rangle-1)f=1.694848,$$
+(\langle c\rangle-1)f=0.318712\times0.577730176=0.184130,
+$$
+$$
+\langle c\rangle F-(\langle c\rangle-1)f=1.694848,
+$$
 $$
 \boxed{\ \frac{T_N}{|C_N|}\le 0.144657014\times1.694848=0.245172\ <\ 0.30\ }
 $$

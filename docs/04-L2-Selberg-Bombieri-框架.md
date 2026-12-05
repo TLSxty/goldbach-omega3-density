@@ -12,9 +12,13 @@ type: note
 ## 一、动机
 
 普通 CS 把 `#Q` 个偏差直接平方求和：
-$$\Big|\sum_Q D_Q\Big| \le \sqrt{\\#\mathcal{Q}\cdot\sum_Q D_Q^2}.$$
+$$
+\Big|\sum_Q D_Q\Big| \le \sqrt{\\#\mathcal{Q}\cdot\sum_Q D_Q^2}.
+$$
 但 `D_ab` 天然按 `a` 分层。**先在 `b` 方向求和（层内允许抵消），再对 `a` 做 CS**：
-$$\Big|\sum_a \sum_b D_{ab}\Big| \le \sqrt{\\#a \cdot \sum_a \Big(\sum_b D_{ab}\Big)^2} = \sqrt{\\#a\cdot \mathrm{DispA}}.$$
+$$
+\Big|\sum_a \sum_b D_{ab}\Big| \le \sqrt{\\#a \cdot \sum_a \Big(\sum_b D_{ab}\Big)^2} = \sqrt{\\#a\cdot \mathrm{DispA}}.
+$$
 因为 `#a ≪ #Q`（实测 67 vs 4743），同样的离散度能换来 `√(#Q/#a) ≈ 8` 倍的收紧。
 
 **这就是「L² 版 Selberg–Bombieri」的可操作形式**：它不要求逐模数均匀，只要求**层和**的离散度可控。
@@ -48,7 +52,9 @@ $$\Big|\sum_a \sum_b D_{ab}\Big| \le \sqrt{\\#a \cdot \sum_a \Big(\sum_b D_{ab}\
 
 对每个 `a`，令 `S_a = Σ_b D_ab`、`E_a = Σ_b E_ab`，做过原点最小二乘拟合 `S_a ≈ λ E_a`，
 残差 `R_a = S_a − λ E_a`。然后**只对残差做 CS**：
-$$\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\\#a\cdot \sum_a R_a^2}.$$
+$$
+\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\\#a\cdot \sum_a R_a^2}.
+$$
 
 | N | λ | `λ·sE/|C|` | `Γ_A` | `Γ_R` | 降幅 `ΣS²/ΣR²` | 界 | 占允许 |
 |---|---|---|---|---|---|---|---|
@@ -64,7 +70,9 @@ $$\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\\#a\cdot \sum_a R_a^2}.$$
 
 `1/φ(ab) = 1/(ab)·(1−1/a)^{-1}(1−1/b)^{-1}`，而真相是 `A_ab ≈ |C|/(ab)`（粗糙密度直接给 `1/(ab)`）。
 于是用 `φ` 口径时 `E` 偏高 `≈ (1/a + 1/b)` 倍，`D` 偏负，偏置
-$$\lambda_\phi \approx -\big\langle \tfrac1a + \tfrac1b \big\rangle.$$
+$$
+\lambda_\phi \approx -\big\langle \tfrac1a + \tfrac1b \big\rangle.
+$$
 
 `a,b ∈ [40,1300]` 时 `1/a + 1/b ∈ [0.0015, 0.05]`，均值 0.02–0.03。
 
@@ -747,11 +755,15 @@ python l2multi.py 7 8 9
 `C_N` 的定义里 `m = N−p` 满足 `minFac(m) > z`，而 `Q = ab` 的两个素因子都 `> z`。
 所以 `a`、`b` **对 `m` 根本不构成排除**。在 z-粗糙数里，`Q | m` 的密度精确是
 
-$$\frac{1}{Q}\prod_{p\mid Q}\Big(1-\frac1p\Big)\Big/\prod_{p\mid Q}\Big(1-\frac1p\Big)\Big|_{\text{rough}} \\;=\\; \frac{1}{Q},$$
+$$
+\frac{1}{Q}\prod_{p\mid Q}\Big(1-\frac1p\Big)\Big/\prod_{p\mid Q}\Big(1-\frac1p\Big)\Big|_{\text{rough}} \\;=\\; \frac{1}{Q},
+$$
 
 即 **`E_Q = |C|/Q`**，不是 `|C|/φ(Q)`。两者之差
 
-$$\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\\,\phi(Q)} \\;<\\; 0,$$
+$$
+\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\\,\phi(Q)} \\;<\\; 0,
+$$
 
 是一个**固定为负**的系统性偏置，`a+b ≫ 1` 时约为 `−(|C|/Q)(1/a+1/b)`。
 把它当作"随机偏差"喂进 `Σ D²`，`Γ` 就被抬高一个数量级。
@@ -774,7 +786,9 @@ $$\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\\,\phi(Q)} \\;<\\; 0,$$
 
 **所以主项必须写成**
 
-$$E^{\text{zero}}_Q \\;=\\; \begin{cases} 0, & a\mid N \ \text{或}\ b\mid N,\\\\[2pt] |C_N|/Q, & \text{否则}.\end{cases}$$
+$$
+E^{\text{zero}}_Q \\;=\\; \begin{cases} 0, & a\mid N \ \text{或}\ b\mid N,\\\\[2pt] |C_N|/Q, & \text{否则}.\end{cases}
+$$
 
 这不是拟合，不是启发式，是**从 `A_Q` 的定义直接推出的等式**。
 把它写进主项，剩下的才是真正的"随机涨落"。

@@ -20,8 +20,8 @@ $$
 
 **一页纸逻辑链：**
 $$
-\underbrace{|\mathcal A_N^*|\le 3N_3}_{\text{三倍计数 }\S2}
-\ \Longrightarrow\ T_N\le\tfrac13|\mathcal A_N^*|\ \le\ \underbrace{N_3V_1F(\tfrac52)}_{\text{线性筛 }\S6}
+\underbrace{|\mathcal A_N^{*}|\le 3N_3}_{\text{三倍计数 }\S2}
+\ \Longrightarrow\ T_N\le\tfrac13|\mathcal A_N^{*}|\ \le\ \underbrace{N_3V_1F(\tfrac52)}_{\text{线性筛 }\S6}
 \ \Longrightarrow\
 \frac{T_N}{|C_N|}\le\underbrace{\frac{N_3}{|I_z|}}_{=\\,P_3\ (\S3)}F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}
 \ \le\ \underbrace{\frac{0.144657108\times1.424857934}{1-2\times3.2\times10^{-4}}}_{=\\,0.206248}\\,<\\,0.30 .
@@ -101,7 +101,7 @@ $$
 $$
 |\mathcal A_N^{*}|=\sum_{W\in C_N}\mu(W)=\sum_{W\in C_N}\bigl(3-(3-\mu(W))\bigr)=3T_N-e^{*}(N).
 $$
-第一式同法（把 $C_N$ 换成 $I_z$）。由 $\mu(W)\ge1$ 得 $3-\mu(W)\le2$，但只需 $e^*,e\ge0$ 就有 (2.3)。$\square$
+第一式同法（把 $C_N$ 换成 $I_z$）。由 $\mu(W)\ge1$ 得 $3-\mu(W)\le2$，但只需 $e^{*},e\ge0$ 就有 (2.3)。$\square$
 
 **缺陷项的量级（必须写出，但确实无关紧要）.** $\mu(W)<3$ 只可能由 $W=q^2r$（$q\neq r$，缺 1）或 $W=q^3$（缺 2）造成，故
 $$
@@ -209,7 +209,7 @@ $$
 
 *证明.* 只需对 $d=p\le z$（$p\nmid N$）验证，再用 CRT 乘性延拓。
 
-$p\le z$，而 $m$ 是 $z$-粗糙的、$n>z$ 是素数，故 $p\nmid m$、$p\nmid n$。于是 $mn\bmod p$ 取值于 $\mathbb F_p^{*}$。对固定的 $m$，条件 $mn\equiv N\pmod p$ 等价于 $n\equiv N m^{-1}\pmod p$，在 $\mathbb F_p^*$ 的 $p-1$ 个允许类中**恰占一个**。故满足条件的对数占总数的 $1/(p-1)=\varphi(p)^{-1}$。
+$p\le z$，而 $m$ 是 $z$-粗糙的、$n>z$ 是素数，故 $p\nmid m$、$p\nmid n$。于是 $mn\bmod p$ 取值于 $\mathbb F_p^{*}$。对固定的 $m$，条件 $mn\equiv N\pmod p$ 等价于 $n\equiv N m^{-1}\pmod p$，在 $\mathbb F_p^{*}$ 的 $p-1$ 个允许类中**恰占一个**。故满足条件的对数占总数的 $1/(p-1)=\varphi(p)^{-1}$。
 
 （$m$ 的重数、$n$ 与 $m$ 的相关性都不影响：对每个固定 $m$，$n$ 的剩余类均匀分布是精确陈述，无需独立性假设。）$\square$
 
@@ -217,7 +217,7 @@ $p\le z$，而 $m$ 是 $z$-粗糙的、$n>z$ 是素数，故 $p\nmid m$、$p\nmi
 
 ## 5. 分布水平 $\theta=1/2$
 
-**引理 5.1（Fouvry–Tenenbaum 卷积原理 = Lemma 4.10）.** 设 $A,K>0$，$\alpha\in\mathcal{CN}^*$、$\beta\in\mathcal{CN}^*\cap SW(D,K)$，$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$。则
+**引理 5.1（Fouvry–Tenenbaum 卷积原理 = Lemma 4.10）.** 设 $A,K>0$，$\alpha\in\mathcal{CN}^{*}$、$\beta\in\mathcal{CN}^{*}\cap SW(D,K)$，$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$。则
 $$
 \sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl|\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr|\ll \frac{X}{(\log X)^A},\qquad X:=MN_1,
 $$
@@ -352,7 +352,7 @@ $$
 
 > **为什么这一步不能省.** 经典 SW 定理的一致性范围只到 $k\le(\log N_1)^C$；而 $SW(D,K)$ 的定义要求对**一切** $k\ge1$ 成立。大 $k$ 情形必须靠 Brun–Titchmarsh 加上 $\varphi(k)\gg k/\log\log k$ 补足，两者缺一不可。
 
-> **$\mathcal{CN}^*$ 与 $\tau_K$.** $\alpha_m=1_{\\{P^-(m)>z,\ \Omega_z(m)=2\\}}$ 是 $0/1$ 序列，$\beta_n=1_{\\{n>z\ \text{素}\\}}$ 亦然。故 (4.11) 的 $|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$ 对 $K=2$ 平凡成立（$\tau_2(m)\ge1$ 恒真），两者都属 $\mathcal{CN}^*$。
+> **$\mathcal{CN}^{*}$ 与 $\tau_K$.** $\alpha_m=1_{\\{P^-(m)>z,\ \Omega_z(m)=2\\}}$ 是 $0/1$ 序列，$\beta_n=1_{\\{n>z\ \text{素}\\}}$ 亦然。故 (4.11) 的 $|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$ 对 $K=2$ 平凡成立（$\tau_2(m)\ge1$ 恒真），两者都属 $\mathcal{CN}^{*}$。
 
 ### 5.5 筛维数是 1（不是 2）
 
@@ -365,7 +365,7 @@ $$
 且每个 $W$ 恰出现 $3$ 次（引理 2.1）。故筛问题等价于**对一个整数集合**（带常数重数 3）筛小素数，是**一维筛**。
 
 再核局部密度：$p\le z$ 时 $m,n$ 都是 $z$-粗糙的，故 $p\nmid mn$ 恒成立；
-在 $(\mathbb F_p^*)^2$ 上方程 $mn\equiv N$ 的解数为 $p-1$（每个 $m\not\equiv0$ 唯一确定 $n$），占 $(p-1)^2$ 的 $1/(p-1)$。
+在 $(\mathbb F_p^{*})^2$ 上方程 $mn\equiv N$ 的解数为 $p-1$（每个 $m\not\equiv0$ 唯一确定 $n$），占 $(p-1)^2$ 的 $1/(p-1)$。
 故
 $$
 g(p)=\frac1{p-1}\ \ (p\le z,\ p\nmid N),\qquad\sum_{p\le z}g(p)\sim\log\log z\to\infty
@@ -380,11 +380,11 @@ $$
 
 **先把多重性理清.** 第 2 节的 $\mathcal A_N$ 是**配对集**，其基数满足 $|\mathcal A_N|=3N_3-e(N)$、$|\mathcal A_N^{*}|=3T_N-e^{*}(N)$（引理 2.1），**特别地** $|\mathcal A_N^{*}|\le|\mathcal A_N|\le3N_3$。
 
-筛法作用在**配对**上，筛条件只有一个：$p\mid W-N$。对 $p\le z$，$W$ 是 $z$-粗糙的故 $p\nmid W$，于是 $W\equiv N\pmod p$ 当且仅当 $N\not\equiv0$；把 $(m,n)$ 中唯一可变的那个素数因子记作 $q$（$q=n$），它在 $\mathbb F_p^*$ 中的分布给出密度 $\frac1{p-1}$（第 4 节引理 4.1）。故
+筛法作用在**配对**上，筛条件只有一个：$p\mid W-N$。对 $p\le z$，$W$ 是 $z$-粗糙的故 $p\nmid W$，于是 $W\equiv N\pmod p$ 当且仅当 $N\not\equiv0$；把 $(m,n)$ 中唯一可变的那个素数因子记作 $q$（$q=n$），它在 $\mathbb F_p^{*}$ 中的分布给出密度 $\frac1{p-1}$（第 4 节引理 4.1）。故
 $$
 X=|\mathcal A_N|\le3N_3,\qquad g(p)=\frac1{p-1}\ (p\le z,\ p\nmid N),\qquad g(p)=0\ (p\mid N),\qquad V(z)=V_1(z).
 $$
-用 $X\le3N_3$（而不是 $X=3N_3$）从两个方向都是安全的：筛界对 $X$ 单调递增，而 $|\mathcal A_N^*|\le X$，故
+用 $X\le3N_3$（而不是 $X=3N_3$）从两个方向都是安全的：筛界对 $X$ 单调递增，而 $|\mathcal A_N^{*}|\le X$，故
 $$
 |\mathcal A_N^{*}|\ \le\ |\mathcal A_N|\\,V_1F(\tfrac52)(1+o(1))\ \le\ 3N_3\\,V_1F(\tfrac52)(1+o(1)).
 $$
@@ -416,7 +416,7 @@ $$
 
 > **这里曾经有的一个错误（保留，供审稿者对照）.** 早期版本把 $\mathcal A_N$ 说成"每个 $W$ 恰好被数 3 次"，从而断言 $|\mathcal A_N|=3N_3$ **精确成立**，并把这件事当成引理。这是错的：当 $W=q^2r$ 时只有 2 个不同的数对，$W=q^3$ 时只有 1 个（`24` 引理 2.1 的表）。正确的陈述是 $|\mathcal A_N|=3N_3-e(N)$，$e(N)=O(N^{4/5})=o(N_3)$。
 >
-> **这个错误为什么不影响结论。** 主定理只需要**上界**，而 $|\mathcal A_N^*|\le|\mathcal A_N|\le3N_3$，方向朝小。缺陷项既不进入筛法（筛条件只依赖 $W$），也不进入主项（主项是 $N_3$，不是 $|\mathcal A_N|$）。若有人把 $e(N)$ 忽略掉当等式用，得到的是**更松**的界，不是更紧的——所以它是"表述错误"而不是"论证缺口"。
+> **这个错误为什么不影响结论。** 主定理只需要**上界**，而 $|\mathcal A_N^{*}|\le|\mathcal A_N|\le3N_3$，方向朝小。缺陷项既不进入筛法（筛条件只依赖 $W$），也不进入主项（主项是 $N_3$，不是 $|\mathcal A_N|$）。若有人把 $e(N)$ 忽略掉当等式用，得到的是**更松**的界，不是更紧的——所以它是"表述错误"而不是"论证缺口"。
 >
 > **不要与「$3N_3$ 个元素各被数 3 次」混淆**：$3N_3$ 已经是"数 3 次"之后的总数（再减 $e$），若误当成 $9N_3$ 会得到差 3 倍的界。
 
@@ -563,7 +563,7 @@ $$
 
 **上表最后一行是零误差理想值，即 $P_3F(\frac52)=0.206116$**（严格区间 $[0.206115559934,0.206115827491]$，取上端）。代入基本引理的实际误差 $\eta_0=3.2\times10^{-4}$ 后，界变为 $0.206116/(1-2\eta_0)=0.206248$（见 §7），余量从 $1.455494$ 降到 $1.454561$ —— **几乎无损**。**两个数都不含 $e(N)$ 的修正：$e(N)$ 只让界朝小，不会让界变松。**
 
-$N=10^7$ 的组合校验（`h16v4.py` 实测）：**按槽计** $|\mathcal A_N|=181{,}530=3N_3$ ✓、$|\mathcal A_N^{*}|=52{,}545=3T_N$ ✓（去重后为 $177{,}816$ 与 $51{,}471$，差额即 $e(N)=3{,}714$、$e^*(N)=1{,}074$）；即每个 $W$ 贡献 3 个**槽位**，但互异的数对只有 $\mu(W)$ 个（$3{,}700$ 个 $W$ 给 2 个、$7$ 个给 1 个）——**所以引理 2.1 必须带缺陷项 $e(N)$**，见 §2。
+$N=10^7$ 的组合校验（`h16v4.py` 实测）：**按槽计** $|\mathcal A_N|=181{,}530=3N_3$ ✓、$|\mathcal A_N^{*}|=52{,}545=3T_N$ ✓（去重后为 $177{,}816$ 与 $51{,}471$，差额即 $e(N)=3{,}714$、$e^{*}(N)=1{,}074$）；即每个 $W$ 贡献 3 个**槽位**，但互异的数对只有 $\mu(W)$ 个（$3{,}700$ 个 $W$ 给 2 个、$7$ 个给 1 个）——**所以引理 2.1 必须带缺陷项 $e(N)$**，见 §2。
 
 $N=10^7$ 的完整校验：$|I_z|=545{,}289$、$N_3=60{,}510$、$V_1=0.290527$、$|I_z|V_1=158{,}421$（真值 $|C_N|=158{,}418$）、$T_N=17{,}515$、$\sum_{d\mid\mathcal P(z)}\mu(d)A_d=T_N$ ✓（Möbius 恒等式精确成立）。
 $N=10^8$：$|I_z|=4{,}957{,}370$、$N_3=618{,}183$、$V_1=0.263290$、$|I_z|V_1=1{,}305{,}227$（真值 $1{,}305{,}242$）、$T_N=162{,}830$ ✓。
@@ -619,7 +619,7 @@ Selberg 特征值猜想、$\tau_3$ 的分布水平 $21/41$、$x^{2/7}$ 门槛、
 
 | 断言 | 脚本 | 运行 |
 |---|---|---|
-| $N_3,T_N,\mathcal A_N,\mathcal A_N^*$ 的四重一致（$N=10^7,10^8$） | `h16v4.py` | `python h16v4.py 7` / `8` |
+| $N_3,T_N,\mathcal A_N,\mathcal A_N^{*}$ 的四重一致（$N=10^7,10^8$） | `h16v4.py` | `python h16v4.py 7` / `8` |
 | $\mathcal B(N)=O(L)$ 二进块数 | `h17dyadic.py` | `python h17dyadic.py` |
 | $J_3,J_4$ 严格区间、$P_3F(\frac52)$ | **`h20rigor3.py`** | `python h20rigor3.py`（约 5 分钟） |
 | Möbius 账本自洽 $\sum_d\mu(d)A_d=T_N$ | `h8ledger.py` | `python h8ledger.py 7` |
