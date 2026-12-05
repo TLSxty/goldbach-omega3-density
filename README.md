@@ -181,7 +181,7 @@ docs/25, 26, 27    appendices A (volume asymptotics), B (weighted linear sieve),
 docs/00 .. 28      the research trail, including every refuted route
 lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main, Triple)
 scripts/           reproducible scripts; h* are final, g* are exploratory
-scripts/lint_md_math.py   check/fix the LaTeX-vs-CommonMark backslash layer (see docs/09 SS7)
+scripts/lint_md_math3.py  check/fix the math constructs a translator breaks (see docs/09 SS7)
 data/              recorded stdout
 ```
 
