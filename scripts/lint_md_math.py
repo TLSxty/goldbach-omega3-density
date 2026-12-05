@@ -1,231 +1,312 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
-r"""GitHub Markdown 数学排版体检与修复。
+"""
+lint_md_math.py — 让 Markdown 里的数学公式对 CommonMark 反斜杠转义免疫。
 
-## 为什么需要这个脚本
+问题
+====
+GitHub 的渲染顺序是「先 CommonMark，再交给数学引擎」。CommonMark 有一条规则：
 
-GitHub 渲染 Markdown 时，先跑 CommonMark，再把数学片段交给 KaTeX。
-CommonMark 有一条规则：**反斜杠 + ASCII 标点 = 一个转义**。于是
+    反斜杠 + ASCII 标点  ==  一个转义字符
 
-    \#  ->  #        \{  ->  {        \,  ->  ,
-    \}  ->  }        \|  ->  |        \;  ->  ;
-    \\  ->  \        \%  ->  %        \!  ->  !
+因此 ``\\#`` 到达数学引擎时已经是 ``#``，``\\{`` 变成 ``{``，``\\,`` 变成 ``,``。
+三类后果：
 
-源码里的 LaTeX 到达 KaTeX 时已经少了一层反斜杠。症状正好是三类：
+  * 报错 ``You can't use 'macro parameter character #'``
+  * 报错 ``Missing or unrecognized delimiter for \\Bigl``
+  * 静默错误：``\\,`` 变 ``,``，公式能渲染但内容被改写（最难发现）
+  * 塌行：``\\\\`` 变 ``\\``，cases / aligned / substack 的换行丢失
 
-1. `\#` 塌成 `#`
-   -> KaTeX: `You can't use 'macro parameter character #' in math mode`
+**加倍反斜杠并不稳妥。** 实测在 GitHub blob 页上，服务端交付给数学引擎的文本
+已经是一层处理后的（看起来正确），但同一个公式若再按同一规则处理一遍，会精确
+复现上述报错。层数不受我们控制（浏览器扩展、翻译插件、客户端二次渲染都会加
+一层）。加倍只在「恰好一层」时正确，两层时反而坏得更彻底。
 
-2. `\{` 塌成 `{`，`\Bigl\{` 变成 `\Bigl{`
-   -> KaTeX: `Missing or unrecognized delimiter for \Bigl`
+本脚本的立场
+============
+**让数学片段里根本不出现「反斜杠 + ASCII 标点」。** 不含标点的命令无论过几层
+转义都原样通过，因此对客户端行为完全免疫。
 
-3. `\\`（cases / aligned / substack 的行分隔符）塌成 `\`
-   -> 行分隔符失效，GitHub 上整段塌成一行或逐字符堆叠
+替换表（左侧会被 CommonMark 吃掉；右侧实测 KaTeX 可渲染且不含标点）
+===================================================================
+    \\,          -> \\thinspace
+    \\!          -> \\negthinspace
+    \\;          -> \\thickspace
+    \\\\  (换行)  -> \\cr            可带可选间距：\\\\\\\\[2pt] -> \\cr[2pt]
+    \\{          -> \\lbrace
+    \\}          -> \\rbrace
+    \\|          -> \\lVert ... \\rVert（成对）/ \\mid（落单）
+    \\#          -> \\char"23
+    \\%          -> \\char"25
+    *            -> \\ast            （裸星号会被当强调标记配对吃掉）
 
-还有一类**不报错但静默出错**：`\,` `\;` `\!` `\|` `\%` 被吃掉后，
-间距、范数符号、百分号全部变味。例如
+注意 ``\\char"23`` 里的 ``"`` 不在反斜杠之后，不会被转义，是安全的写法。
 
-    |\mathcal A_N^*|\ \le\ |\mathcal A_N|\,V_1(z)\,F(\tfrac52)
-
-在 GitHub 上交付给 KaTeX 的其实是
-
-    |A_N^*|\ \le\ |A_N|,V_1(z),F(\tfrac52)
-
-——逗号不是排版噪声，是数学内容被改写了。
-
-## 修法
-
-把数学区域内**紧跟在标点前的反斜杠加倍**。KaTeX 收到的是
-「CommonMark 吃一层之后」的文本，加倍正好抵消那一层。
-
-## 为什么修法是幂等的
-
-修复由「交付文本里有确定会让 KaTeX 报错的模式」驱动，而不是由
-「源码长什么样」驱动。修好之后 `deliver(源码)` 就等于最初写下的
-LaTeX，那些模式全部消失，于是再跑一次不会改动任何东西。
-反复运行不会叠加反斜杠。
-
-## 用法
-
-    python scripts/lint_md_math.py            # 体检
-    python scripts/lint_md_math.py --check    # 体检，有问题退出码 1（给 CI 用）
+用法
+====
+    python scripts/lint_md_math.py            # 只体检
+    python scripts/lint_md_math.py --check    # 有可修之处则退出码 1
     python scripts/lint_md_math.py --fix      # 就地修复
 """
 
-import glob
+from __future__ import annotations
+
 import os
 import re
 import sys
 
-# CommonMark 规范里的 ASCII 标点：反斜杠 + 其中任一字符 = 一个转义
+#: CommonMark 认为可被反斜杠转义的 ASCII 标点。
 PUNCT = set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {".git", "node_modules", ".lake", "_build"}
+ROOT_FILES = ["README.md", "PAPER.md", "NOTICE.md", "FORMALIZATION.md", "LICENSING.md"]
+
+#: 单反斜杠 + 标点 的替换表（键是标点字符本身）。
+SINGLE = {
+    ",": "\\thinspace",
+    "!": "\\negthinspace",
+    ";": "\\thickspace",
+    "{": "\\lbrace",
+    "}": "\\rbrace",
+    "#": '\\char"23',
+    "%": '\\char"25',
+}
 
 
-def strip_code(text):
-    """把围栏代码块与行内代码换成等长空白（保持偏移量不变）。
+# --------------------------------------------------------------------------
+# Markdown 结构
+# --------------------------------------------------------------------------
 
-    这样代码块里的反斜杠不会被误伤，而后面算出的下标仍能直接回指原文。
-    """
-    out = list(text)
-    for m in re.finditer(r"^```[^\n]*\n.*?^```[ \t]*$", text, re.S | re.M):
-        for i in range(m.start(), m.end()):
-            if out[i] != "\n":
-                out[i] = " "
-    for m in re.finditer(r"`[^`\n]+`", text):
-        for i in range(m.start(), m.end()):
-            out[i] = " "
-    return "".join(out)
-
-
-def math_spans(text):
-    """所有数学片段的下标区间：`$...$` 与 `$$...$$` 都算。"""
-    spans, i, n = [], 0, len(text)
+def strip_code(text: str) -> str:
+    """把围栏代码块与行内代码换成等长空白，保持偏移量。"""
+    out = []
+    i, n = 0, len(text)
     while i < n:
-        if text.startswith("$$", i):
-            j = text.find("$$", i + 2)
+        if text.startswith("```", i):
+            j = text.find("```", i + 3)
             if j < 0:
+                out.append(" " * (n - i))
                 break
-            spans.append((i, j + 2))
-            i = j + 2
-            continue
-        if text[i] == "$":
-            j = text.find("$", i + 1)
-            nl = text.find("\n", i)
-            if j > 0 and (nl < 0 or j < nl) and j > i + 1:
-                spans.append((i, j + 1))
+            out.append(" " * (j + 3 - i))
+            i = j + 3
+        elif text[i] == "`":
+            j = text.find("`", i + 1)
+            nl = text.find("\n", i + 1)
+            if j < 0 or (nl >= 0 and nl < j):
+                out.append(text[i])
+                i += 1
+            else:
+                out.append(" " * (j + 1 - i))
                 i = j + 1
-                continue
-        i += 1
-    return spans
-
-
-def deliver(seg):
-    """模拟 CommonMark 的转义规则：`\\` + 标点 -> 标点。"""
-    out, i, n = [], 0, len(seg)
-    while i < n:
-        if seg[i] == "\\" and i + 1 < n and seg[i + 1] in PUNCT:
-            out.append(seg[i + 1])
-            i += 2
         else:
-            out.append(seg[i])
+            out.append(text[i])
             i += 1
     return "".join(out)
 
 
-def escape(seg):
-    """把紧跟标点的反斜杠加倍，抵消 CommonMark 那一层转义。"""
-    out, i, n = [], 0, len(seg)
+def math_spans(text: str) -> list[tuple[str, int, int, str]]:
+    """返回 (类型, 起点, 终点, 公式体)，类型为 'd' 或 'i'。"""
+    masked = strip_code(text)
+    spans = []
+    i, n = 0, len(masked)
     while i < n:
-        if seg[i] == "\\" and i + 1 < n and seg[i + 1] in PUNCT:
-            out.append("\\\\")
+        if masked.startswith("$$", i):
+            j = masked.find("$$", i + 2)
+            if j < 0:
+                break
+            spans.append(("d", i, j + 2, text[i + 2:j]))
+            i = j + 2
+        elif masked[i] == "$":
+            j = masked.find("$", i + 1)
+            if j < 0:
+                break
+            if "\n" in masked[i:j]:
+                i += 1
+                continue
+            spans.append(("i", i, j + 1, text[i + 1:j]))
+            i = j + 1
         else:
-            out.append(seg[i])
-        i += 1
-    return "".join(out)
+            i += 1
+    return spans
 
 
-# 只放**确定会让 KaTeX 报错**的模式。
-# 反斜杠 + 字母本来就不是 CommonMark 转义（\to \ge \in 都安全），不能拿来当判据。
-FATAL = [
-    (re.compile(r"(?<!\\)#"), "裸 #（KaTeX: macro parameter character #）"),
-    (re.compile(r"\\(?:left|right|[Bb]ig[A-Za-z]*)\s*[{}]"), r"\Bigl/\left 缺分隔符"),
-    (re.compile(r"(?<!\\)\\[0-9]"), r"行分隔符被压扁成 \+数字"),
-    (re.compile(r"(?<!\\)\\[()\[\]]"), r"\+括号（被压扁的 \\( 或 \[）"),
-]
+# --------------------------------------------------------------------------
+# 核心：按反斜杠游程解析
+# --------------------------------------------------------------------------
+# 游程长度 k 的含义（本仓库当前处于「已加倍一轮」的状态，两种都要吃得下）：
+#   k >= 4  -> 一个换行符（``\\\\``），可能带 [2pt] 这种可选间距
+#   k == 2  -> 「一个被转义的反斜杠 + 标点」，即 ``\\{`` 代表 ``\{``
+#   k == 1  -> 普通的 ``\x``
+# 只要紧跟的字符是标点，无论 k 是多少，最终都要换成一个不含标点的命令。
 
-
-def fatal_hits(delivered):
-    """交付文本里所有确定会报错的位置。"""
-    hits = []
-    for rx, label in FATAL:
-        for m in rx.finditer(delivered):
-            hits.append((m.start(), label))
-    return sorted(hits)
-
-
-def iter_md_files():
-    for path in glob.glob(os.path.join(ROOT, "**", "*.md"), recursive=True):
-        rel = os.path.relpath(path, ROOT)
-        if any(part in SKIP_DIRS for part in rel.split(os.sep)):
-            continue
-        yield path, rel
-
-
-def fix_text(raw, max_rounds=8):
-    """反复修到交付文本不再有致命模式。返回 (新文本, 改动片段数)。"""
-    changed = 0
-    for _ in range(max_rounds):
-        stripped = strip_code(raw)
-        pieces, prev, touched = [], 0, 0
-        for a, b in math_spans(stripped):
-            seg = raw[a:b]
-            if not fatal_hits(deliver(seg)):
-                continue
-            pieces.append(raw[prev:a])
-            pieces.append(escape(seg))
-            prev = b
-            touched += 1
-        if not touched:
-            return raw, changed
-        pieces.append(raw[prev:])
-        raw = "".join(pieces)
-        changed += touched
-    raise RuntimeError("修了 %d 轮还没收敛，片段里可能有互相抵消的写法" % max_rounds)
-
-
-def main(argv):
-    if "--fix" in argv:
-        files = spans = 0
-        for path, rel in sorted(iter_md_files()):
-            raw = open(path, encoding="utf-8").read()
-            new, n = fix_text(raw)
-            if not n:
-                continue
-            assert len(new) >= len(raw), "长度不该变短：%s" % rel
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.write(new)
-            print("  %-44s 修复 %d 次片段改写" % (rel, n))
-            files += 1
-            spans += n
-        print("\n共改写 %d 次，涉及 %d 个文件。" % (spans, files))
-        print("现在再跑一次不带 --fix 的体检确认干净。")
+def _rewrite_run(k: int, c: str | None, nxt: str | None, out: list[str]) -> int:
+    """处理一个反斜杠游程；返回需要一并吃掉的后继字符数。"""
+    if k >= 4:
+        # 换行
+        out.append("\\cr")
         return 0
-
-    total = hit = 0
-    for path, rel in sorted(iter_md_files()):
-        raw = open(path, encoding="utf-8").read()
-        stripped = strip_code(raw)
-        problems = []
-        for a, b in math_spans(stripped):
-            delivered = deliver(raw[a:b])
-            base = raw[:a].count("\n") + 1
-            for pos, label in fatal_hits(delivered):
-                line = base + delivered[:pos].count("\n")
-                ctx = delivered[max(0, pos - 45):pos + 45].replace("\n", " ")
-                problems.append((label, line, ctx))
-        if not problems:
-            continue
-        hit += 1
-        total += len(problems)
-        print("\n%s  (%d 处)" % (rel, len(problems)))
-        seen = {}
-        for label, line, ctx in problems:
-            seen[label] = seen.get(label, 0) + 1
-            if seen[label] <= 3:
-                print("    L%-5d %-34s %s" % (line, label, ctx))
-
-    print("\n" + "-" * 62)
-    print("受影响文件 %d 个，问题 %d 处。" % (hit, total))
-    if total == 0:
-        print("数学排版干净。")
+    if c is None:
+        out.append("\\" * k)
         return 0
-    if "--check" in argv:
+    if c in SINGLE:
+        out.append(SINGLE[c])
+        # 控制词后面紧跟字母会被粘成另一个控制词（\lbracen），补一个空格断开
+        if nxt is not None and (nxt.isalpha() or nxt.isdigit()):
+            out.append(" ")
         return 1
-    print("运行 `python scripts/lint_md_math.py --fix` 修复。")
+    if c == "|":
+        # 注意：这里可能是 ``\|``（单反斜杠 + 竖线 = 绝对值/范数）,
+        # 也可能是 ``\\|``（两个反斜杠 + 竖直 = 上一轮误加倍的结果）。
+        # 两者语义相同，都要落成 \lVert / \rVert 的成对形态。
+        out.append("\x00BAR\x00")
+        return 1
+    # 其余标点：保持单反斜杠形态（少数如 \& \$ \_ 在数学里本就少见）
+    if c in PUNCT:
+        out.append("\\" + c)
+        return 1
+    out.append("\\" * k)
     return 0
+
+
+def fix_body(body: str) -> str:
+    # 1) 裸星号一律变 \ast（片段内两个星号会被强调配对吞掉）
+    s = re.sub(r"\^\{\*\}", "^{\\\\ast}", body)
+    s = re.sub(r"\^\*", "^{\\\\ast}", s)
+    s = s.replace("*", "\\ast ")
+
+    # 2) 反斜杠游程
+    out: list[str] = []
+    i, n = 0, len(s)
+    while i < n:
+        if s[i] != "\\":
+            out.append(s[i])
+            i += 1
+            continue
+        k = 0
+        while i + k < n and s[i + k] == "\\":
+            k += 1
+        j = i + k
+        c = s[j] if j < n else None
+        eaten = _rewrite_run(k, c, s[j + 1] if j + 1 < n else None, out)
+        i = j + eaten
+        # 换行带可选间距：\cr[2pt]
+        if k >= 4 and c == "[":
+            e = s.find("]", j)
+            if e > 0 and e - j <= 12:
+                out.append(s[j:e + 1])
+                i = e + 1
+
+    t = "".join(out)
+
+    # 3) | 的成对处理：split 之后 parts 交替为「内容 / 两条竖线之间的文本」，
+    #    奇数下标是内容（包进 \lVert…\rVert），偶数下标是竖线之间的原文（必须原样保留）。
+    if "\x00BAR\x00" in t:
+        parts = t.split("\x00BAR\x00")
+        if len(parts) % 2 == 0:
+            # 落单的竖线：保守起见退回 \mid，不吞任何内容
+            t = "\\mid ".join(parts)
+        else:
+            buf = [parts[0]]
+            for m in range(1, len(parts)):
+                if m % 2 == 1:
+                    buf.append("\\lVert" + parts[m])
+                else:
+                    buf.append("\\rVert" + parts[m])
+            t = "".join(buf)
+
+    # 4) 控制词后面紧跟字母或数字会被粘成另一个控制词（\lVertI -> \lVertI），补空格断开
+    t = re.sub(
+        r"\\(lbrace|rbrace|lVert|rVert|thinspace|negthinspace|thickspace|cr|mid)(?=[A-Za-z0-9])",
+        r"\\\1 ",
+        t,
+    )
+
+    return t
+
+
+def residue(body: str) -> list[str]:
+    """片段里仍然存在的、会被 CommonMark 吃掉的「反斜杠 + 标点」。"""
+    bad = []
+    for m in re.finditer(r"\\+(.)", body, re.S):
+        if m.group(1) in PUNCT:
+            bad.append(m.group(0))
+    return bad
+
+
+# --------------------------------------------------------------------------
+# 遍历
+# --------------------------------------------------------------------------
+
+def targets() -> list[str]:
+    files = []
+    for name in ROOT_FILES:
+        p = os.path.join(ROOT, name)
+        if os.path.exists(p):
+            files.append(p)
+    docs = os.path.join(ROOT, "docs")
+    if os.path.isdir(docs):
+        for name in sorted(os.listdir(docs)):
+            if name.endswith(".md"):
+                files.append(os.path.join(docs, name))
+    return files
+
+
+def process(path: str, do_fix: bool) -> tuple[int, int, list[str]]:
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    spans = math_spans(text)
+    changed = 0
+    left = 0
+    samples: list[str] = []
+    pieces = []
+    last = 0
+    for typ, a, b, body in spans:
+        new_body = fix_body(body)
+        r = residue(new_body)
+        if r:
+            left += 1
+        if new_body != body:
+            changed += 1
+            if len(samples) < 3:
+                samples.append("%s  ->  %s" % (body.strip()[:52], new_body.strip()[:52]))
+            pieces.append(text[last:a])
+            pieces.append(("$$" if typ == "d" else "$") + new_body + ("$$" if typ == "d" else "$"))
+            last = b
+    if changed:
+        pieces.append(text[last:])
+        if do_fix:
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("".join(pieces))
+    return changed, left, samples
+
+
+def main(argv: list[str]) -> int:
+    do_fix = "--fix" in argv
+    check = "--check" in argv
+
+    total = 0
+    left_total = 0
+    files_touched = 0
+    for path in targets():
+        n, left, samples = process(path, do_fix)
+        left_total += left
+        if n:
+            total += n
+            files_touched += 1
+            print("%-42s %3d 个片段" % (os.path.relpath(path, ROOT), n))
+            for s in samples:
+                print("      %s" % s)
+    print("---")
+    if total == 0:
+        print("数学片段内已没有「反斜杠 + ASCII 标点」，对转义层数免疫。")
+    else:
+        print("%s %d 个片段，涉及 %d 个文件" % ("已修复" if do_fix else "需修复", total, files_touched))
+        if not do_fix:
+            print("（未写入，加 --fix 才改）")
+    if left_total:
+        print("仍有 %d 个片段残留标点组合，需人工看。" % left_total)
+        return 1
+    return 0 if (do_fix or total == 0) else (1 if check else 0)
 
 
 if __name__ == "__main__":

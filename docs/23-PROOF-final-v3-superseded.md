@@ -2,11 +2,11 @@
 
 **结论.** 对充分大的偶数 $N$，令 $z=\lfloor N^{1/5}\rfloor$，
 $$
-C_N=\\{m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\\},
+C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\rbrace,
 $$
 则有
 $$
-\\#\\{m\in C_N:\ \Omega(N-m)=3\\}\ \le\ 0.245172\\,|C_N|\cdot(1+o(1))\ <\ 0.30\\,|C_N|.
+\char"23\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.245172\thinspace|C_N|\cdot(1+o(1))\ <\ 0.30\thinspace|C_N|.
 $$
 余量 $1.2236$ 倍。本文给出完整证明。
 
@@ -18,12 +18,12 @@ $$
 |---|---|
 | $N$ | 充分大的偶数 |
 | $L=\log N$, $z=\lfloor N^{1/5}\rfloor$, $X=2N/3$ | |
-| $I_z=\\{m\in(N/3,2N/3]:P^-(m)>z\\}$ | 中央 $z$-粗糙集 |
+| $I_z=\lbrace m\in(N/3,2N/3]:P^-(m)>z\rbrace$ | 中央 $z$-粗糙集 |
 | $\Omega_z(m)$ | $m$ 的素因子个数（计重数）；$m\in I_z$ 时即 $\Omega(m)$ |
-| $N_k=\\#\\{m\in I_z:\Omega_z(m)=k\\}$ | |
-| $C_N=\\{m\in I_z:P^-(N-m)>z\\}$ | 双侧粗糙集（题目对象） |
-| $T_N=\\#\\{m\in C_N:\Omega(N-m)=3\\}$ | 目标量 |
-| $V_1(z)=\prod_{3\le p\le z,\\,p\nmid N}(1-\frac1{p-1})$ | 单侧筛密度 |
+| $N_k=\char"23\lbrace m\in I_z:\Omega_z(m)=k\rbrace$ | |
+| $C_N=\lbrace m\in I_z:P^-(N-m)>z\rbrace$ | 双侧粗糙集（题目对象） |
+| $T_N=\char"23\lbrace m\in C_N:\Omega(N-m)=3\rbrace$ | 目标量 |
+| $V_1(z)=\prod_{3\le p\le z,\thinspace p\nmid N}(1-\frac1{p-1})$ | 单侧筛密度 |
 | $\mathcal P(z)=\prod_{p\le z}p$ | |
 
 **结构事实 F1.** $m\in I_z$ 且 $m<2N/3<(z+1)^5$ ⟹ $\Omega_z(m)\le 4$。
@@ -34,7 +34,7 @@ $$
 
 $m\mapsto N-m$ 把 $(N/3,2N/3]$ 映到自身，且交换"$m$ 粗糙"与"$N-m$ 粗糙"。故
 $$
-T_N=\\#\\{W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\\}. \tag{1.1}
+T_N=\char"23\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\rbrace. \tag{1.1}
 $$
 以下一律以 $W$ 记 $I_z$ 中 $\Omega_z=3$ 的元素。
 
@@ -48,7 +48,7 @@ n>z,\qquad P^-(m)>z,\qquad \Omega_z(m)=2,\qquad m\le n^2 .
 $$
 记 $c(W)$ 为合法素因子的**多重集计数**（即按重数）。
 
-**引理 2.1.** $c(W)=1+[q_1q_3\le q_2^2]\in\\{1,2\\}$。
+**引理 2.1.** $c(W)=1+[q_1q_3\le q_2^2]\in\lbrace 1,2\rbrace$。
 
 *证明.* 三个候选：
 
@@ -56,15 +56,16 @@ $$
 - $n=q_2$：$m=q_1q_3$。合法 $\iff q_1q_3\le q_2^2$。
 - $n=q_1$：$m=q_2q_3$。需 $q_2q_3\le q_1^2$，但 $q_2q_3\ge q_1^2$，等号仅当 $q_1=q_2=q_3$；此时 $n=q_1$ 与 $n=q_2,n=q_3$ 重合，不额外计数。
 
-故 $c(W)\in\\{1,2\\}$，且 $c(W)=2\iff q_1q_3\le q_2^2$。$\square$
+故 $c(W)\in\lbrace 1,2\rbrace$，且 $c(W)=2\iff q_1q_3\le q_2^2$。$\square$
 
 **引理 2.2（精确分解）.** 记
 $$
-T''_N=\\#\\{(m,n):\ n>z\ \text{素},\ P^-(m)>z,\ \Omega_z(m)=2,\ m\le n^2,\ mn\in(\tfrac N3,\tfrac{2N}3],\ P^-(N-mn)>z\\},
+T''_N=\char"23\lbrace(m,n):\ n>z\ \text{素},\ P^-(m)>z,\ \Omega_z(m)=2,\ m\le n^2,\ mn\in(\tfrac N3,\tfrac{2N}3],\ P^-(N-mn)>z\rbrace,
 $$
+
 $$
-T^{(2)}_N=\\#\\{(m,n)\in T''_N:\ n\ \text{是}\ mn\ \text{的中间素因子}\\}
-=\\#\\{W:\Omega_z(W)=3,\ c(W)=2,\ P^-(N-W)>z\\}.
+T^{(2)}_N=\char"23\lbrace(m,n)\in T''_N:\ n\ \text{是}\ mn\ \text{的中间素因子}\rbrace
+=\char"23\lbrace W:\Omega_z(W)=3,\ c(W)=2,\ P^-(N-W)>z\rbrace.
 $$
 则
 $$
@@ -72,9 +73,9 @@ T_N=T''_N-T^{(2)}_N. \tag{2.1}
 $$
 
 *证明.* $W$ 的合法素因子个数为 $c(W)$，而 $T''$ 按合法对 $(m,n)$ 计数，故
-$T''=\sum_{W:\\,P^-(N-W)>z}c(W)$，$T=\sum_{W:\\,P^-(N-W)>z}1$。
-又 $c(W)\in\\{1,2\\}$ 且 $c(W)=2$ 的那一对恰是 $n=q_2$（引理 2.1），故
-$T''-T=\\#\\{W:c(W)=2,\ P^-(N-W)>z\\}=T^{(2)}$。$\square$
+$T''=\sum_{W:\thinspace P^-(N-W)>z}c(W)$，$T=\sum_{W:\thinspace P^-(N-W)>z}1$。
+又 $c(W)\in\lbrace 1,2\rbrace$ 且 $c(W)=2$ 的那一对恰是 $n=q_2$（引理 2.1），故
+$T''-T=\char"23\lbrace W:c(W)=2,\ P^-(N-W)>z\rbrace=T^{(2)}$。$\square$
 
 **注解：$T^{(2)}$ 是"中间素因子"那一支的计数，与 $T''$ 是两套不同的配对集**，因此可以对两者分别用筛法（一个取上界、一个取下界），不会循环。
 
@@ -87,17 +88,17 @@ $N=10^8$：$215012-52182=162830=T_N$ ✓。
 
 **引理 3.1（体积渐近）.** 记 $u_i=\log q_i/L$。则
 $$
-N_k=\frac{N}{3L}\\,J_k\\,(1+O(1/L)),\qquad
-J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i<k}\frac{du_i}{u_i\\,(1-\sum_{i<k}u_i)},
+N_k=\frac{N}{3L}\thinspace J_k\thinspace(1+O(1/L)),\qquad
+J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i<k}\frac{du_i}{u_i\thinspace(1-\sum_{i<k}u_i)},
 $$
-$\mathcal D_k=\\{u_i\ge 1/5,\ \sum_{i<k}u_i\le 4/5\\}$。
+$\mathcal D_k=\lbrace u_i\ge 1/5,\ \sum_{i<k}u_i\le 4/5\rbrace$。
 
 数值：$J_1=1$，$J_2=\ln 4=1.386294361$（精确），$J_3=0.406091634$，$J_4=0.014886347$，
 $\sum_kJ_k=2.807272341$ 对比 Buchstab 恒等式 $5e^{-\gamma}=2.807297418$（相对差 $8.9\times10^{-6}$）。
 
 **引理 3.2.** $\langle c\rangle=1.318712$，其中
 $$
-\langle c\rangle=\frac{\int_{\mathcal D_3}c\\,du/u}{\int_{\mathcal D_3}du/u},\qquad
+\langle c\rangle=\frac{\int_{\mathcal D_3}c\thinspace du/u}{\int_{\mathcal D_3}du/u},\qquad
 c=1+[u_1+u_3\le 2u_2].
 $$
 
@@ -117,10 +118,10 @@ $$
 ## 4. 局部密度（引理 B：逐 $p$ 核算）
 
 **引理 4.1.** 设 $d\mid\mathcal P(z)$ 平方自由、$(d,N)=1$。则在集合
-$\mathcal A=\\{(m,n):n>z\ \text{素},P^-(m)>z,\Omega_z(m)=2,m\le n^2\\}$ 上，
+$\mathcal A=\lbrace(m,n):n>z\ \text{素},P^-(m)>z,\Omega_z(m)=2,m\le n^2\rbrace$ 上，
 $$
-\\#\\{(m,n)\in\mathcal A:\ mn\equiv N\ (\mathrm{mod}\ d)\\}
-=\frac{|\mathcal A|}{\varphi(d)}\\,(1+o(1))\qquad(d\le N^{1/2}). \tag{4.1}
+\char"23\lbrace(m,n)\in\mathcal A:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace
+=\frac{|\mathcal A|}{\varphi(d)}\thinspace(1+o(1))\qquad(d\le N^{1/2}). \tag{4.1}
 $$
 
 *证明.* 只需对 $d=p$（$p\mid\mathcal P(z)$，即 $p\le z$，$p\nmid N$）验证，再用 CRT 乘性。
@@ -137,10 +138,10 @@ $$
 
 ## 5. 分布水平（引理 C：Fouvry–Tenenbaum 卷积原理）
 
-设 $\alpha_m=1_{\\{m\ z\text{-粗糙},\ \Omega_z(m)=2,\ m\le n^2\\}}$（对固定块）、$\beta_n=1_{\\{n>z\ \text{素}\\}}$。
+设 $\alpha_m=1_{\lbrace m\ z\text{-粗糙},\ \Omega_z(m)=2,\ m\le n^2\rbrace}$（对固定块）、$\beta_n=1_{\lbrace n>z\ \text{素}\rbrace}$。
 
-**$\beta\in SW(1,K)$（无条件）.** 素数指示函数的 $\ell_2$ 范数为 $\\|\beta\\|_N=\pi(N)^{1/2}$，
-$SW$ 允许误差 $\\|\beta\\|_N\sqrt N/(\log N)^A=N/(\log N)^{A+1/2}$，远小于主项 $\pi(N)=N/\log N$。
+**$\beta\in SW(1,K)$（无条件）.** 素数指示函数的 $\ell_2$ 范数为 $\lVert\beta\rVert_N=\pi(N)^{1/2}$，
+$SW$ 允许误差 $\lVert\beta\rVert_N\sqrt N/(\log N)^A=N/(\log N)^{A+1/2}$，远小于主项 $\pi(N)=N/\log N$。
 由 PNT-AP（Siegel–Walfisz）即得。
 
 **引理 5.1（FT, Lemma 4.10）.** 设 $A,K>0$，$D\ge1$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$，
@@ -155,9 +156,9 @@ $$
 
 **引理 5.2（分布水平 $\theta=1/2$）.** 对 $D=N^{1/2}$，
 $$
-\sum_{d\mid \mathcal P(z),\\,d\le D}\Bigl|A''_d-\frac{N''_3}{\varphi(d)}\Bigr|=o(N/L). \tag{5.1}
+\sum_{d\mid \mathcal P(z),\thinspace d\le D}\Bigl|A''_d-\frac{N''_3}{\varphi(d)}\Bigr|=o(N/L). \tag{5.1}
 $$
-其中 $A''_d=\\#\\{(m,n)\in T''_N:\ mn\equiv N\ (\mathrm{mod}\ d)\\}$。
+其中 $A''_d=\char"23\lbrace(m,n)\in T''_N:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace$。
 
 *注.* FT 中 $1_{\mathcal Q}\notin SW(1,K)$ 的 $\mathcal Q$ 是**两平方和集合**（Fermat 定理的后果），与素数无关；
 素数序列平凡满足 $SW$。这是本证明能走通的关键。
@@ -169,9 +170,10 @@ $$
 **引理 6.1.** 设 $\mathcal A$ 为有限整数集（或多元线性形式的取值集），$|\mathcal A|=X$，局部密度 $g(p)$，
 $V(z)=\prod_{p\le z}(1-g(p))$，$s=\log D/\log z$。则（$1\le s\le 3$ 的线性筛区域）
 $$
-S(\mathcal A,\mathcal P(z))\ \le\ X\\,V(z)\\,F(s)\\,(1+o(1)),\qquad
-S(\mathcal A,\mathcal P(z))\ \ge\ X\\,V(z)\\,f(s)\\,(1+o(1)),
+S(\mathcal A,\mathcal P(z))\ \le\ X\thinspace V(z)\thinspace F(s)\thinspace(1+o(1)),\qquad
+S(\mathcal A,\mathcal P(z))\ \ge\ X\thinspace V(z)\thinspace f(s)\thinspace(1+o(1)),
 $$
+
 $$
 F(s)=\frac{2e^\gamma}{s}\ (1\le s\le3),\qquad f(s)=\frac{2e^\gamma\log(s-1)}{s}\ (2\le s\le4).
 $$
@@ -181,6 +183,7 @@ $V(z)=V_1(z)$，$D=N^{1/2}$，$z=N^{1/5}$，故
 $$
 s=\frac{\log D}{\log z}=\frac{1/2}{1/5}=\frac52 .
 $$
+
 $$
 F(\tfrac52)=\frac{2e^\gamma}{2.5}=1.424857934,\qquad
 f(\tfrac52)=\frac{2e^\gamma\log(1.5)}{2.5}=0.577730176 .
@@ -189,8 +192,8 @@ $$
 应用于 $T''$（上界）与 $T^{(2)}$（下界），分母 $|C_N|=|I_z|V_1(1+o(1))$：
 
 $$
-T''_N\le N''_3\\,V_1\\,F(\tfrac52)(1+o(1)),\qquad
-T^{(2)}_N\ge N^{(2)}_3\\,V_1\\,f(\tfrac52)(1+o(1)). \tag{6.1}
+T''_N\le N''_3\thinspace V_1\thinspace F(\tfrac52)(1+o(1)),\qquad
+T^{(2)}_N\ge N^{(2)}_3\thinspace V_1\thinspace f(\tfrac52)(1+o(1)). \tag{6.1}
 $$
 
 ---
@@ -209,12 +212,15 @@ $$
 $$
 \langle c\rangle F = 1.318712\times1.424857934=1.878977,
 $$
+
 $$
 (\langle c\rangle-1)f=0.318712\times0.577730176=0.184130,
 $$
+
 $$
 \langle c\rangle F-(\langle c\rangle-1)f=1.694848,
 $$
+
 $$
 \boxed{\ \frac{T_N}{|C_N|}\le 0.144657014\times1.694848=0.245172\ <\ 0.30\ }
 $$
@@ -231,7 +237,7 @@ $$
 | $10^7$ | 25 | 0.110969 | 1.312923 | 0.110562 | 0.188075 | **1.7011** |
 | $10^8$ | 39 | 0.124700 | 1.321005 | 0.124751 | 0.211347 | **1.6942** |
 
-理论比值 $1.694848$，实测 $1.7011/1.6942$，吻合到 $0.4\\%$。渐近界 $0.245172$。
+理论比值 $1.694848$，实测 $1.7011/1.6942$，吻合到 $0.4\char"25$。渐近界 $0.245172$。
 
 （表中"界"用实测 $N_3/|I_z|$ 代入公式；渐近界用 $P_3$。）
 
