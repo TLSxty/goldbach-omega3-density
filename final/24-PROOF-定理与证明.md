@@ -21,7 +21,7 @@ C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)\gt z,\ P^-(N-m)\gt z\rbrace,
 **一页纸逻辑链：**
 ```math
 \underbrace{|\mathcal A_N^{\ast}|\le 3N_3}_{\text{三倍计数 }\S2}
-\ \Longrightarrow\ T_N\le\tfrac13|\mathcal A_N^{\ast}|\ \le\ \underbrace{N_3V_1F(\tfrac52)}_{\text{线性筛 }\S6}
+\ \Longrightarrow\ T_N\le\tfrac13|\mathcal A_N^{\ast}|+\tfrac13 e(N)\ \le\ \underbrace{N_3V_1F(\tfrac52)}_{\text{线性筛 }\S6}
 \ \Longrightarrow\
 \frac{T_N}{|C_N|}\le\underbrace{\frac{N_3}{|I_z|}}_{=\thinspace P_3\ (\S3)}F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}
 \ \le\ \underbrace{\frac{0.144657108\times1.424857934}{1-2\times3.2\times10^{-4}}}_{=\thinspace 0.206248}\thinspace\lt \thinspace 0.30 .
@@ -119,7 +119,7 @@ N=10^7:\quad N_3=60{,}510,\quad |\mathcal A_N|=177{,}816,\quad e(N)=3{,}714=3{,}
 ```
 （$`3{,}700`$ 个 $`W=q^2r`$、$`7`$ 个 $`W=q^3`$），于是 $`3N_3-|\mathcal A_N|=181{,}530-177{,}816=3{,}714`$ ✓，$`e/(3N_3)=2.05\%`$；$`N=10^8`$ 时该比值降到 $`1.11\%`$，与 (2.4) 的 $`N^{-1/5}`$ 一致。
 
-**为什么这不影响主定理.** 第 7 节只需要 $`|\mathcal A_N^{\ast}|\le 3N_3V_1F(\tfrac52)`$，而由 (2.2) 与 $`\mu\ge1`$ 有 $`|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3`$，再乘筛法因子即得。缺陷项只以 $`O(N^{-1/5})`$ 的相对量进入 $`T_N`$ 的上界（方向**朝小**），被第 7 节的 $`(1+o(1))`$ 吸收。它**不会**让界变松。
+**为什么这不影响主定理.** 第 7 节需要的是分子上界。由 (2.2) 有精确恒等式 $`T_N=\tfrac13\bigl(|\mathcal A_N^{\ast}|+e^{\ast}(N)\bigr)`$，故 $`T_N\le\tfrac13|\mathcal A_N^{\ast}|+\tfrac13e(N)`$。**注意方向**：缺陷项使 $`|\mathcal A_N^{\ast}|`$ 变**小**，所以 $`T_N\le\tfrac13|\mathcal A_N^{\ast}|`$ 本身是假的（$`N=10^7`$ 时 $`T_N=17{,}515\gt 17{,}157=|\mathcal A_N^{\ast}|/3`$）。但第二项 $`e(N)/3=O(N^{4/5})=o(N_3)`$ 只以 $`O(N^{-1/5}L)`$ 的相对量进入，被第 7 节的 $`(1+o(1))`$ 吸收，**不影响结论**。这是坏项唯一需要「付账」的地方；它不会让界变松，但也不能说成「方向朝小所以不用管」。
 
 **注（为什么不用更细的权重）.** 旧稿（`PROOF_final_v3.md` 的前一版）用 $`c(W)=1+[q_1q_3\le q_2^2]\in\lbrace 1,2\rbrace`$ 并加约束 $`m\le n^2`$ 把质量压到 $`\langle c\rangle N_3=1.3187N_3`$，再对 $`c(W)=2`$ 那一支取下界相减。这样得到的界是 $`0.245172`$，**比本文的 $`0.206248`$ 更松**——因为筛法损失 $`F`$ 乘在总质量上，压低总质量并不改变损失比。而且 $`m\le n^2`$ 是非乘积型约束，不能直接喂给卷积原理。故弃用。
 
@@ -423,7 +423,7 @@ F(\tfrac52)=\frac{2e^{\gamma}}{2.5}=1.424857934,\qquad f(\tfrac52)=\frac{2e^{\ga
 
 > **这里曾经有的一个错误（保留，供审稿者对照）.** 早期版本把 $`\mathcal A_N`$ 说成"每个 $`W`$ 恰好被数 3 次"，从而断言 $`|\mathcal A_N|=3N_3`$ **精确成立**，并把这件事当成引理。这是错的：当 $`W=q^2r`$ 时只有 2 个不同的数对，$`W=q^3`$ 时只有 1 个（`24` 引理 2.1 的表）。正确的陈述是 $`|\mathcal A_N|=3N_3-e(N)`$，$`e(N)=O(N^{4/5})=o(N_3)`$。
 >
-> **这个错误为什么不影响结论。** 主定理只需要**上界**，而 $`|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3`$，方向朝小。缺陷项既不进入筛法（筛条件只依赖 $`W`$），也不进入主项（主项是 $`N_3`$，不是 $`|\mathcal A_N|`$）。若有人把 $`e(N)`$ 忽略掉当等式用，得到的是**更松**的界，不是更紧的——所以它是"表述错误"而不是"论证缺口"。
+> **这个错误为什么不影响结论。** 主定理只需要**上界**。由 (2.2) 有 $`|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3`$（**这一步是对的**，$`\mathcal A_N^{\ast}\subseteq\mathcal A_N`$ 且缺陷只减不增）。但它**不能**直接给出 $`T_N`$ 的上界：缺陷项使 $`|\mathcal A_N^{\ast}|`$ 变小，而 $`T_N=\tfrac13(|\mathcal A_N^{\ast}|+e^{\ast}(N))`$，所以 $`T_N\gt\tfrac13|\mathcal A_N^{\ast}|`$ （$`N=10^7`$ 时 $`17{,}515\gt17{,}157`$）。正确的传递是：先对 $`|\mathcal A_N^{\ast}|`$ 用筛界得 $`|\mathcal A_N^{\ast}|\le3N_3V_1F(\tfrac52)(1+o(1))`$，再加上 $`e^{\ast}(N)/3\le e(N)/3=O(N^{4/5})=o(N_3)`$，后项被同一个 $`(1+o(1))`$ 吸收。缺陷项既不进入筛法（筛条件只依赖 $`W`$），也不进入主项（主项是 $`N_3`$，不是 $`|\mathcal A_N|`$），它只花一个 $`o(N_3)`$ 就此了结——所以旧稿是"表述错误"而不是"论证缺口"，但**不能说成「方向朝小所以不用管」**。
 >
 > **不要与「$`3N_3`$ 个元素各被数 3 次」混淆**：$`3N_3`$ 已经是"数 3 次"之后的总数（再减 $`e`$），若误当成 $`9N_3`$ 会得到差 3 倍的界。
 
@@ -431,10 +431,11 @@ F(\tfrac52)=\frac{2e^{\gamma}}{2.5}=1.424857934,\qquad f(\tfrac52)=\frac{2e^{\ga
 
 ## 7. 主定理
 
-由 (2.2)、(6.2)，以及基本引理（$`|C_N|=|I_z|V_1(z)(1+\eta)`$，$`|\eta|\le\eta_0`$，见第 9 节）。注意 (2.2) 给的是 $`3T_N=|\mathcal A_N^{\ast}|+e^{\ast}(N)`$，即 $`T_N`$ 只可能**小**于 $`|\mathcal A_N^{\ast}|/3`$，故第一步就是不等号：
+由 (2.2)、(6.2)，以及基本引理（$`|C_N|=|I_z|V_1(z)(1+\eta)`$，$`|\eta|\le\eta_0`$，见第 9 节）。由 (2.2) 的精确恒等式 $`3T_N=|\mathcal A_N^{\ast}|+e^{\ast}(N)`$ 得 $`T_N=\tfrac13\bigl(|\mathcal A_N^{\ast}|+e^{\ast}(N)\bigr)`$ —— **注意 $`T_N`$ 是变大的一方**（$`e^{\ast}(N)\ge0`$ 时 $`T_N\ge|\mathcal A_N^{\ast}|/3`$ ），所以第一步要先把 $`e^{\ast}(N)/3`$ 加回去：
 ```math
 \frac{T_N}{|C_N|}
-\le\frac{|\mathcal A_N^{\ast}|/3}{|C_N|}
+=\frac{|\mathcal A_N^{\ast}|/3+e^{\ast}(N)/3}{|C_N|}
+\le\frac{|\mathcal A_N^{\ast}|/3}{|C_N|}+\frac{e(N)/3}{|C_N|}
 \le\frac{N_3\thinspace V_1\thinspace F(\frac52)\thinspace(1+\eta)}{|I_z|\thinspace V_1\thinspace(1-\eta)}
 =\frac{N_3}{|I_z|}\thinspace F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}\thinspace.
 ```

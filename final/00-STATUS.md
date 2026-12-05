@@ -27,7 +27,7 @@ $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$，$`N_3=\#\lbrace m\in I_z:\Omeg
 1. **对合** $`m\mapsto N-m`$ 把 $`(N/3,2N/3]`$ 映到自身，故分子分母都只看 $`m\in I_z`$，
    补数条件只出现在筛里。
 2. **三倍计数**：$`\mathcal A_N=\lbrace(m,n):n\gt z\text{ 素},P^-(m)\gt z,\Omega_z(m)=2,mn\in(N/3,2N/3]\rbrace`$，
-   映射 $`(m,n)\mapsto mn`$ 的纤维大小等于 $`W`$ 的**互异**素因子个数 $`\mu(W)\in\lbrace 1,2,3\rbrace`$，故 $`|\mathcal A_N|=3N_3-e(N)`$、$`|\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N)`$，其中缺陷项 $`e(N)=O(N^{4/5})=o(N_3)`$（实测 $`N=10^7`$ 时 $`e=3{,}714`$，占 $`2.05\%`$）。**只需 $`|\mathcal A_N^{\ast}|\le3N_3`$**，方向朝小，不影响结论。
+   映射 $`(m,n)\mapsto mn`$ 的纤维大小等于 $`W`$ 的**互异**素因子个数 $`\mu(W)\in\lbrace 1,2,3\rbrace`$，故 $`|\mathcal A_N|=3N_3-e(N)`$、$`|\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N)`$，其中缺陷项 $`e(N)=O(N^{4/5})=o(N_3)`$（实测 $`N=10^7`$ 时 $`e=3{,}714`$，占 $`2.05\%`$）。由此 $`T_N=\tfrac13\bigl(|\mathcal A_N^{\ast}|+e^{\ast}(N)\bigr)`$，故 $`T_N\le\tfrac13|\mathcal A_N^{\ast}|+\tfrac13e(N)`$。**这里有一个方向陷阱**：$`e^{\ast}(N)\gt 0`$ 意味着 $`|\mathcal A_N^{\ast}|`$ 比 $`3T_N`$ 更**小**（$`N=10^7`$ 时 $`3T_N=52{,}545`$ 而 $`|\mathcal A_N^{\ast}|=51{,}471`$），所以裸不等式 $`T_N\le\tfrac13|\mathcal A_N^{\ast}|`$ 是**假**的；多出的 $`e(N)/3=o(N_3)`$ 被第 6 节的 $`(1+o(1))`$ 吸收，**不影响结论**。
 3. **一维筛**：$`|\mathcal A_N^{\ast}|\le |\mathcal A_N|V_1F(5/2)\le 3N_3V_1F(5/2)`$（筛维数 $`\kappa=1`$，因为筛条件只看乘积）。
 4. **分布水平 $`\theta=1/2`$**：由 Fouvry–Tenenbaum 引理 4.10，取 $`Q\le X^{1/2}/(\log X)^A`$。
 

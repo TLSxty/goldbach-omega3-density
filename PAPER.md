@@ -73,8 +73,8 @@ $`z`$-rough $`W`$ with $`\Omega_z(W)=3`$; $`V_1`$ is a sieve density and $`F`$ t
 sieve upper-bound function.
 
 ```math
-\underbrace{T_N\le\tfrac13|\mathcal A_N^{\ast}|}_{\S3,\ \text{tripling}}
-\ \le\ \underbrace{N_3V_1F(\tfrac52)(1+o(1))}_{\S6,\ \text{linear sieve}}
+\underbrace{T_N=\tfrac13\bigl(|\mathcal A_N^{\ast}|+e^{\ast}(N)\bigr),\quad e^{\ast}(N)\le e(N)=o(N_3)}_{\S3,\ \text{tripling}}
+\ \Longrightarrow\ T_N\ \le\ \underbrace{N_3V_1F(\tfrac52)(1+o(1))}_{\S6,\ \text{linear sieve}}
 ```
 
 and on the other side
@@ -163,7 +163,16 @@ e^{\ast}(N)=\sum_{\substack{W\in C_N\cr \Omega_z(W)=3}}\bigl( 3-\mu(W)\bigr)\ \l
 > |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N). \qquad(3.1)
 > 
 > ```
-> In particular $`|\mathcal A_N|\le3N_3`$ and $`T_N\le\tfrac13|\mathcal A_N^{\ast}|`$.
+> In particular $`|\mathcal A_N|\le3N_3`$ and, since $`e^{\ast}(N)\ge0`$,
+> $`T_N\le\tfrac13|\mathcal A_N^{\ast}|+\tfrac13e^{\ast}(N)\le\tfrac13|\mathcal A_N^{\ast}|+\tfrac13e(N)`$.
+> **The defect points the *wrong way* for a bare $`T_N\le\tfrac13|\mathcal A_N^{\ast}|`$**:
+> a repeated prime factor makes $`|\mathcal A_N^{\ast}|`$ *smaller* than $`3T_N`$, not larger
+> (at $`N=10^7`$: $`3T_N=52{,}545`$ against $`|\mathcal A_N^{\ast}|=51{,}471`$), so that
+> inequality is false and an earlier draft of §2 asserted it. What survives is
+> $`T_N\le\tfrac13|\mathcal A_N^{\ast}|+e^{\ast}(N)/3`$, and since
+> $`e(N)=O(N^{4/5})=o(N_3)`$ by Remark 3.2, the second term is $`o(N_3)`$ and is
+> absorbed by the $`(1+o(1))`$ of §6. This is the one place where the defect has to
+> be *paid for* rather than merely ignored.
 
 *Proof.* The map $`(m,n)\mapsto mn`$ sends $`\mathcal A_N^{\ast}`$ onto
 $`\lbrace W\in C_N:\Omega_z(W)=3\rbrace`$; inside a fibre the first component $`m=W/q`$ is
@@ -216,12 +225,33 @@ shape $`q^3`$); as a set $`|\mathcal A_N|=177{,}816`$, so $`e(N)/(3N_3)=2.05\%`$
 $`N=10^8`$: $`e(N)=20{,}619`$ and the ratio drops to $`1.11\%`$, consistent with
 $`N^{-1/5}`$. Also $`T_N=17{,}515`$, $`e^{\ast}(N)=1{,}074`$, $`|\mathcal A_N^{\ast}|=51{,}471`$.
 
-> **Why Remark 3.2 is all we need.** Theorem 1.1 only asks for an **upper** bound,
-> and by (3.1) $`|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3`$. The defect pushes the
-> bound *down*, never up; ignoring it produces a weaker, not a stronger, result.
-> It enters neither the sieve (whose condition depends only on $`W`$) nor the main
-> term (which is $`N_3`$, not $`|\mathcal A_N|`$). This is why §3.2's error was a
-> statement error and not a gap.
+> **Why Remark 3.2 is all we need — and where the defect does have to be paid.**
+> There are two uses of §3.2 and only one of them is free.
+>
+> *Free:* the numerator bound. By (3.1), $`T_N=\tfrac13\bigl(|\mathcal A_N^{\ast}|+e^{\ast}(N)\bigr)`$,
+> so $`T_N\le\tfrac13|\mathcal A_N^{\ast}|+\tfrac13e(N)`$; the first term is what §6
+> bounds, and the second is $`o(N_3)`$ by Remark 3.2, absorbed by the $`(1+o(1))`$.
+> The defect enters neither the sieve (whose condition depends only on $`W`$) nor
+> the main term (which is $`N_3`$, not $`|\mathcal A_N|`$).
+>
+> *Not free, but harmless:* the naive chain $`|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3`$
+> is **wrong in the first step** — the fibres are *smaller* than 3 on repeated prime
+> factors, so $`|\mathcal A_N^{\ast}|\le|\mathcal A_N|`$ holds but
+> $`T_N\le\tfrac13|\mathcal A_N^{\ast}|`$ does not. An earlier draft used the naive
+> chain and stated the false inequality; the corrected route above is what §2 now
+> says. Since $`e(N)/N_3=O(N^{-1/5}L)=o(1)`$, the repaired bound loses nothing.
+>
+> This is why §3.2's original error was a *statement* error and not a gap — but the
+> repair is not "the defect only helps": it costs one $`o(N_3)`$, which the
+> $`(1+o(1))`$ pays.
+>
+> **How big the payment actually is, numerically.** Against the *sieve main term*
+> $`N_3V_1F(\tfrac52)`$ the repair costs $`4.94\%`$ at $`N=10^7`$ and $`2.96\%`$ at
+> $`N=10^8`$ — far larger than the $`0.064\%`$ that $`(1-2\eta_0)^{-1}`$ costs, and a
+> visible reminder that $`N^{-1/5}L^2`$ is still $`16\%`$ at $`N=10^7`$. It is nonetheless
+> a genuine $`o(1)`$: the ratio is $`e(N)/(3N_3V_1F)\asymp N^{-1/5}L^2\to0`$, and the
+> theorem is asymptotic, not numerical at $`10^7`$. Nothing here is hidden inside a
+> constant — the payment is explicit and its size is stated.
 
 ---
 

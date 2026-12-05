@@ -80,7 +80,7 @@ Replacing the linear sieve by a Selberg upper-bound sieve improves the constant 
 ## The one-page logic
 
 ```
-T_N ≤ ⅓·|𝒜_N*|                        tripling count      (§2)
+T_N ≤ ⅓·|𝒜_N*| + e*(N)/3               tripling count      (§2)
     ≤ ⅓·3N₃·V₁(z)·F(5/2)              linear sieve        (§6)
 ⟹  T_N/|C_N| ≤ (N₃/|I_z|)·F(5/2)·(1+η)/(1−η)
                                       V₁ cancels exactly  (Fund. Lemma, §9, |η| ≤ η₀)
@@ -103,7 +103,7 @@ so the two `V₁`'s are literally the same number.
 
 | ingredient | what it is | status |
 |---|---|---|
-| §2 tripling count | each `W` with `Ω_z = 3` gives 3 *slots*; distinct pairs are `μ(W) ∈ {1,2,3}`, so `\|𝒜_N\| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`. Only `\|𝒜_N*\| ≤ 3N₃` is used (upper bound ⇒ defect is harmless) | elementary |
+| §2 tripling count | each `W` with `Ω_z = 3` gives 3 *slots*; distinct pairs are `μ(W) ∈ {1,2,3}`, so `\|𝒜_N\| = 3N₃ − e(N)` and `\|𝒜_N*\| = 3T_N − e*(N)` with `e(N) = O(N^{4/5})`. The defect points the *wrong* way for `T_N ≤ ⅓\|𝒜_N*\|` (a repeated prime factor shrinks the fibre), so the proof uses `T_N ≤ ⅓\|𝒜_N*\| + e(N)/3`; the extra term is `o(N₃)` and is absorbed by `(1+o(1))` | elementary |
 | §3 `N_k = (N/3L)·J_k·(1+θ_k)`, `\|θ_k\| ≤ 16/L` | Buchstab volume asymptotics; `J₁ = 1`, `J₂ = ln 4` **exact** | Appendix A §A.8 |
 | §4 local density `1/φ(d)` | `p ≤ z` ⟹ `p ∤ m`, `p ∤ n`; one residue class out of `p−1` | elementary |
 | §5 distribution level `θ = 1/2` | Fouvry–Tenenbaum convolution principle (Lemma 4.10), `Q ≤ X^{1/2}/(log X)^A`; `β = 1_{n>z prime} ∈ SW(1,K)` unconditionally | published theorem (Trans. AMS **375** (2022) 245–299, DOI 10.1090/tran/8442) + §5.4 |
@@ -300,7 +300,8 @@ discussions") would misrepresent what happened here.
 **The AI did the load-bearing work.** Specifically, the agent:
 
 * found the reduction to a one-dimensional sieve and the **tripling count**
-  `T_N ≤ ⅓|𝒜_N^*|` (as a set, `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`) that makes
+  `T_N ≤ ⅓|𝒜_N^*| + e(N)/3` (as a set, `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`;
+  the `e(N)/3` term is needed because the defect points the wrong way) that makes
   the sieve one-dimensional (§3 of `PAPER.md`, §2 of `final/24-PROOF-定理与证明.md`);
 * discovered that the sieve factor `V₁` **cancels exactly** between numerator and
   denominator, which is the entire reason the bound reaches `0.206` instead of `0.35`;
