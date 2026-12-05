@@ -36,32 +36,32 @@ D_Q  = A_Q − E_Q
 ## 二、命题
 
 > **P-BR(γ).** 存在常数 `γ > 0` 与 `N₀`，使一切偶数 `N ≥ N₀`：
-> $$\sum_{Q \in \mathcal{Q}_N} \Big(\frac{A_Q}{|C_N|} - \frac{1}{Q}\Big)^2 \cdot |C_N| \;\le\; \gamma \cdot \sum_{Q \in \mathcal{Q}_N}\frac{1}{Q}$$
+> $$\sum_{Q \in \mathcal{Q}_N} \Big(\frac{A_Q}{|C_N|} - \frac{1}{Q}\Big)^2 \cdot |C_N| \\;\le\\; \gamma \cdot \sum_{Q \in \mathcal{Q}_N}\frac{1}{Q}$$
 >
 > 等价写法（本文采用的归一化，两边同除 `|C_N|²`）：
-> $$\sum_Q D_Q^2 \;\le\; \gamma \cdot |C_N| \sum_Q \frac{1}{Q} = \gamma \sum_Q E_Q.$$
+> $$\sum_Q D_Q^2 \\;\le\\; \gamma \cdot |C_N| \sum_Q \frac{1}{Q} = \gamma \sum_Q E_Q.$$
 
 ## 三、定理（若 P-BR 成立，则 r5 成立）
 
 > **定理.** 设 `P-BR(γ)` 成立，且
-> $$\gamma \;\le\; \gamma_{\max}(N) := \frac{(0.30 - I)^2\,\Sigma_0}{\#\mathcal{Q}_N \cdot I^2 /\? }$$
+> $$\gamma \\;\le\\; \gamma_{\max}(N) := \frac{(0.30 - I)^2\\,\Sigma_0}{\\#\mathcal{Q}_N \cdot I^2 }$$
 > （精确形式见下）则 `P_3 ≤ 0.30`。
 
 **精确形式与证明**：
 
-$$\sum_Q \frac{A_Q}{|C|} \;\le\; \sum_Q \frac{E_Q}{|C|} + \frac{1}{|C|}\sqrt{\#\mathcal{Q}\cdot \sum_Q D_Q^2}
-\;\le\; I + \frac{1}{|C|}\sqrt{\#\mathcal{Q}\cdot \gamma \cdot |C| \cdot I}$$
+$$\sum_Q \frac{A_Q}{|C|} \\;\le\\; \sum_Q \frac{E_Q}{|C|} + \frac{1}{|C|}\sqrt{\\#\mathcal{Q}\cdot \sum_Q D_Q^2}
+\\;\le\\; I + \frac{1}{|C|}\sqrt{\\#\mathcal{Q}\cdot \gamma \cdot |C| \cdot I}$$
 
 （第二个不等号用了 `Σ_Q E_Q ≤ I·|C|`，见 `02`。）
 
 要 `≤ 0.30`，充分条件是
 
-$$\frac{1}{|C|}\sqrt{\#\mathcal{Q}\cdot\gamma\cdot|C|\cdot I} \;\le\; 0.30 - I
-\iff \gamma \;\le\; \frac{(0.30-I)^2\,|C_N|}{\#\mathcal{Q}_N \cdot I}.$$
+$$\frac{1}{|C|}\sqrt{\\#\mathcal{Q}\cdot\gamma\cdot|C|\cdot I} \\;\le\\; 0.30 - I
+\iff \gamma \\;\le\\; \frac{(0.30-I)^2\\,|C_N|}{\\#\mathcal{Q}_N \cdot I}.$$
 
 即
 
-$$\boxed{\gamma_{\max}(N) = \frac{(0.30-I)^2\,\,|C_N|}{\#\mathcal{Q}_N \cdot I}},
+$$\boxed{\gamma_{\max}(N) = \frac{(0.30-I)^2\\,\\,|C_N|}{\\#\mathcal{Q}_N \cdot I}},
 \qquad 0.30 - I = 0.117616078825.$$
 
 ## 四、四尺度实测（`pbr_clean.py` / `pbr_clean2.py`）
@@ -86,7 +86,7 @@ $$\boxed{\gamma_{\max}(N) = \frac{(0.30-I)^2\,\,|C_N|}{\#\mathcal{Q}_N \cdot I}}
 - `γ`：×1.08。
 
 于是
-$$\gamma_{\max} \propto \frac{|C_N|}{\#\mathcal{Q}} \approx N^{0.892-0.600} = N^{0.292}.$$
+$$\gamma_{\max} \propto \frac{|C_N|}{\\#\mathcal{Q}} \approx N^{0.892-0.600} = N^{0.292}.$$
 
 **外推检验**：从 1e9 外推到 1e10 预测 `γ_max = 30.50`、`γ = 0.7333`、余量 `41.6×`；
 实测 `30.97`、`0.7740`、`40.0×`。**误差 4%。** 标度律可信。

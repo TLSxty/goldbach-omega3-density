@@ -32,9 +32,9 @@ $$
 Let
 
 $$
-I_z=\Bigl\{m\in\Bigl(\tfrac N3,\tfrac{2N}3\Bigr]:\ P^-(m)>z\Bigr\},
+I_z=\Bigl\\{m\in\Bigl(\tfrac N3,\tfrac{2N}3\Bigr]:\ P^-(m)>z\Bigr\\},
 \qquad
-C_N=\bigl\{m\in I_z:\ P^-(N-m)>z\bigr\}.
+C_N=\bigl\\{m\in I_z:\ P^-(N-m)>z\bigr\\}.
 $$
 
 Both $I_z$ and $C_N$ are the sets surviving a sieve of level $z$; $C_N$ is the
@@ -42,14 +42,14 @@ Both $I_z$ and $C_N$ are the sets surviving a sieve of level $z$; $C_N$ is the
 $n$ counted with multiplicity, and let
 
 $$
-T_N=\#\{m\in C_N:\ \Omega(N-m)=3\}.
+T_N=\\#\\{m\in C_N:\ \Omega(N-m)=3\\}.
 $$
 
 > **Theorem 1.1.** As $N\to\infty$ through even integers,
 > $$
-> T_N\ \le\ 0.206248\,|C_N|\,\bigl(1+o(1)\bigr).
+> T_N\ \le\ 0.206248\\,|C_N|\\,\bigl(1+o(1)\bigr).
 > $$
-> In particular $T_N<0.30\,|C_N|$ for all sufficiently large even $N$.
+> In particular $T_N<0.30\\,|C_N|$ for all sufficiently large even $N$.
 
 The constant is not best possible and no attempt was made to optimise it; what
 matters is the factor $0.30/0.206248=1.454561$ of room, which is what absorbs
@@ -89,7 +89,7 @@ are sieved by the same primes with the same local densities — and
 $$
 \frac{T_N}{|C_N|}
 \ \le\ \frac{N_3}{|I_z|}\cdot F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}
-\ \le\ \frac{P_3\,F(\tfrac52)}{1-2\eta_0}
+\ \le\ \frac{P_3\\,F(\tfrac52)}{1-2\eta_0}
 $$
 
 where $P_3=\lim N_3/|I_z|$ is computed explicitly in §5. Numerically
@@ -107,18 +107,18 @@ denominator (§6.4) and the distribution level for the numerator (§7).
 
 ## 3. The tripling count ⟦HERE⟧
 
-This step replaces a weight $c(W)\in\{1,2\}$ used in an earlier draft. It is the
+This step replaces a weight $c(W)\in\\{1,2\\}$ used in an earlier draft. It is the
 only non-standard idea in the paper and it is what makes the sieve
 one-dimensional.
 
 ### 3.1 Definition
 
 $$
-\mathcal A_N=\Bigl\{(m,n):\ n>z\ \text{prime},\ P^-(m)>z,\ \Omega_z(m)=2,\ mn\in\bigl(\tfrac N3,\tfrac{2N}3\bigr]\Bigr\},
+\mathcal A_N=\Bigl\\{(m,n):\ n>z\ \text{prime},\ P^-(m)>z,\ \Omega_z(m)=2,\ mn\in\bigl(\tfrac N3,\tfrac{2N}3\bigr]\Bigr\\},
 $$
 
 $$
-\mathcal A_N^{*}=\bigl\{(m,n)\in\mathcal A_N:\ P^-(N-mn)>z\bigr\},
+\mathcal A_N^{*}=\bigl\\{(m,n)\in\mathcal A_N:\ P^-(N-mn)>z\bigr\\},
 $$
 
 where $\Omega_z(m)$ counts prime factors of $m$ exceeding $z$ **with multiplicity**.
@@ -139,7 +139,7 @@ each satisfying $n>z$ prime, $P^-(m)>z$, $\Omega_z(m)=2$, $mn=W\in(N/3,2N/3]$.
 > **But three slots are not three distinct pairs.** When $W$ has a repeated prime
 > factor the slots coincide:
 >
-> | shape of $W$ | $\mu(W)$ (distinct prime factors) | distinct pairs $(W/q,\,q)$ |
+> | shape of $W$ | $\mu(W)$ (distinct prime factors) | distinct pairs $(W/q,\\,q)$ |
 > |---|---|---|
 > | $q_1q_2q_3$, all distinct | 3 | 3 |
 > | $q^2r$, $q\neq r$ | 2 | **2** |
@@ -152,19 +152,19 @@ each satisfying $n>z$ prime, $P^-(m)>z$, $\Omega_z(m)=2$, $mn=W\in(N/3,2N/3]$.
 Put
 
 $$
-e(N)=\sum_{\substack{W\in I_z\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ge0,
+e(N)=\sum_{\substack{W\in I_z\\\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ge0,
 \qquad
-e^{*}(N)=\sum_{\substack{W\in C_N\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ \le e(N).
+e^{*}(N)=\sum_{\substack{W\in C_N\\\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ \le e(N).
 $$
 
-> **Lemma 3.1.** With $N_3=\#\{W\in I_z:\Omega_z(W)=3\}$ and $T_N$ as in §1,
+> **Lemma 3.1.** With $N_3=\\#\\{W\in I_z:\Omega_z(W)=3\\}$ and $T_N$ as in §1,
 > $$
 > |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{*}|=3T_N-e^{*}(N). \tag{3.1}
 > $$
 > In particular $|\mathcal A_N|\le3N_3$ and $T_N\le\tfrac13|\mathcal A_N^{*}|$.
 
 *Proof.* The map $(m,n)\mapsto mn$ sends $\mathcal A_N^*$ onto
-$\{W\in C_N:\Omega_z(W)=3\}$; inside a fibre the first component $m=W/q$ is
+$\\{W\in C_N:\Omega_z(W)=3\\}$; inside a fibre the first component $m=W/q$ is
 determined by $q$, and the admissible $q$ are precisely the distinct prime factors
 of $W$. So the fibre size is $\mu(W)$ and
 
@@ -185,7 +185,7 @@ The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 > **Remark 3.2 (size of the defect).** $\mu(W)<3$ happens only for $W=q^2r$
 > (loses 1) or $W=q^3$ (loses 2), so
 > $$
-> e(N)\ \le\ \#\{z<q,r\ \text{prime}:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\}+\#\{z<q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\},
+> e(N)\ \le\ \\#\\{z<q,r\ \text{prime}:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\\}+\\#\\{z<q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\\},
 > $$
 > and for each $q$ there are at most $2N/(3q^2)$ choices of $r$, whence
 > $$
@@ -195,8 +195,8 @@ The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 
 **Measured.** At $N=10^7$, $z=25$: $N_3=60{,}510$; counting slots gives exactly
 $3N_3=181{,}530$; $e(N)=3{,}714=3{,}700+2\cdot7$ (3,700 of shape $q^2r$ and 7 of
-shape $q^3$); as a set $|\mathcal A_N|=177{,}816$, so $e(N)/(3N_3)=2.05\%$. At
-$N=10^8$: $e(N)=20{,}619$ and the ratio drops to $1.11\%$, consistent with
+shape $q^3$); as a set $|\mathcal A_N|=177{,}816$, so $e(N)/(3N_3)=2.05\\%$. At
+$N=10^8$: $e(N)=20{,}619$ and the ratio drops to $1.11\\%$, consistent with
 $N^{-1/5}$. Also $T_N=17{,}515$, $e^*(N)=1{,}074$, $|\mathcal A_N^*|=51{,}471$.
 
 > **Why Remark 3.2 is all we need.** Theorem 1.1 only asks for an **upper** bound,
@@ -213,7 +213,7 @@ $N^{-1/5}$. Also $T_N=17{,}515$, $e^*(N)=1{,}074$, $|\mathcal A_N^*|=51{,}471$.
 The map $m\mapsto N-m$ is an involution of $(\tfrac N3,\tfrac{2N}3]$, so
 
 $$
-T_N=\#\{m\in C_N:\Omega(N-m)=3\}=\#\{m\in I_z:\ \Omega_z(m)=3,\ P^-(N-m)>z\}.
+T_N=\\#\\{m\in C_N:\Omega(N-m)=3\\}=\\#\\{m\in I_z:\ \Omega_z(m)=3,\ P^-(N-m)>z\\}.
 $$
 
 Read the right-hand side as: *among the $z$-rough $m$ with exactly three prime
@@ -237,7 +237,7 @@ $N_k$ counts the $z$-rough $W\in(N/3,2N/3]$ with $\Omega_z(W)=k$. Writing
 $u_i=\log q_i/L$ and letting
 
 $$
-\mathcal D_k=\Bigl\{(u_1,\dots,u_{k-1}):\ u_i\ge\tfrac15,\ \textstyle\sum_{i<k}u_i\le\tfrac45\Bigr\}
+\mathcal D_k=\Bigl\\{(u_1,\dots,u_{k-1}):\ u_i\ge\tfrac15,\ \textstyle\sum_{i<k}u_i\le\tfrac45\Bigr\\}
 $$
 
 (the last factor being determined by $\sum u_i=1$), the standard orthant-lattice
@@ -267,7 +267,7 @@ $$
 
 > **Correction (this was wrong in earlier drafts).** The sum is
 > $$
-> \sum_{k\ge1}J_k=5\,\omega(5)=2.8072723413422836\ldots,
+> \sum_{k\ge1}J_k=5\\,\omega(5)=2.8072723413422836\ldots,
 > $$
 > where $\omega$ is the Buchstab function, **not** $5e^{-\gamma}=2.8072974178344\ldots$.
 > The two differ by $2.5076\times10^{-5}$, which is exactly $5(\omega(\infty)-\omega(5))$
@@ -280,7 +280,7 @@ $$
 > was simultaneously *inserted* on the $N_k$ side, dividing the two errors left a
 > residual of only $8.93\times10^{-6}$ — which is why the mistake survived several
 > rounds of numerical checks. The general identity
-> $\sum_{k\le\lfloor n\rfloor}J_k(n)=n\,\omega(n)$ has been verified numerically to
+> $\sum_{k\le\lfloor n\rfloor}J_k(n)=n\\,\omega(n)$ has been verified numerically to
 > 30 digits at $n=4.0,\ 4.4,\ 5.0$.
 
 ### 5.3 The values
@@ -321,9 +321,9 @@ $P_3$ to all quoted digits.
 > sequence with non-negative weights, total weight $X$, sieve density $g(p)$,
 > $V(z)=\prod_{p\le z}(1-g(p))$, $s=\log D/\log z$. Then
 > $$
-> S(\mathcal A,\mathcal P(z))\le X\,V(z)\,F(s)\,(1+o(1))\quad(1\le s\le3),
+> S(\mathcal A,\mathcal P(z))\le X\\,V(z)\\,F(s)\\,(1+o(1))\quad(1\le s\le3),
 > \qquad
-> S(\mathcal A,\mathcal P(z))\ge X\,V(z)\,f(s)\,(1+o(1))\quad(2\le s\le4),
+> S(\mathcal A,\mathcal P(z))\ge X\\,V(z)\\,f(s)\\,(1+o(1))\quad(2\le s\le4),
 > $$
 > $$
 > F(s)=\frac{2e^\gamma}{s},\qquad f(s)=\frac{2e^\gamma\log(s-1)}{s},\qquad F(\infty)=f(\infty)=\frac{2e^\gamma}{C_2},
@@ -359,10 +359,10 @@ the constant would be $(2e^\gamma/s)^2$, larger by a factor $1.42$.
 > moduli only up to $X^{1/2}/(\log X)^A$, so the sieve level is
 > $D=X^{1/2}/(\log X)^A$ rather than $X^{1/2}$, and
 > $$
-> s=\frac{\log D}{\log z}=\frac52-5A\,\frac{\log L}{L}<\frac52 .
+> s=\frac{\log D}{\log z}=\frac52-5A\\,\frac{\log L}{L}<\frac52 .
 > $$
 > Since $F$ is *decreasing*, $F(s)>F(5/2)$: quoting $F(5/2)$ is legitimate only
-> because $F(s)=F(5/2)\,(1+O(\log L/L))$, and that factor is absorbed into the
+> because $F(s)=F(5/2)\\,(1+O(\log L/L))$, and that factor is absorbed into the
 > $(1+o(1))$ of (6.1) — the same $o(1)$ that absorbs the $O(L)$ dyadic blocks of
 > §7.4. Everywhere in this paper "$s=5/2$" is shorthand for "$s=5/2-o(1)$". What
 > must not be done is to treat the two corrections as *separate*: they are not
@@ -370,11 +370,11 @@ the constant would be $(2e^\gamma/s)^2$, larger by a factor $1.42$.
 
 ### 6.3 The weight, honestly
 
-The sieve is applied to the weighted sequence $a_W=\#\{(m,n)\in\mathcal A_N:mn=W\}$,
+The sieve is applied to the weighted sequence $a_W=\\#\\{(m,n)\in\mathcal A_N:mn=W\\}$,
 which by §3.2 takes the values
 
 $$
-a_W=\begin{cases}3,&\mu(W)=3,\\2,&\mu(W)=2\ (W=q^2r),\\1,&\mu(W)=1\ (W=q^3),\\0,&W\notin I_z.\end{cases}
+a_W=\begin{cases}3,&\mu(W)=3,\\\\2,&\mu(W)=2\ (W=q^2r),\\\\1,&\mu(W)=1\ (W=q^3),\\\\0,&W\notin I_z.\end{cases}
 $$
 
 This is a **variable** multiplicity, not a constant one. Only two facts are used:
@@ -385,7 +385,7 @@ This is a **variable** multiplicity, not a constant one. Only two facts are used
 Both push in the same (safe) direction, so
 
 $$
-|\mathcal A_N^*|\ \le\ |\mathcal A_N|\,V_1(z)\,F(\tfrac52)\,(1+o(1))\ \le\ 3N_3\,V_1\,F(\tfrac52)(1+o(1)). \tag{6.1}
+|\mathcal A_N^*|\ \le\ |\mathcal A_N|\\,V_1(z)\\,F(\tfrac52)\\,(1+o(1))\ \le\ 3N_3\\,V_1\\,F(\tfrac52)(1+o(1)). \tag{6.1}
 $$
 
 **No lower bound is used anywhere**, which is why the variable multiplicity costs
@@ -401,7 +401,7 @@ nothing. (A lower bound would require treating the $\mu=1,2$ strata separately.)
 > $\sum_{d<D}|r(d)|\ll XL^{-A}$ for every $A$. Put $V(z)=\prod_{p\le z}(1-g(p))$
 > and $u=\log X/\log z$. Then for fixed $u>1$,
 > $$
-> S(\mathcal A,\mathcal P(z))=X\,V(z)\,\bigl(1+O(e^{-u\log u+O(u)})\bigr).
+> S(\mathcal A,\mathcal P(z))=X\\,V(z)\\,\bigl(1+O(e^{-u\log u+O(u)})\bigr).
 > $$
 > *Source used:* the classical fundamental lemma; see Friedlander–Iwaniec,
 > *Opera de Cribro*, AMS Colloq. Publ. **57** (2010), Ch. 6, or Iwaniec's
@@ -436,7 +436,7 @@ paper where the trivial bound on large moduli is worth more than a distribution
 theorem.** Consequently
 
 $$
-|C_N|=|I_z|\,V_1(z)\,(1+\eta),\qquad |\eta|\le\eta_0\,(1+O(\log L/L)),\qquad \eta_0:=5^{-5}=3.2\times10^{-4}. \tag{6.2}
+|C_N|=|I_z|\\,V_1(z)\\,(1+\eta),\qquad |\eta|\le\eta_0\\,(1+O(\log L/L)),\qquad \eta_0:=5^{-5}=3.2\times10^{-4}. \tag{6.2}
 $$
 
 > **Why the $O(\log L/L)$ is written out.** $u=\log|I_z|/\log z=5(1-\log L/L+o(1))$, a
@@ -455,7 +455,7 @@ $$
 > \frac{T_N}{|C_N|}\le P_3\frac{F(5/2)}{f(5/2)}
 > =0.1446571\times\frac{1.424858}{0.577730}=0.356768>0.30,
 > $$
-> a hard failure: $f$ sits $42\%$ below $F$, and the whole budget is $107\%$. So
+> a hard failure: $f$ sits $42\\%$ below $F$, and the whole budget is $107\\%$. So
 > the theorem genuinely needs the asymptotics. What it buys is that numerator and
 > denominator are sieved by the same primes with the same densities, so $V_1$
 > cancels *exactly* and only the $3.2\times10^{-4}$ residual survives in the ratio.
@@ -477,7 +477,7 @@ same inequality.
 The sieve of §6 needs, for $D=N^{1/2}/(\log N)^A$,
 
 $$
-\sum_{\substack{d\mid\mathcal P(z)\\ d\le D}}\Bigl|\#\{(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\}-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr|\ \ll\ \frac{N}{L^{A-1}} . \tag{7.1}
+\sum_{\substack{d\mid\mathcal P(z)\\\\ d\le D}}\Bigl|\\#\\{(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\\}-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr|\ \ll\ \frac{N}{L^{A-1}} . \tag{7.1}
 $$
 
 Since the modulus can be as large as $N^{1/2}$, and the summand is a *bilinear*
@@ -492,7 +492,7 @@ count, this is exactly the range covered by the convolution principle.
 > $\alpha=(\alpha_m)\in CN^*$, $\beta=(\beta_n)\in CN^*\cap SW(D,K)$ with
 > $|\alpha_m|\le\tau_K(m)$, $|\beta_n|\le\tau_K(n)$,
 > $$
-> \sum_{\substack{q\le Q\\(q,D)=1}}\max_{(a,q)=1}\bigl|\Delta_{\alpha,\beta}(M,N;q,a)\bigr|
+> \sum_{\substack{q\le Q\\\\(q,D)=1}}\max_{(a,q)=1}\bigl|\Delta_{\alpha,\beta}(M,N;q,a)\bigr|
 > \ \ll\ \frac{X}{(\log X)^A}, \tag{7.2}
 > $$
 > and the same with $\Delta$ replaced by $\Delta^{u,v}$ for $1\le u<v$.
@@ -508,20 +508,20 @@ Here $SW(D,K)$ is the Siegel–Walfisz condition: for every $A>0$ and uniformly 
 $N\ge1$, $d\ge1$, $k\ge1$, $(\ell D,k)=1$,
 
 $$
-\sum_{\substack{n\sim N\\ n\equiv\ell\ (k),\ (n,d)=1}}\beta_n-\frac1{\varphi(k)}\sum_{\substack{n\sim N\\ (n,dk)=1}}\beta_n
-\ \ll\ \frac{\|\beta\|_N\,\tau(d)^K\sqrt N}{(\log 2N)^A}.
+\sum_{\substack{n\sim N\\\\ n\equiv\ell\ (k),\ (n,d)=1}}\beta_n-\frac1{\varphi(k)}\sum_{\substack{n\sim N\\\\ (n,dk)=1}}\beta_n
+\ \ll\ \frac{\\|\beta\\|_N\\,\tau(d)^K\sqrt N}{(\log 2N)^A}.
 $$
 
-### 7.3 $1_{\{n>z\text{ prime}\}}\in SW(1,K)$ ⟦HERE⟧
+### 7.3 $1_{\\{n>z\text{ prime}\\}}\in SW(1,K)$ ⟦HERE⟧
 
-Write $\beta_n=1$ for primes $n>z$ in the relevant range, $\|\beta\|_{N_1}=\pi(N_1)^{1/2}$,
+Write $\beta_n=1$ for primes $n>z$ in the relevant range, $\\|\beta\\|_{N_1}=\pi(N_1)^{1/2}$,
 so the permitted error is $\pi(N_1)^{1/2}\sqrt{N_1}/(\log N_1)^A=N_1/(\log N_1)^{A+1/2}$,
 which is $\ll$ the main term $\pi(N_1)\asymp N_1/\log N_1$.
 
 *Removing the coprimality with $d$.* If $(n,d)>1$ then $n\mid d$ (as $n$ is prime),
 so at most $\omega(d)\le\tau(d)$ primes are lost; the cost $2\tau(d)$ is absorbed by
 the factor $\tau(d)^K$ on the right for $K\ge1$, provided
-$2\tau(d)\le\tfrac12\|\beta\|\tau(d)^K\sqrt{N_1}/(\log N_1)^A$, which holds
+$2\tau(d)\le\tfrac12\\|\beta\\|\tau(d)^K\sqrt{N_1}/(\log N_1)^A$, which holds
 uniformly for all $d$ once $N_1\ge N^{1/5}$ (we are in the range where
 $N_1\asymp N^{1-p}$, $p\le4/5$).
 
@@ -551,8 +551,8 @@ easier.
 
 ### 7.4 Completion
 
-Apply Lemma 7.1 with $\alpha_m=1_{\{P^-(m)>z,\ \Omega_z(m)=2\}}$,
-$\beta_n=1_{\{n>z\ \text{prime}\}}$, $K=2$, $A=10$, $X=MN_1\asymp N$. Both are
+Apply Lemma 7.1 with $\alpha_m=1_{\\{P^-(m)>z,\ \Omega_z(m)=2\\}}$,
+$\beta_n=1_{\\{n>z\ \text{prime}\\}}$, $K=2$, $A=10$, $X=MN_1\asymp N$. Both are
 $0/1$ sequences, so $|\alpha_m|,|\beta_n|\le\tau_K$ is trivial. Every pair
 $(m,n)\in\mathcal A_N$ has $mn\in(N/3,2N/3]$, so $X\asymp N$ and Lemma 7.1's
 conclusion reads $\sum_{d\le D}|\Delta_d|\ll N/L^{A}$ for each dyadic block.
@@ -576,12 +576,12 @@ of blocks is $\mathcal B(N)\le3(2L/(5\log2)+2)$, which is $O(L)$, not $O(L^2)$.
 |---|---|---|
 | $J_1$ | $1$ | exact |
 | $J_2$ | $\ln4=1.386294361119891$ | exact |
-| $J_3$ | $[0.406091404617495,\,0.406091862372616]$ | §5.3, three routes |
-| $J_4$ | $[0.014886335767236,\,0.014886357687497]$ | §5.3, three routes |
+| $J_3$ | $[0.406091404617495,\\,0.406091862372616]$ | §5.3, three routes |
+| $J_4$ | $[0.014886335767236,\\,0.014886357687497]$ | §5.3, three routes |
 | $\sum_{k\le4}J_k$ | $5\omega(5)=2.807272341342284$ | §5.2 |
-| $P_3$ | $[0.144656919795,\,0.144657107572]$ | $J_3/\sum_{k\le4}J_k$ |
+| $P_3$ | $[0.144656919795,\\,0.144657107572]$ | $J_3/\sum_{k\le4}J_k$ |
 | $F(5/2)$ | $\tfrac45e^\gamma=1.4248579343921584$ | closed form |
-| $P_3F(5/2)$ | $[0.206115559934,\,0.206115827491]$ | product |
+| $P_3F(5/2)$ | $[0.206115559934,\\,0.206115827491]$ | product |
 | $\eta_0$ | $e^{-5\log5+O(1)}=3.2\times10^{-4}$ | §6.4, Lemma 6.2 |
 | $1/(1-2\eta_0)$ | $1.00064040986231$ | |
 | **$T_N/|C_N|\le$** | $\mathbf{0.2062478261}$ | §2 |
@@ -632,11 +632,11 @@ obituary.
 |---|---|
 | merged-weight Selberg sieve $(\tilde d_S)$ | requires $R_{\min}\ge1.3346$; even $D=\sqrt{2N/3}$ leaves a factor $1.33$ short |
 | plain Selberg sieve | needs level $2\theta$ (moduli up to $D^2$); at $\theta=1/2$ that is level $1.0$ |
-| per-triple allocation of $\theta$ | best variant gains $0.85\%$ over uniform $\theta=1/2$ while demanding a much stronger $\tau_2$ input |
+| per-triple allocation of $\theta$ | best variant gains $0.85\\%$ over uniform $\theta=1/2$ while demanding a much stronger $\tau_2$ input |
 | building an $x^{1/5}$-segment distribution theorem from scratch | the Fouvry–Tenenbaum machinery forces $n_j>x^{2/7}=x^{0.2857}$, but our $q_i>x^{0.2}$ lie on the excluded side |
 | swapping the order of the $q_3$-average and the $(q_1,q_2)$-sum | provable bound is $5{,}133\times$ the truth, $66\times$ the budget; the true cancellation comes from 1,117 values of $Q$ |
 | replacing the distribution input by the fundamental lemma | the fundamental lemma is blind to $\Omega_z=3$: it gives $|I_z|F(s)/\varphi(d)$, and we need $P_3|I_z|/\varphi(d)$ — a factor $1/P_3=6.9$ |
-| lower-bound sieve instead of asymptotics | $0.1446571\times1.424858/0.577730=0.356768>0.30$ — hard failure (the lower-bound function $f$ is $42\%$ smaller than $F$, and the budget is only $107\%$) |
+| lower-bound sieve instead of asymptotics | $0.1446571\times1.424858/0.577730=0.356768>0.30$ — hard failure (the lower-bound function $f$ is $42\\%$ smaller than $F$, and the budget is only $107\\%$) |
 | circle method | minor arcs are not the obstruction (decay $0.381$, same order as primes), but the major arcs have no Hua-type $L^s$ mechanism |
 | free $z$ re-selection | $T_N$ is tied to $z=N^{1/5}$; changing $z$ changes the sieved object |
 | single-sequence Bombieri–Vinogradov | for fixed $m$ the $n$-range has length $\asymp N/m$, so at the top of the $m$-range ($m\asymp N/z$) the length is $\asymp z$ and BV only reaches moduli $\sqrt z$: always $s=1/2<1$, **independently of $z$** |
@@ -662,7 +662,7 @@ Ordered by "probability of hiding a fatal error", highest first.
    enough to be invisible in a sanity check, large enough to be a real error.
 3. **§3, the tripling count.** $|\mathcal A_N|\le3N_3$ with defect $O(N^{4/5})$.
    The point to check is that the defect can only *decrease* the count, so the
-   upper bound survives; and that the variable multiplicity $a_W\in\{1,2,3\}$ is
+   upper bound survives; and that the variable multiplicity $a_W\in\\{1,2,3\\}$ is
    used only through $a_W\le3$.
 4. **§6.3, monotonicity.** "Sieve bound monotone in $X$" is used to go from
    $X=|\mathcal A_N|$ to $3N_3$; and $|\mathcal A_N^*|\le X$ is used on the other
