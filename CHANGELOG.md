@@ -7,6 +7,73 @@
 
 ---
 
+## 2026-12-06（第二轮）— Lean 加厚：纤维的精确结构与附录 C 的常数算术
+
+核验顺序 4→2→1→3（可复现 → 形式化 → 自审 → 外部）中的**第 2 步**。
+第 4 步（可复现）已在上一轮完成。
+
+### 1. `P3/Triple.lean`：从「纤维 ≤ Ω_z(W)」升级为「纤维 = ω(W)」
+
+**为什么**：原有 `card_fibre_le` 只给出**不等式** `|fibre z W| ≤ Ω_z(W)`，
+但 `PAPER.md` §3.2 的表格（`q₁q₂q₃` / `q²r` / `q³` → `3` / `2` / `1`）
+用的是**等式**。两者之间的差距正是 `e(N)`，也是审阅者最可能追问的一处。
+
+**改了什么**（新增 6 条定理 + 2 条展开引理）：
+
+| 定理 | 内容 |
+|---|---|
+| `mem_fibre` | 纤维成员的展开式 |
+| `isRoughL_of_dvd` | `z`-rough 沿正除数传递 |
+| `fibre_eq_image` | `fibre z W = (W.primeFactors.filter (z < ·)).image (q ↦ (W/q, q))`（**精确**，需 `IsRoughL z W`） |
+| `card_fibre_eq` | 该像的基数 |
+| `card_fibre_eq_primeFactors_card` | **`(fibre z W).card = ω(W)`** |
+| `card_fibre_eq_three` / `_two` / `_one` | §3.2 三行 |
+
+关键点：`q ↦ (W/q, q)` 是双射，因为 `q ∣ W` 强制 `m = W/q`，
+且该 `m` 自动是 `z`-rough（`m` 的素因子都是 `W` 的素因子）。
+
+**对结论的影响**：无。主定理只用 `card_fibre_le` 那条不等式；
+新增的是把文档里已经成立的等式变成机器验证，并说明 `e(N)` 的来源
+（非 `z`-rough 或带重复素因子的 `W`）。
+
+### 2. `P3/Main.lean`：附录 C 的常数算术变成一行 `norm_num`
+
+**为什么**：`density_bound` 把 `P3 * F52 ≤ 0.206248` 当作**假设**，
+所以 `0.206248` 从哪来此前没有任何机械检查。这是常数链上唯一一处
+「文档说算出来是这么多」的地方。
+
+**改了什么**（新增 6 条）：
+
+```
+P3_upper := 1446572 / 10000000        -- 0.1446572，附录 C 的 P₃ 上界
+eta0     := 1 / 3125                  -- 5⁻⁵，§6.2 的二阶筛误差
+p3f52_inflated_le          : P3_upper * F52_upper / (1 - 2*eta0) <= 206248/1000000
+p3f52_le_inflated_ceiling  : P3_upper * F52_upper <= (206248/1000000) * (1 - 2*eta0)
+eta0_eq / eta0_lt_eps / final_constant_lt
+```
+
+**这一步的余量只有 3.26×10⁻⁸**：精确值是 `0.206247967376...`。
+所以**除法必须在包围内部完成**——若先把 `P₃F(5/2)` 按六位小数向上取整再除以
+`1−2η₀`，结论会**假**（`0.206116/0.99936 = 0.206248...` 已顶上天花板）。
+这正是论文为什么把天花板写在**膨胀后**的量上；这条现在也写进了
+`FORMALIZATION.md` §「Two caveats on `density_bound`」。
+
+**对结论的影响**：无。主定理与 `0.206248 < 0.30` 未变。
+
+### 3. `Combined.lean` 与文档同步
+
+- `Combined.lean` 重建：`Basic` + `Density` + `Main` + `Triple` 拼接，
+  末尾 **24 条** `#print axioms`（原 11 条）。`lake env lean P3/Combined.lean`
+  → exit 0，24 条全部只含 `[propext, Classical.choice, Quot.sound]`
+  （`pow_length_le_prod` 只含 `propext`）。
+- `FORMALIZATION.md`：表格从 11 条扩到 24 条，按 A/B/C/D 四组重排。
+- `VERIFICATION.md` §2.1：同样扩到 24 条，并单列第 21 条为什么值得看。
+
+**证据**：`lake env lean P3/Combined.lean`（cwd `D:\goldbach\work\lean`）
+exit 0，输出见提交说明；全仓 MathJax 4.1.3 检查 `total pieces: 3556 bad: 0`。
+
+---
+
 ## 2026-12-06 — 结构重组、核验状态页、两处自查修正
 
 ### 1. 目录重组：`docs/` 拆成 `final/` 与 `archive/`
