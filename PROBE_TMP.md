@@ -1,239 +1,149 @@
-TEST 01 | hash_single
-
-$$
-\#S
-$$
-
-TEST 02 | hash_double
+TEST 01 | h_double
 
 $$
 \\#S
 $$
 
-TEST 03 | hash_lvert
+TEST 02 | h_lvert
 
 $$
 \lvert S\rvert
 $$
 
-TEST 04 | hash_card_text
+TEST 03 | h_operatorname
 
 $$
-\mathop{\text{card}}S
+\operatorname{card}\ S
 $$
 
-TEST 05 | brace_single
+TEST 04 | h_entity
 
 $$
-\Bigl\{x\Bigr\}
+&#92;#S
 $$
 
-TEST 06 | brace_double
+TEST 05 | h_entity_hash
 
 $$
-\Bigl\\{x\Bigr\\}
+&#35;S
 $$
 
-TEST 07 | brace_lbrace
+TEST 06 | h_mathord
 
 $$
-\Bigl\lbrace x\Bigr\rbrace
+\mathord{\text{#}}S
 $$
 
-TEST 08 | brace_plain
-
-$$
-\lbrace x\rbrace
-$$
-
-TEST 09 | brace_setsingle
-
-$$
-\{x\}
-$$
-
-TEST 10 | brace_setdouble
-
-$$
-\\{x\\}
-$$
-
-TEST 11 | thin_single
-
-$$
-a\,b
-$$
-
-TEST 12 | thin_double
-
-$$
-a\\,b
-$$
-
-TEST 13 | thin_thinspace
-
-$$
-a\thinspace b
-$$
-
-TEST 14 | thin_mkern
-
-$$
-a\mkern2mu b
-$$
-
-TEST 15 | semi_single
-
-$$
-a\;b
-$$
-
-TEST 16 | semi_double
-
-$$
-a\\;b
-$$
-
-TEST 17 | neg_single
-
-$$
-a\!b
-$$
-
-TEST 18 | neg_space
-
-$$
-a\negthinspace b
-$$
-
-TEST 19 | norm_single
-
-$$
-\|x\|
-$$
-
-TEST 20 | norm_double
-
-$$
-\\|x\\|
-$$
-
-TEST 21 | norm_lVert
-
-$$
-\lVert x\rVert
-$$
-
-TEST 22 | norm_Vert
-
-$$
-\Vert x\Vert
-$$
-
-TEST 23 | pct_single
-
-$$
-50\%
-$$
-
-TEST 24 | pct_double
-
-$$
-50\\%
-$$
-
-TEST 25 | pct_text
-
-$$
-50\text{ percent}
-$$
-
-TEST 26 | tag
-
-$$
-a=b \tag{1.1}
-$$
-
-TEST 27 | tag_qquad
-
-$$
-a=b \qquad (1.1)
-$$
-
-TEST 28 | rows_single
-
-$$
-\begin{cases}1,&a\\2,&b\end{cases}
-$$
-
-TEST 29 | rows_quad
-
-$$
-\begin{cases}1,&a\\\\2,&b\end{cases}
-$$
-
-TEST 30 | rows_cr
+TEST 07 | r_cr
 
 $$
 \begin{cases}1,&a\cr 2,&b\end{cases}
 $$
 
-TEST 31 | rows_2pt
+TEST 08 | r_quad
 
 $$
-\begin{cases}1,&a\\[2pt] 2,&b\end{cases}
+\begin{cases}1,&a\\\\2,&b\end{cases}
 $$
 
-TEST 32 | aligned
+TEST 09 | r_cr_aligned
 
 $$
-\begin{aligned}a&=b\\c&=d\end{aligned}
+\begin{aligned}a&=b\cr c&=d\end{aligned}
 $$
 
-TEST 33 | substack
+TEST 10 | r_cr_2pt
 
 $$
-\sum_{\substack{a\\b}} x
+\begin{cases}1,&a\cr[2pt] 2,&b\end{cases}
 $$
 
-TEST 34 | question
-
-$$
-\frac{1}{?}
-$$
-
-TEST 35 | backslash_space
+TEST 11 | s_backslash
 
 $$
 a\ b
 $$
 
-TEST 36 | bslash_bracket
+TEST 12 | s_mkern
 
 $$
-a\\[2pt] b
+a\mkern2mu b
 $$
 
-TEST 37 | mid_escaped
+TEST 13 | s_thinspace
 
 $$
-a \| b
+a\thinspace b
 $$
 
-TEST 38 | mid_bare
+TEST 14 | s_negthin
 
 $$
-a \mid b
+a\negthinspace b
 $$
 
-TEST 39 | underbrace
+TEST 15 | n_lVert
 
 $$
-\underbrace{a+b}_{\text{label}}
+\lVert x\rVert
 $$
 
-TEST 40 | underbrace_esc
+TEST 16 | n_Vert
 
 $$
-\underbrace{a+b}_{\text{la\,bel}}
+\Vert x\Vert
+$$
+
+TEST 17 | n_lvert
+
+$$
+\lvert x\rvert
+$$
+
+TEST 18 | p_bare
+
+$$
+50%
+$$
+
+TEST 19 | p_text
+
+$$
+50\text{ percent}
+$$
+
+TEST 20 | b_lbrace
+
+$$
+\lbrace m\rbrace
+$$
+
+TEST 21 | b_lbrace_big
+
+$$
+\Bigl\lbrace m\Bigr\rbrace
+$$
+
+TEST 22 | b_left_lbrace
+
+$$
+\left\lbrace m\right\rbrace
+$$
+
+TEST 23 | o_question
+
+$$
+\frac{1}{?}
+$$
+
+TEST 24 | o_semicolon_thick
+
+$$
+\mspace{5mu}
+$$
+
+TEST 25 | o_backslash_rows_text
+
+$$
+\text{a\cr b}
 $$
