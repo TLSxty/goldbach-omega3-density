@@ -1,3 +1,33 @@
+## 2026-12-06 (round 7) — self-review: the interval constraint of Section 7 could be read as unhandled
+
+**What changed.** `PAPER.md` §7.1 (a new paragraph after the display) and §7.4 (the
+first paragraph, rewritten).
+
+**What was wrong.** §7.4 said "Apply Lemma 7.1 ... Every pair `(m,n)` in `A_N` has
+`mn` in `(N/3,2N/3]`, so `X = MN_1` and Lemma 7.1's conclusion reads
+`sum_{d<=D} |Delta_d| << N/L^A`". Read literally, that applies the **unrestricted**
+`Delta`, which counts pairs with `mn` in a full dyadic range. Our constraint is
+`mn in (N/3,2N/3]`, a range of ratio 2 sitting strictly *inside* one dyadic range,
+so a reader is entitled to ask: is the multiplicative condition absorbed, and if so
+where?
+
+**The answer, now written out.** It is absorbed by `Delta^{u,v}`: Fouvry–Tenenbaum
+define (4.7) `Delta_{alpha,beta}(M,N;q,a)` without the condition and then introduce
+`Delta^{u,v}` by adding exactly `u < mn <= v`, the condition being the one we need.
+Lemma 4.10 states its bound "uniformly for `1 <= u < v`" — that clause *is* the
+payment. So §7.1 now says explicitly that the object is
+`Delta^{u,v}_{alpha,beta}(M,N_1;q,a)` with `u = N/3`, `v = 2N/3`, and §7.4 says the
+same in the application and adds that without the uniformity clause one would have
+to decompose the interval further, which §7.4 forbids.
+
+**Does the conclusion change?** No. It closes a reading gap: the proof used a
+statement it never named.
+
+**Evidence.** `refs/2004.04766v4.txt` lines 818–839 (definitions of `Delta` and
+`Delta^{u,v}`), lines 920–935 (Lemma 4.10, including "uniformly for `1 <= u < v`"),
+lines 345–354 (Definition 1.4, `SW(D,K)`). MathJax 4.1.3: `total pieces: 3845,
+bad: 0`.
+
 ## 2026-12-06 (round 6) — self-review: `g(d) = d/phi(d)` was wrong
 
 **What changed.** `PAPER.md` §7.1, the sentence right after display (7.1).

@@ -586,6 +586,16 @@ actually consumes never include them.
 Since the modulus can be as large as $`N^{1/2}`$, and the summand is a *bilinear*
 count, this is exactly the range covered by the convolution principle.
 
+**The interval constraint is carried by $`\Delta^{u,v}`$, not by $`\Delta`$.** The
+sum in (7.1) is over pairs with $`mn\in(N/3,2N/3]`$, and $`\Delta^{u,v}`$ of §7.2 is
+defined precisely by the extra multiplicative condition $`u\lt mn\le v`$. So the
+object to which Lemma 7.1 is applied is
+$`\Delta^{u,v}_{\alpha,\beta}(M,N_1;q,a)`$ with $`u=N/3`$, $`v=2N/3`$ — **not** the
+unrestricted $`\Delta`$. Lemma 7.1 states its bound "uniformly for $`1\le u\lt v`$",
+which is exactly the clause that pays for this; without it the lemma would only
+bound pairs with $`mn`$ in a full dyadic range $`(X/4,X]`$, and our interval would
+have to be decomposed further, which §7.4 explains we must not do.
+
 
 ### 7.2 The tool
 
@@ -671,11 +681,15 @@ easier.
 
 ### 7.4 Completion
 
-Apply Lemma 7.1 with $`\alpha_m=1_{\lbrace P^-(m)\gt z,\ \Omega_z(m)=2\rbrace}`$,
-$`\beta_n=1_{\lbrace n\gt z\ \text{prime}\rbrace}`$, $`K=2`$, $`A=10`$, $`X=MN_1\asymp N`$. Both are
-$`0/1`$ sequences, so $`|\alpha_m|,|\beta_n|\le\tau_K`$ is trivial. Every pair
-$`(m,n)\in\mathcal A_N`$ has $`mn\in(N/3,2N/3]`$, so $`X\asymp N`$ and Lemma 7.1's
-conclusion reads $`\sum_{d\le D}|\Delta_d|\ll N/L^{A}`$ for each dyadic block.
+Apply Lemma 7.1 in its **interval form** with
+$`\alpha_m=1_{\lbrace P^-(m)\gt z,\ \Omega_z(m)=2\rbrace}`$,
+$`\beta_n=1_{\lbrace n\gt z\ \text{prime}\rbrace}`$, $`K=2`$, $`A=10`$, $`X=MN_1\asymp N`$,
+and $`u=N/3`$, $`v=2N/3`$. Both are $`0/1`$ sequences, so
+$`|\alpha_m|,|\beta_n|\le\tau_K`$ is trivial, and every pair in $`\mathcal A_N`$ has
+$`mn\in(N/3,2N/3]`$, which is the region $`\Delta^{u,v}`$ singles out. Taking the
+uniformity in $`(u,v)`$ supplied by Lemma 7.1, its conclusion reads
+$`\sum_{d\le D}\bigl\vert\Delta^{u,v}_d\bigr\vert\ll N/L^{A}`$ for each dyadic block,
+and this is exactly the left side of (7.1).
 
 Take $`A=10`$. Then (7.1) holds with the right side $`N/L^{9}`$, and the sieve of §6
 delivers the error term $`o(1)`$ relative to the main term. Taking $`A`$ larger only
