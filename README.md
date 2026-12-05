@@ -196,7 +196,7 @@ final/              the final documents, Chinese, 10 files
 FORMALIZATION.md    what Lean checks and what it does not ← read before
                        quoting the word "verified"
 lean/               Lake package, Lean 4.36.0 + Mathlib; P3/{Basic,Density,
-                       Main,Triple}.lean; Combined.lean prints 11 axiom lines
+                       Main,Triple}.lean; Combined.lean prints 34 axiom lines
 scripts/            13 live scripts — these produce every number in the paper
   ├ chk_norm2.py        ΣJ_k = n·ω(n), the normalisation identity
   ├ h20rigor3/4/5_iv.py J₃, J₄ enclosures (three independent methods)
