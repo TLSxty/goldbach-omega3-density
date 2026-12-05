@@ -1,3 +1,57 @@
+## 2026-12-06 (round 13) — supplements A and B: five errors the paper's own numbers already contradicted
+
+**What changed.** `final/25-补篇A-体积渐近.md`, `final/26-补篇B-带权线性筛.md`.
+
+This round read the two supplements against their own arithmetic instead of
+re-deriving them from scratch. Five defects came out, all of them of the same
+shape as the (2.2) error fixed in round 3: **the stated derivation does not yield
+the stated conclusion, even though the conclusion is true**.
+
+### 1. (B.5) was not derived — `T_N <= |A*|/3` has the wrong sign
+Supplement B said
+`|A*| = 3T_N - e*(N) >= 3T_N - 2T_N = T_N` (using `e*(N) <= 2T_N`) and concluded
+`T_N <= N_3 V_1 F(5/2)`. The displayed line proves `|A*| >= T_N`, not
+`T_N <= |A*|/3`; the two are not related. The correct step adds the deficit back:
+`T_N = (|A*| + e*(N))/3 <= |A*|/3 + e(N)/3`, and `e(N)/3 = o(N_3)` by the paper's
+own Remark 3.2. Same conclusion, correct route. This is the third place where the
+same sign error survived; the other two were `PAPER.md` (2.2) in round 3 and
+item 3 of the referee list in round 10.
+
+### 2. (A.11) was missing a factor 5
+Mertens gives `prod_{p<=z}(1-1/p) = e^{-gamma}/log z = 5e^{-gamma}/L`. The line
+therefore reads `(N/3) * (5e^{-gamma}/L) * omega(5)`, i.e.
+`(N/3L) * 5e^{-gamma} * 5 omega(5)` — the `5` from `log z = L/5` and the `omega`
+multiply, they are not the same object. The old text wrote
+`(N/3L) * 5e^{-gamma} * omega(5)`, dropping one `5`. Harmless for the comparison
+with (A.10) — both sides were missing the same factor — which is exactly why it
+survived.
+
+### 3. A.5 quoted 4e-8 where the true distance is 2.8e-13
+`5 omega(5)` sits `2.84e-13` from the centre of the rigorous enclosure
+`[2.807272101504, 2.807272581180]`, i.e. `1.2e-6` of the half-width, not `4e-8`.
+The `4.8e-7` half-width and the `2.8e-13` offset were being read off one another.
+The following paragraph also conflated the `6.4e-21` inter-algorithm agreement
+with the enclosure width; both are now labelled.
+
+### 4. A.8.3's table column was mislabelled `L = 50`
+The PNT terms `T2, T3` grow like `L^2 exp(-c0 sqrt(L/6))` between `L=50` and
+`L=1210`; at `L=50` with `c0=1` they are `279 + 171`, not `8`. The column is
+`L = 1210`, the smallest `L` satisfying the PNT budget in A.8.4. The claim that the
+total is maximal at `L=50` was false. Conclusion `C_1 = 16` survives, with a wide
+margin (`6.2882` at `L = 1210`).
+
+### 5. A.3 said `c = +1.177` where it is `c = -1.097`
+A.8.6 already recorded this, but beside the text rather than in it, leaving the
+main line wrong for anyone reading A.3 alone. Now fixed in place.
+
+**Does the conclusion change?** No. `0.206248`, the `1.4546` margin, `C_1 = 16`,
+`sum_k J_k = 5 omega(5)` and every Lean statement are untouched.
+
+**Evidence.**
+`$TEMP/chkA.py` prints the T-terms at `L = 50,100,...,2000` and shows the PNT
+budget crossing 8 at `L = 1210`; `$TEMP/fixA*.py` are the exact edits.
+MathJax 4.1.3 `total pieces: 3940, bad: 0`; malformed delimiters 0.
+
 ## 2026-12-06 (round 12) — `eta_0 = 5^{-5}` quietly assumed the unnamed constant is 1
 
 **What changed.** `PAPER.md` (6.2) and the note under it in §6.4.
