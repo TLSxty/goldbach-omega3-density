@@ -23,7 +23,7 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 
 ### 2.1 已机器验证（Lean 4.36.0 + Mathlib）
 
-`lake env lean P3/Combined.lean` 退出码 0，**28 条** `#print axioms` **全部只含**
+`lake env lean P3/Combined.lean` 退出码 0，**32 条** `#print axioms` **全部只含**
 `propext`、`Classical.choice`、`Quot.sound`（`pow_length_le_prod` 更少，只需 `propext`），
 **无 `sorry`、无自定义公理、无 `native_decide`、无 `partial`**（见 `FORMALIZATION.md`）。
 
@@ -34,6 +34,8 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 | 1 | `pow_length_le_prod` | 乘积估计（唯一只用 `propext` 的） |
 | 2 | `pow_cardFactors_le_of_rough` | $`(z+1)^{\Omega(m)}\le m`$ |
 | 3 | `cardFactors_le_four_of_rough` | $`m\lt(z+1)^5`$ 且 $`z`$-rough $`\Rightarrow\Omega(m)\le4`$，即 $`J_5=0`$ 的组合影子 |
+| 3a | `OmegaZ_eq_cardFactors_of_rough` | **§3.1 的那句「$`z`$-rough 时 $`\Omega_z(m)=\Omega(m)`$」**，对 Mathlib 的 `ArithmeticFunction.cardFactors` 验证 |
+| 3b | `OmegaZ_le_cardFactors` | 一般地 $`\Omega_z(m)\le\Omega(m)`$（无 rough 要求） |
 | 4 | `card_fibre_le` | §3 纤维界（三倍计数的核心不等式） |
 | 5 | `card_fibre_le_three` | §3 $`a_W\le3`$ |
 | 6 | `card_biUnion_fibre_le` | §3 并集界 $`=3N_3`$ |
@@ -51,6 +53,7 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 | 10 | `card_fibre_eq` | 纤维大小 = 大素因子个数 |
 | 11 | `card_fibre_eq_primeFactors_card` | **$`\lvert\text{fibre}\,z\,W\rvert=\omega(W)`$** |
 | 12 | `card_fibre_eq_three` / `_two` / `_one` | §3.2 三行：$`q_1q_2q_3\to3`$、$`q^2r\to2`$、$`q^3\to1`$ |
+| 11a | `card_fibre_eq_omega` | **$`\lvert\text{fibre}\,z\,W\rvert=\omega(W)`$**（Mathlib 的 `ArithmeticFunction.cardDistinctFactors`），即 $`e(N)`$ 定义里的 $`3-\omega(W)`$ |
 
 **B2 组 — 纤维的不交性与差额恒等式（`P3/Triple.lean`，本轮新增 4 条）**
 
@@ -62,6 +65,7 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 | 12a | `fibre_disjoint` | **$`W_1\neq W_2\Rightarrow\text{fibre}\,W_1\perp\text{fibre}\,W_2`$**：一对 $`(m,n)`$ 决定其乘积 $`W`$，故只属于一个纤维 |
 | 12b | `card_biUnion_fibre` | **$`\lvert\bigcup\rvert=\sum\lvert\text{fibre}\rvert`$**：并集是不交并，`card_biUnion_le` 的不等号变等号 |
 | 12c | `deficit_eq_sum` | **差额恒等式**：若各纤维 $`\le3`$，则 $`3\lvert S\rvert-\lvert\bigcup_W\text{fibre}\,W\rvert=\sum_W(3-\lvert\text{fibre}\,W\rvert)`$ |
+| 12c' | `deficit_eq_sum_of_omega3` | 同一恒等式，但用 §3.3 实际可得的前提 $`\Omega_z(W)=3`$、$`W\neq0`$ 表述 |
 | 12d | `deficit_mem` | 每个局部缺陷落在 $`\lbrace0,1,2,3\rbrace`$ |
 
 **C 组 — 模 $`p`$ 单位对密度（`P3/Density.lean`）**

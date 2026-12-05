@@ -7,6 +7,50 @@
 
 ---
 
+## 2026-12-06（第四轮）— 补上两条「论文里断言、Lean 里没有」的桥
+
+### 改了什么
+
+`#print axioms` 从 28 条增至 **32** 条，新增：
+
+| 定理 | 文件 | 内容 |
+|---|---|---|
+| `OmegaZ_eq_cardFactors_of_rough` | `P3/Basic.lean` | **`Ω_z(m) = Ω(m)`**（`m` 为 `z`-rough 时），对 Mathlib 的 `ArithmeticFunction.cardFactors` 验证 |
+| `OmegaZ_le_cardFactors` | `P3/Basic.lean` | 一般地 `Ω_z(m) ≤ Ω(m)`，无需 rough 条件 |
+| `card_fibre_eq_omega` | `P3/Triple.lean` | **`\|fibre z W\| = ω(W)`**，对 Mathlib 的 `ArithmeticFunction.cardDistinctFactors` 验证 |
+| `deficit_eq_sum_of_omega3` | `P3/Triple.lean` | 差额恒等式在 §3.3 实际前提（`Ω_z(W)=3`、`W≠0`）下的形式 |
+
+### 为什么值得做
+
+`PAPER.md` §3.1 有一句话，读起来像注释，其实是承重的：
+
+> Since `m` is `z`-rough, `Ω_z(m) = Ω(m)`; the subscript only records which sieve
+> we are inside.
+
+这句话是 §3.3 从 `Ω_z`（依赖筛的对象）过渡到 `Ω`（无参数的对象）的唯一理由，
+也是 `N₃` 能写成「`W` 的性质」而不是「`(W,z)` 的性质」的原因。但它此前**没有任何检查**
+——`OmegaZ` 与 Mathlib 的 `Ω` 是两个不同的定义，一个用 `factorization` 求和，
+一个用 `primeFactorsList.length`，两者相等需要证明。
+
+同理，§3.2 表格末列写的是 `3 − μ(W)`，而 §3.3 里 `e(N)` 的定义写的是 `3 − ω(W)`；
+`card_fibre_eq_omega` 把这两个记号对齐到 Mathlib 的标准 `ω` 上。
+
+### 对结论的影响
+
+无。两条桥都只把「文档里的断言」变成「机器验证的等式」，前提与结论都不动。
+
+### 证据
+
+`lake env lean P3/Combined.lean`（cwd `D:\goldbach\work\lean`）exit 0，
+32 行 `#print axioms` 全部 `[propext, Classical.choice, Quot.sound]`。
+
+### 备注
+
+`if_pos` 在 Mathlib 里已弃用（提示改用 `ite_eq_left`），但仍在用；暂不追新，
+以免与锁定的 Mathlib rev `fc4f59e5` 不一致。
+
+---
+
 ## 2026-12-06（第三轮）— 纤维不交性与差额恒等式：`e(N)` 的来源被机器验证
 
 ### 改了什么

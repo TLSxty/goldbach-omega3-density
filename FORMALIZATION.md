@@ -14,7 +14,7 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 
 Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`,
 `P3/Triple.lean` (plus `P3/Combined.lean`, which is those four concatenated, ending in
-twenty-eight `#print axioms` lines — this is the single entry point, and the one we actually
+thirty-two `#print axioms` lines — this is the single entry point, and the one we actually
 run).
 
 | Theorem | File | Statement |
@@ -22,6 +22,8 @@ run).
 | `GoldbachP3.cardFactors_le_four_of_rough` | `P3/Basic.lean` | If `P⁻(m) > z` and `m < (z+1)^5` then `Ω(m) ≤ 4`. |
 | `GoldbachP3.pow_cardFactors_le_of_rough` | `P3/Basic.lean` | `P⁻(m) > z`, `m ≠ 0` ⟹ `(z+1)^{Ω(m)} ≤ m`. |
 | `GoldbachP3.pow_length_le_prod` | `P3/Basic.lean` | `(∀ p ∈ l, c ≤ p) ⟹ c^{len l} ≤ l.prod`. |
+| `GoldbachP3.OmegaZ_eq_cardFactors_of_rough` | `P3/Basic.lean` | **`Ω_z(m) = Ω(m)` for `z`-rough `m`** — the remark of §3.1, checked against `ArithmeticFunction.cardFactors`. |
+| `GoldbachP3.OmegaZ_le_cardFactors` | `P3/Basic.lean` | `Ω_z(m) ≤ Ω(m)` for all `m`, `z` (dropping factors can only lower the count). |
 | `GoldbachP3.density_unitPairs` | `P3/Density.lean` | For `p` prime, `c ≠ 0`: the number of unit pairs `(a,b)` with `ab = c` in `ZMod p` is `p−1`, i.e. density `1/(p−1)`. |
 | `GoldbachP3.card_unitPairs`, `card_units_zmod`, `unitPairs_eq_image`, `unitPairs_inj` | `P3/Density.lean` | The counting lemmas behind the above. |
 | `GoldbachP3.card_fibre_le` | `P3/Triple.lean` | For `W ≠ 0`, the fibre of `(m,n) ↦ mn` over `W` has at most `Ω_z(W)` elements. |
@@ -31,10 +33,12 @@ run).
 | `GoldbachP3.fibre_eq_image` | `P3/Triple.lean` | **Exact structure of the fibre.** For `z`-rough `W`, `fibre z W = (W.primeFactors.filter (z < ·)).image (fun q => (W / q, q))`. |
 | `GoldbachP3.card_fibre_eq` | `P3/Triple.lean` | The cardinality of that image. |
 | `GoldbachP3.card_fibre_eq_primeFactors_card` | `P3/Triple.lean` | **`card (fibre z W) = ω(W)`** for `z`-rough `W` — the equality behind the table of §3.2. |
+| `GoldbachP3.card_fibre_eq_omega` | `P3/Triple.lean` | `card (fibre z W) = ω(W)` against Mathlib's `ArithmeticFunction.cardDistinctFactors`, i.e. `3 − \|fibre\| = 3 − ω(W)` in the vocabulary of `e(N)`. |
 | `GoldbachP3.card_fibre_eq_three`, `_two`, `_one` | `P3/Triple.lean` | The three rows of the §3.2 table: `q₁q₂q₃` ↦ `3`, `q²r` ↦ `2`, `q³` ↦ `1`. |
 | `GoldbachP3.fibre_disjoint` | `P3/Triple.lean` | **The fibres are pairwise disjoint**: `W₁ ≠ W₂` ⟹ `Disjoint (fibre z W₁) (fibre z W₂)`. A pair determines its product `W`, hence its index. |
 | `GoldbachP3.card_biUnion_fibre` | `P3/Triple.lean` | **`\|⋃\| = Σ\|fibre\|`**: on any index set the union of the fibres is a *disjoint* union, so `card_biUnion_le` becomes an equality. |
 | `GoldbachP3.deficit_eq_sum` | `P3/Triple.lean` | **The deficit identity.** If every fibre has at most three elements then `3·\|S\| − \|⋃_{W∈S} fibre W\| = Σ_{W∈S} (3 − \|fibre W\|)`, i.e. `e(N)` of (3.1) is a sum of *local* deficits. |
+| `GoldbachP3.deficit_eq_sum_of_omega3` | `P3/Triple.lean` | The same identity under the hypothesis actually available in §3.3, `Ω_z(W) = 3` for `W ≠ 0`. |
 | `GoldbachP3.deficit_mem` | `P3/Triple.lean` | Each local deficit lies in `{0,1,2,3}`. |
 | `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206248`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
 | `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206248 < 3/10`. |
@@ -58,7 +62,7 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints exactly **twenty-eight** `#print axioms` lines —
+The last command prints exactly **thirty-two** `#print axioms` lines —
 `pow_length_le_prod`, `pow_cardFactors_le_of_rough`, `cardFactors_le_four_of_rough`,
 `unitPairs_inj`, `unitPairs_eq_image`, `card_units_zmod`, `card_unitPairs`,
 `density_unitPairs`, `card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
@@ -112,7 +116,8 @@ are usually waved through with "obviously":
 - `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
 
 None of the three is deep. They are formalised because each is a place where an
-off-by-one would silently change a constant in the final bound. (The count of *named theorems* is twenty-eight: three restate the same fibre argument
+off-by-one would silently change a constant in the final bound. (The count of *named theorems* is thirty-two: two bridge `Ω_z` to Mathlib's `Ω`,
+three restate the same fibre argument
 in increasingly aggregated form, six turn the fibre bound into an exact cardinality,
 four establish that the fibres are disjoint and that the deficit is a sum of local
 ones, four are counting bookkeeping for the density computation, and six are the

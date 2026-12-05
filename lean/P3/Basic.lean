@@ -64,4 +64,40 @@ theorem cardFactors_le_four_of_rough {z m : ℕ} (h : IsRough z m) (hm : m ≠ 0
   have := pow_cardFactors_le_of_rough h hm
   omega
 
+/-! ### `Ω_z(m) = Ω(m)` for `z`-rough `m` (the remark in `PAPER.md` §3.1)
+
+`PAPER.md` §3.1 defines `Ω_z(m)` as the number of prime factors of `m` exceeding
+`z` **with multiplicity**, and then remarks: "Since `m` is `z`-rough,
+`Ω_z(m) = Ω(m)`; the subscript only records which sieve we are inside."
+
+That remark is load-bearing: it is what lets §3.3 pass from `Ω_z` (defined
+relative to the sieve) to `Ω` (a quantity with no parameter), and hence what
+makes `N₃` a property of `W` alone rather than of the pair `(W, z)`. The theorem
+below machine-checks it against Mathlib's `ArithmeticFunction.cardFactors`, whose
+`Ω` is `n.primeFactorsList.length`. -/
+
+open scoped ArithmeticFunction.Omega
+
+/-- **`Ω_z(m) = Ω(m)` for `z`-rough `m`.** When every prime factor of `m` exceeds
+`z`, the `if` inside `OmegaZ` always takes the `then` branch, so `OmegaZ z m` is
+the full multiplicity count `Σ_{p ∈ primeFactors m} m.factorization p`, which
+Mathlib identifies with `Ω m`. -/
+theorem OmegaZ_eq_cardFactors_of_rough {z m : Nat} (h : IsRough z m) :
+    OmegaZ z m = ArithmeticFunction.cardFactors m := by
+  classical
+  unfold OmegaZ
+  rw [ArithmeticFunction.cardFactors_eq_sum_factorization]
+  rw [Finsupp.sum]
+  refine Finset.sum_congr rfl (fun p hp => ?_)
+  rw [if_pos (h p hp)]
+
+/-- **`Ω_z(m) ≤ Ω(m)` always** (no roughness needed): dropping prime factors can only
+lower the count. Combined with `OmegaZ_eq_cardFactors_of_rough` this says the
+subscript `z` is either the identity (rough `m`) or a strict loss. -/
+theorem OmegaZ_le_cardFactors (z m : Nat) : OmegaZ z m <= ArithmeticFunction.cardFactors m := by
+  classical
+  unfold OmegaZ
+  rw [ArithmeticFunction.cardFactors_eq_sum_factorization, Finsupp.sum]
+  exact Finset.sum_le_sum (fun p _ => by split_ifs <;> omega)
+
 end GoldbachP3

@@ -267,6 +267,23 @@ theorem deficit_mem (z : ℕ) (S : Finset ℕ) (h3 : ∀ W ∈ S, (fibre z W).ca
   have h := h3 W hW
   interval_cases (fibre z W).card <;> simp
 
+/-- **`|fibre z W| = ω(W)`**, stated against Mathlib's `ArithmeticFunction.cardDistinctFactors`.
+This is `card_fibre_eq_primeFactors_card` re-expressed with the standard Ω/ω vocabulary,
+so that the §3.2 table reads `3 - |fibre| = 3 - ω(W)`, the quantity in the definition
+of `e(N)`. -/
+theorem card_fibre_eq_omega (z W : Nat) (hW : W ≠ 0) (hrough : IsRoughL z W) :
+    (fibre z W).card = ArithmeticFunction.cardDistinctFactors W := by
+  rw [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors,
+    card_fibre_eq_primeFactors_card z W hW hrough]
+
+/-- **The deficit identity in the form used by §3.3**: the hypothesis `Ω_z(W) = 3`
+(for `W ≠ 0`) supplies `|fibre z W| ≤ 3` through `card_fibre_le_three`. -/
+theorem deficit_eq_sum_of_omega3 (z : Nat) (S : Finset Nat) (hS : ∀ W ∈ S, W ≠ 0)
+    (h3 : ∀ W ∈ S, OmegaZList z W = 3) :
+    3 * S.card - (S.biUnion (fun W => fibre z W)).card
+      = ∑ W ∈ S, (3 - (fibre z W).card) :=
+  deficit_eq_sum z S (fun W hW => card_fibre_le_three z W (hS W hW) (h3 W hW))
+
 end GoldbachP3
 
 #print axioms GoldbachP3.card_fibre_le
