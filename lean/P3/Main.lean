@@ -102,4 +102,56 @@ theorem slack_positive : P3F52_upper < 3 / 10 := by
   unfold P3F52_upper
   norm_num
 
+
+/-! ### Explicit constants: where `206248/1000000` comes from
+
+`P3F52_upper` above is an *input* to `density_bound`. Below we pin down the two
+published bounds that produce it and verify, by `norm_num` rather than by appeal
+to appendix C, that
+
+    P3_upper * F52_upper / (1 - 2*eta0)  <=  206248/1000000,
+
+with `P3_upper = 0.1446572` the published upper end of the `J3/(J1+J2+J3+J4)`
+enclosure, `F52_upper = 1.424858` the rounded-up `(4/5)e^gamma`, and
+`eta0 = 5^(-5) = 1/3125` the second-order sieve error of §6.2.
+
+This is the one arithmetic step of appendix C that a referee can check in one
+line, and it is **tight to `3.3e-8`**: the exact value is `0.206247967376...`, so
+the margin is `3.26e-8`. Rounding `P3 F(5/2)` up to six decimals *before*
+dividing would not be enough -- the division by `1 - 2*eta0` has to be inside the
+enclosure. That is precisely why the paper states the ceiling on the inflated
+quantity. -/
+
+/-- Published enclosure: `P3 = J3/(J1+J2+J3+J4) <= 0.1446572` (appendix C). -/
+def P3_upper : ℚ := 1446572 / 10000000
+
+/-- The second-order sieve error `eta0 = 5^(-5)` of §6.2. -/
+def eta0 : ℚ := 1 / 3125
+
+/-- `eta0 = 5^(-5)`, restated so that `norm_num` can use it as a rewrite. -/
+theorem eta0_eq : eta0 = 1 / 3125 := rfl
+
+/-- **The arithmetic of appendix C**, stated on the inflated quantity:
+`P3 F(5/2)/(1 - 2 eta0) <= 0.206248`. Margin: `3.26e-8`. -/
+theorem p3f52_inflated_le :
+    P3_upper * F52_upper / (1 - 2 * eta0) <= 206248 / 1000000 := by
+  unfold P3_upper F52_upper eta0
+  norm_num
+
+/-- The same bound phrased as the paper's `P3 F(5/2) < 0.206248 (1 - 2 eta0)`. -/
+theorem p3f52_le_inflated_ceiling :
+    P3_upper * F52_upper <= (206248 / 1000000) * (1 - 2 * eta0) := by
+  unfold P3_upper F52_upper eta0
+  norm_num
+
+/-- `eta0` is far below the `0.312` error budget that `density_bound` allows. -/
+theorem eta0_lt_eps : eta0 <= 312 / 1000 := by
+  unfold eta0
+  norm_num
+
+/-- End to end: the ceiling `0.206248` leaves the final constant below `3/10`. -/
+theorem final_constant_lt :
+    (206248 / 1000000) / (1 - 2 * eta0) < 3 / 10 := by
+  unfold eta0
+  norm_num
 end GoldbachP3

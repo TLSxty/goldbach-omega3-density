@@ -23,22 +23,61 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 
 ### 2.1 已机器验证（Lean 4.36.0 + Mathlib）
 
-`lake env lean P3/Combined.lean` 退出码 0，11 条 `#print axioms` **全部只含**
-`propext`、`Classical.choice`、`Quot.sound`，**无 `sorry`、无自定义公理**（见 `FORMALIZATION.md`）。
+`lake env lean P3/Combined.lean` 退出码 0，**24 条** `#print axioms` **全部只含**
+`propext`、`Classical.choice`、`Quot.sound`（`pow_length_le_prod` 更少，只需 `propext`），
+**无 `sorry`、无自定义公理、无 `native_decide`、无 `partial`**（见 `FORMALIZATION.md`）。
+
+**A 组 — 素因子与纤维（`P3/Basic.lean`、`P3/Triple.lean`）**
 
 | # | 定理 | 覆盖的论文环节 |
 |---|---|---|
-| 1 | `cardFactors_le_four_of_rough` | §3 计数的素因子上界 |
-| 2 | `pow_cardFactors_le_of_rough` | §3 纤维增长控制 |
-| 3 | `pow_length_le_prod` | §3 乘积估计 |
-| 4 | `density_unitPairs` | §3 互素对密度 |
-| 5 | `card_unitPairs` / `card_units_zmod` | §3 模 $`d`$ 单位群计数 |
-| 6 | `unitPairs_eq_image` / `unitPairs_inj` | §3 双射结构 |
-| 7 | `card_fibre_le` | §3 纤维界（三倍计数核心） |
-| 8 | `card_fibre_le_three` | §3 $`a_W\le3`$ |
-| 9 | `card_biUnion_fibre_le` | §3 并集界 = 三倍计数 |
-| 10 | `density_bound` | §8 常数链的算术核心 |
-| 11 | `slack_positive` | §8 余量正性 |
+| 1 | `pow_length_le_prod` | 乘积估计（唯一只用 `propext` 的） |
+| 2 | `pow_cardFactors_le_of_rough` | $`(z+1)^{\Omega(m)}\le m`$ |
+| 3 | `cardFactors_le_four_of_rough` | $`m\lt(z+1)^5`$ 且 $`z`$-rough $`\Rightarrow\Omega(m)\le4`$，即 $`J_5=0`$ 的组合影子 |
+| 4 | `card_fibre_le` | §3 纤维界（三倍计数的核心不等式） |
+| 5 | `card_fibre_le_three` | §3 $`a_W\le3`$ |
+| 6 | `card_biUnion_fibre_le` | §3 并集界 $`=3N_3`$ |
+
+**B 组 — 纤维的精确结构（`P3/Triple.lean`，本轮新增 6 条）**
+
+这一组把 §3.2 的表格从「不等式」升级为「等式」：对 $`z`$-rough 的 $`W`$，
+`fibre z W` 与「$`W`$ 的大于 $`z`$ 的相异素因子集合」**一一对应**（$`q\mapsto(W/q,q)`$）。
+
+| # | 定理 | 内容 |
+|---|---|---|
+| 7 | `mem_fibre` | 纤维成员展开式 |
+| 8 | `isRoughL_of_dvd` | $`z`$-rough 沿正除数传递 |
+| 9 | `fibre_eq_image` | **$`\text{fibre}\,z\,W=(\text{大素因子集}).\text{image}\,(q\mapsto(W/q,q))`$** |
+| 10 | `card_fibre_eq` | 纤维大小 = 大素因子个数 |
+| 11 | `card_fibre_eq_primeFactors_card` | **$`\lvert\text{fibre}\,z\,W\rvert=\omega(W)`$** |
+| 12 | `card_fibre_eq_three` / `_two` / `_one` | §3.2 三行：$`q_1q_2q_3\to3`$、$`q^2r\to2`$、$`q^3\to1`$ |
+
+**C 组 — 模 $`p`$ 单位对密度（`P3/Density.lean`）**
+
+| # | 定理 | 内容 |
+|---|---|---|
+| 13 | `unitPairs_inj` | $`a\mapsto(a,a^{-1}c)`$ 单射 |
+| 14 | `unitPairs_eq_image` | 单位对集合 = 该映射的像 |
+| 15 | `card_units_zmod` | $`\lvert(\mathbb Z/p)^\times\rvert=p-1`$ |
+| 16 | `card_unitPairs` | 单位对计数 $`=p-1`$ |
+| 17 | `density_unitPairs` | 密度 $`=1/(p-1)`$，即 $`g(p)=1/(p-1)`$、$`\kappa=1`$ |
+
+**D 组 — 常数链（`P3/Main.lean`，本轮新增 6 条）**
+
+| # | 定理 | 内容 |
+|---|---|---|
+| 18 | `density_bound` | 主定理的算术核心：7 条假设 $`\Rightarrow T\le\frac3{10}C`$ |
+| 19 | `slack_positive` | $`0.206248\lt0.3`$ |
+| 20 | `eta0_eq` | $`\eta_0=5^{-5}=1/3125`$ |
+| 21 | `p3f52_inflated_le` | **$`P_3F(\tfrac52)/(1-2\eta_0)\le0.206248`$，余量 $`3.26\times10^{-8}`$** |
+| 22 | `p3f52_le_inflated_ceiling` | 等价的另一写法 |
+| 23 | `eta0_lt_eps` | $`\eta_0\le0.312`$，即 $`o(1)`$ 被 31.2% 的余量吸收 |
+| 24 | `final_constant_lt` | 端到端：$`0.206248/(1-2\eta_0)\lt3/10`$ |
+
+> 第 21 条值得单独说明：它把附录 C 里「$`P_3F(5/2)`$ 上界 × $`1/(1-2\eta_0)`$ 之后仍 $`<0.206248`$」
+> 这一步变成一行 `norm_num`，而**余量只有 $`3.26\times10^{-8}`$**。也就是说，若把
+> $`P_3F(5/2)`$ 先按六位小数向上取整再除以 $`1-2\eta_0`$，结论会**假**；除法必须在包围内部完成。
+> 这正是论文为什么把天花板写在**膨胀后**的量上。
 
 **没有形式化的**：$`J_k`$ 的积分定义、$`\Sigma_kJ_k=5\omega(5)`$、线性筛、Fouvry–Tenenbaum、Siegel–Walfisz、Brun–Titchmarsh、体积渐近 $`C_1=16`$、数值包围。
 
@@ -58,17 +97,17 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 | `5ω(5) = 2.8072723413422836` 落在 `ΣJ_k` 区间内 | `h20rigor5_iv.py` | `True` | ✅ |
 | `P₃F(5/2) ≤ 0.2061171`（最宽的那条区间） | `h20rigor5_iv.py` | 余量 `1.45548` | ✅ |
 | `P₃F(5/2) ≤ 0.2061158`（最紧的那条区间） | `h20rigor3.py` | 余量 `1.45549` | ✅ |
-| `h₃` 在 `[0, 2/5]` 严格递减 | `h20rigor4.py` | 4×10⁵ 点，违反 0 个；且 `|N'D| ≥ 0.8 > N|D'| ≤ 0.0811` | ✅ |
+| `h₃` 在 `[0, 2/5]` 严格递减 | `h20rigor4.py` | 4×10⁵ 点，违反 0 个；且 `\|N'D\| ≥ 0.8 > N\|D'\| ≤ 0.0811` | ✅ |
 | `G = φ₁φ₂` 单峰，峰在 `s* = 1/10` | `h20rigor4.py` | 两段违反 0 个；`G'(1/10) = -8.0×10⁻⁵¹` | ✅ |
-| `N=10⁷`：`|I_z|=545289`、`N₃=60510`、`|C_N|=158418`、`T_N=17515`、`T/|C_N|=0.110562` | `h16v4.py 7` | 与 `final/00-STATUS.md` 逐位一致 | ✅ |
-| `e(10⁷) = 3714`（3700 个 `q²r` + 7 个 `q³`） | `h16v4.py 7` | `3N₃ - |𝒜_N| = 181530 - 177816 = 3714` | ✅ |
-| `N=10⁸`：`|I_z|=4957370`、`N₃=618183`、`|C_N|=1305242`、`T_N=162830`、`T/|C_N|=0.124751` | `h16v4.py 8` | 与文档一致 | ✅ |
+| `N=10⁷`：`\|I_z\|=545289`、`N₃=60510`、`\|C_N\|=158418`、`T_N=17515`、`T/\|C_N\|=0.110562` | `h16v4.py 7` | 与 `final/00-STATUS.md` 逐位一致 | ✅ |
+| `e(10⁷) = 3714`（3700 个 `q²r` + 7 个 `q³`） | `h16v4.py 7` | `3N₃ - \|𝒜_N\| = 181530 - 177816 = 3714` | ✅ |
+| `N=10⁸`：`\|I_z\|=4957370`、`N₃=618183`、`\|C_N\|=1305242`、`T_N=162830`、`T/\|C_N\|=0.124751` | `h16v4.py 8` | 与文档一致 | ✅ |
 | `e(10⁸) = 20619`（20593 个 `q²r`） | `h16v4.py 8` | 一致性通过 | ✅ |
 | `Σ_d μ(d)A_d = T_N`（Möbius 恒等式） | `h8ledger.py 7` | `17515 = 17515` | ✅ |
 | `θ` 从 0.2 到 1.0 十档，`θ=1/2` 那档 `S(D) = 0.2876` 已在平台区 | `h8ledger.py 7` | 十档全部 PASS | ✅ |
-| `|I_z|/(LEN·V_m) = 0.999991`、`|C_N|/(|I_z|V₁) = 0.999979`（`10⁷`） | `h16v4.py 7` | 基本引理的数值旁证 | ✅ |
+| `\|I_z\|/(LEN·V_m) = 0.999991`、`\|C_N\|/(\|I_z\|V₁) = 0.999979`（`10⁷`） | `h16v4.py 7` | 基本引理的数值旁证 | ✅ |
 | 同上（`10⁸`）：`1.000001`、`1.000011` | `h16v4.py 8` | 同上 | ✅ |
-| 体积渐近的常数 `C₁ = 16` 对实测 `c_k` 成立 | `h21C1.py` | `max|c_k| = 9.144 < 16` | ✅ |
+| 体积渐近的常数 `C₁ = 16` 对实测 `c_k` 成立 | `h21C1.py` | `max\|c_k\| = 9.144 < 16` | ✅ |
 | `B(N) = O(L)`，实测 `10⁷` 下 27 个二进块 vs 理论 `0.4L/ln2 = 9.3` | `h17dyadic.py` | 比值常数，`A≥6` 时 `o(1)` | ✅ |
 | 三种筛方案的数值对照 | `h15verify.py` | 见 `data/h15verify.out` | ✅ |
 | `N₀` 的三条路线数字 | `h22n0.py` | GRH `10^70.15`、VK `10^37770` | ✅（数字，非定理） |

@@ -103,7 +103,7 @@ so the two `V₁`'s are literally the same number.
 
 | ingredient | what it is | status |
 |---|---|---|
-| §2 tripling count | each `W` with `Ω_z = 3` gives 3 *slots*; distinct pairs are `μ(W) ∈ {1,2,3}`, so `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`. Only `|𝒜_N*| ≤ 3N₃` is used (upper bound ⇒ defect is harmless) | elementary |
+| §2 tripling count | each `W` with `Ω_z = 3` gives 3 *slots*; distinct pairs are `μ(W) ∈ {1,2,3}`, so `\|𝒜_N\| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`. Only `\|𝒜_N*\| ≤ 3N₃` is used (upper bound ⇒ defect is harmless) | elementary |
 | §3 `N_k = (N/3L)·J_k·(1+θ_k)`, `\|θ_k\| ≤ 16/L` | Buchstab volume asymptotics; `J₁ = 1`, `J₂ = ln 4` **exact** | Appendix A §A.8 |
 | §4 local density `1/φ(d)` | `p ≤ z` ⟹ `p ∤ m`, `p ∤ n`; one residue class out of `p−1` | elementary |
 | §5 distribution level `θ = 1/2` | Fouvry–Tenenbaum convolution principle (Lemma 4.10), `Q ≤ X^{1/2}/(log X)^A`; `β = 1_{n>z prime} ∈ SW(1,K)` unconditionally | published theorem (Trans. AMS **375** (2022) 245–299, DOI 10.1090/tran/8442) + §5.4 |
@@ -264,7 +264,7 @@ Draft, unpublished, not peer reviewed. Compiled `2026-12-04`.
 
 | | |
 |---|---|
-| **Machine-checked (Lean 4.36.0 + Mathlib)** | `Ω ≤ 4`; sieve density `g(p) = 1/(p−1)`; the tripling-count fibre bound `|𝒜_N| ≤ 3N₃`; `density_bound` — the 40-line arithmetic implication that turns the sieve bound + Fundamental Lemma + volume asymptotics into `T ≤ (3/10)C` |
+| **Machine-checked (Lean 4.36.0 + Mathlib)** | `Ω ≤ 4`; sieve density `g(p) = 1/(p−1)`; the tripling-count fibre bound `\|𝒜_N\| ≤ 3N₃`; `density_bound` — the 40-line arithmetic implication that turns the sieve bound + Fundamental Lemma + volume asymptotics into `T ≤ (3/10)C` |
 | **Paper only** | Fouvry–Tenenbaum Lemma 4.10; Siegel–Walsz; Brun–Titchmarsh; the volume asymptotics `C₁ = 16`; the weighted linear sieve; the Selberg strengthening; every numerical enclosure |
 
 So: **the theorem is proved on paper, not verified by machine.** What the machine

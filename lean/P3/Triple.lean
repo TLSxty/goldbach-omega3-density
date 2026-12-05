@@ -110,8 +110,105 @@ theorem card_biUnion_fibre_le (z : ℕ) (S : Finset ℕ) (hS : ∀ W ∈ S, W �
         Finset.sum_le_sum (fun W hW => card_fibre_le_three z W (hS W hW) (h3 W hW))
     _ = 3 * S.card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
 
+/-! ### Exact fibre cardinality (matching `PAPER.md` §3.2)
+
+The bound above says the fibre has *at most* `Ω_z(W)` elements. When `W` is
+`z`-rough the fibre is in fact in **exact** bijection with the set of prime
+factors of `W` exceeding `z`: the map `q ↦ (W / q, q)` is a bijection, because
+`q ∣ W` forces `m = W / q`, and that `m` is automatically `z`-rough.
+
+Consequently `|fibre z W| = ω(W)` (distinct prime factors), so the three rows of
+the table in §3.2 — `q₁q₂q₃`, `q²r`, `q³` — give fibres of size `3`, `2`, `1`.
+That is the equality the paper uses when it replaces the *inequality* `|𝒜_N| ≤
+3N₃` by the *identity* `|𝒜_N| = 3N₃ − e(N)`; the deficit `e(N)` comes entirely
+from `W` that are not `z`-rough or that carry repeated factors.
+-/
+
+/-- Membership in the fibre, unfolded. -/
+theorem mem_fibre {z W m n : ℕ} :
+    (m, n) ∈ fibre z W ↔
+      (m ∈ W.divisors ∧ n ∈ W.divisors) ∧ m * n = W ∧ n.Prime ∧ z < n ∧ IsRoughL z m := by
+  classical
+  simp [fibre, Finset.mem_product]
+
+/-- `z`-roughness passes to divisors. -/
+theorem isRoughL_of_dvd {z m W : ℕ} (hW : W ≠ 0) (h : IsRoughL z W) (hdvd : m ∣ W) :
+    IsRoughL z m := by
+  intro p hp
+  have hpp : p.Prime := (Nat.mem_primeFactors.mp hp).1
+  have hpm : p ∣ m := (Nat.mem_primeFactors.mp hp).2.1
+  exact h p (Nat.Prime.mem_primeFactors hpp (dvd_trans hpm hdvd) hW)
+
+/-- **Exact structure of the fibre**: for `z`-rough `W` it is the image of the
+"divide by a large prime factor" map. -/
+theorem fibre_eq_image (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W) :
+    fibre z W = (W.primeFactors.filter (fun q => z < q)).image (fun q => (W / q, q)) := by
+  classical
+  ext ⟨m, n⟩
+  rw [mem_fibre, Finset.mem_image]
+  constructor
+  · rintro ⟨⟨hm1, hn1⟩, hmul, hprime, hzlt, _hr⟩
+    have hn0 : n ≠ 0 := hprime.ne_zero
+    have hndvd : n ∣ W := (Nat.mem_divisors.mp hn1).1
+    refine ⟨n, Finset.mem_filter.mpr ⟨Nat.mem_primeFactors.mpr ⟨hprime, hndvd, hW⟩, hzlt⟩, ?_⟩
+    have hmn : m = W / n := by
+      refine Nat.eq_div_of_mul_eq_right hn0 ?_
+      rw [Nat.mul_comm]
+      exact hmul
+    rw [hmn]
+  · rintro ⟨q, hq, heq⟩
+    rw [Finset.mem_filter] at hq
+    obtain ⟨hqmem, hzq⟩ := hq
+    have hqprime : q.Prime := (Nat.mem_primeFactors.mp hqmem).1
+    have hqdvd : q ∣ W := (Nat.mem_primeFactors.mp hqmem).2.1
+    simp only [Prod.mk.injEq] at heq
+    obtain ⟨hm, hn⟩ := heq
+    rw [← hm, ← hn]
+    exact ⟨⟨Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd hqdvd, hW⟩,
+            Nat.mem_divisors.mpr ⟨hqdvd, hW⟩⟩,
+           Nat.div_mul_cancel hqdvd, hqprime, hzq,
+           isRoughL_of_dvd hW hrough (Nat.div_dvd_of_dvd hqdvd)⟩
+
+/-- For `z`-rough `W` the filter in `admissibleN` is vacuous. -/
+theorem filter_primeFactors_of_rough (z W : ℕ) (hrough : IsRoughL z W) :
+    W.primeFactors.filter (fun q => z < q) = W.primeFactors :=
+  Finset.filter_true_of_mem (fun q hq => hrough q hq)
+
+/-- `|fibre z W|` equals the number of large prime factors, counted without
+multiplicity. -/
+theorem card_fibre_eq (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W) :
+    (fibre z W).card = (W.primeFactors.filter (fun q => z < q)).card := by
+  rw [fibre_eq_image z W hW hrough]
+  exact Finset.card_image_of_injective _ (fun _ _ hab => congrArg Prod.snd hab)
+
+/-- **`|fibre z W| = ω(W)`** for `z`-rough `W` — the exact form used in §3.2. -/
+theorem card_fibre_eq_primeFactors_card (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W) :
+    (fibre z W).card = W.primeFactors.card := by
+  rw [card_fibre_eq z W hW hrough, filter_primeFactors_of_rough z W hrough]
+
+/-- §3.2, row `q₁q₂q₃`: three distinct large prime factors give a fibre of size 3. -/
+theorem card_fibre_eq_three (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
+    (h3 : W.primeFactors.card = 3) : (fibre z W).card = 3 := by
+  rw [card_fibre_eq_primeFactors_card z W hW hrough, h3]
+
+/-- §3.2, row `q²r`: give a fibre of size 2. -/
+theorem card_fibre_eq_two (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
+    (h2 : W.primeFactors.card = 2) : (fibre z W).card = 2 := by
+  rw [card_fibre_eq_primeFactors_card z W hW hrough, h2]
+
+/-- §3.2, row `q³`: gives a fibre of size 1. -/
+theorem card_fibre_eq_one (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
+    (h1 : W.primeFactors.card = 1) : (fibre z W).card = 1 := by
+  rw [card_fibre_eq_primeFactors_card z W hW hrough, h1]
+
 end GoldbachP3
 
 #print axioms GoldbachP3.card_fibre_le
 #print axioms GoldbachP3.card_fibre_le_three
 #print axioms GoldbachP3.card_biUnion_fibre_le
+#print axioms GoldbachP3.fibre_eq_image
+#print axioms GoldbachP3.card_fibre_eq
+#print axioms GoldbachP3.card_fibre_eq_primeFactors_card
+#print axioms GoldbachP3.card_fibre_eq_three
+#print axioms GoldbachP3.card_fibre_eq_two
+#print axioms GoldbachP3.card_fibre_eq_one

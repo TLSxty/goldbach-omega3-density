@@ -14,7 +14,8 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 
 Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`,
 `P3/Triple.lean` (plus `P3/Combined.lean`, which is those four concatenated, ending in
-eleven `#print axioms` lines — this is the single entry point, and the one we actually run).
+twenty-four `#print axioms` lines — this is the single entry point, and the one we actually
+run).
 
 | Theorem | File | Statement |
 |---|---|---|
@@ -25,9 +26,19 @@ eleven `#print axioms` lines — this is the single entry point, and the one we 
 | `GoldbachP3.card_unitPairs`, `card_units_zmod`, `unitPairs_eq_image`, `unitPairs_inj` | `P3/Density.lean` | The counting lemmas behind the above. |
 | `GoldbachP3.card_fibre_le` | `P3/Triple.lean` | For `W ≠ 0`, the fibre of `(m,n) ↦ mn` over `W` has at most `Ω_z(W)` elements. |
 | `GoldbachP3.card_fibre_le_three` | `P3/Triple.lean` | If in addition `Ω_z(W) = 3`, the fibre has at most `3` elements. |
-| `GoldbachP3.card_biUnion_fibre_le` | `P3/Triple.lean` | **The tripling count.** For a finite set `S` of nonzero `W` with `Ω_z(W) = 3`, the union of the fibres has at most `3·|S|` elements, i.e. `|𝒜_N| ≤ 3N₃`. |
+| `GoldbachP3.card_biUnion_fibre_le` | `P3/Triple.lean` | **The tripling count.** For a finite set `S` of nonzero `W` with `Ω_z(W) = 3`, the union of the fibres has at most `3·\|S\|` elements, i.e. `\|𝒜_N\| ≤ 3N₃`. |
+| `GoldbachP3.mem_fibre`, `isRoughL_of_dvd` | `P3/Triple.lean` | Unfolding lemmas: membership in the fibre, and `z`-roughness passing to divisors. |
+| `GoldbachP3.fibre_eq_image` | `P3/Triple.lean` | **Exact structure of the fibre.** For `z`-rough `W`, `fibre z W = (W.primeFactors.filter (z < ·)).image (fun q => (W / q, q))`. |
+| `GoldbachP3.card_fibre_eq` | `P3/Triple.lean` | The cardinality of that image. |
+| `GoldbachP3.card_fibre_eq_primeFactors_card` | `P3/Triple.lean` | **`card (fibre z W) = ω(W)`** for `z`-rough `W` — the equality behind the table of §3.2. |
+| `GoldbachP3.card_fibre_eq_three`, `_two`, `_one` | `P3/Triple.lean` | The three rows of the §3.2 table: `q₁q₂q₃` ↦ `3`, `q²r` ↦ `2`, `q³` ↦ `1`. |
 | `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206248`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
 | `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206248 < 3/10`. |
+| `GoldbachP3.eta0_eq` | `P3/Main.lean` | `η₀ = 5⁻⁵ = 1/3125`. |
+| `GoldbachP3.p3f52_inflated_le` | `P3/Main.lean` | **`P₃F(5/2)/(1−2η₀) ≤ 0.206248`** — the appendix-C arithmetic of `hscale`, checked by `norm_num`, with margin `3.26·10⁻⁸`. |
+| `GoldbachP3.p3f52_le_inflated_ceiling` | `P3/Main.lean` | The same bound in the form `P₃F(5/2) ≤ 0.206248·(1−2η₀)`. |
+| `GoldbachP3.eta0_lt_eps` | `P3/Main.lean` | `η₀ ≤ 0.312`, i.e. the `o(1)` of §6.2 is inside the error budget of `density_bound`. |
+| `GoldbachP3.final_constant_lt` | `P3/Main.lean` | End to end: `0.206248/(1−2η₀) < 3/10`. |
 
 **Verification.** Compiled with Lean `v4.36.0` + Mathlib (pinned commit in
 `lean/lakefile.toml`). `#print axioms` on each named theorem reports exactly
@@ -43,11 +54,14 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints exactly **eleven** `#print axioms` lines —
-`card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
-`cardFactors_le_four_of_rough`, `pow_cardFactors_le_of_rough`, `card_unitPairs`,
-`density_unitPairs`, `unitPairs_eq_image`, `card_units_zmod`, `density_bound`,
-`slack_positive` — and nothing else means success.
+The last command prints exactly **twenty-four** `#print axioms` lines —
+`pow_length_le_prod`, `pow_cardFactors_le_of_rough`, `cardFactors_le_four_of_rough`,
+`unitPairs_inj`, `unitPairs_eq_image`, `card_units_zmod`, `card_unitPairs`,
+`density_unitPairs`, `card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
+`fibre_eq_image`, `card_fibre_eq`, `card_fibre_eq_primeFactors_card`,
+`card_fibre_eq_three`, `card_fibre_eq_two`, `card_fibre_eq_one`, `density_bound`,
+`slack_positive`, `eta0_eq`, `p3f52_inflated_le`, `p3f52_le_inflated_ceiling`,
+`eta0_lt_eps`, `final_constant_lt` — and nothing else means success.
 
 ### Two caveats on `density_bound`
 
@@ -59,11 +73,16 @@ The last command prints exactly **eleven** `#print axioms` lines —
    place where a factor of 3 or a mis-multiplied `1/(1−2η₀)` would hide — is checked.
 2. **It uses `0.206248`, not `0.206116`.** That is the Fundamental-Lemma-corrected value of
    `P₃·F(5/2)`. The corrected value including the fundamental-lemma error is
-   `0.206115827491/(1−2η₀) = 0.206248`; the hypothesis `ε ≤ 0.312` absorbs it via
+   `0.206115827491/(1−2η₀) = 0.206247967...`; the hypothesis `ε ≤ 0.312` absorbs it via
    `0.30 × (1 − 0.312) = 0.2064 > 0.206248`. The margin is thin (`1.52·10⁻⁴`) but the
-   implication is valid. Tightening `hscale` to `0.206116` and `heps` accordingly would
-   work too; it was not done because `206248/1000000` is the rounded-up value that
-   `P3/Main.lean` actually checks, and `0.2064 > 0.206248` leaves room.
+   implication is valid.
+   The arithmetic that produces `0.206248` is itself checked, and checked *tightly*:
+   `p3f52_inflated_le` shows `P₃_upper · F52_upper / (1 − 2η₀) ≤ 0.206248` for the
+   published `P₃_upper = 0.1446572` and `F52_upper = 1.424858`, by `norm_num` alone.
+   The exact value is `0.206247967376...`, so the **margin is only `3.26·10⁻⁸`** — which
+   means the division by `1 − 2η₀` *must* happen inside the enclosure: rounding
+   `P₃F(5/2)` up to six decimals first and dividing afterwards would make the bound
+   false. That is why the paper states its ceiling on the inflated quantity.
 
 ---
 
@@ -74,7 +93,7 @@ The last command prints exactly **eleven** `#print axioms` lines —
 | **Fouvry–Tenenbaum, Lemma 4.10** (convolution principle; level `Q ≤ X^{1/2}/(log X)^A`) | §5, hypothesis of `density_bound` | Not in Mathlib. Formalising a 2022 Trans. AMS paper on multiplicative functions in APs is a multi-year project on its own. |
 | **Siegel–Walsz** (`ψ(x;q,a) = x/φ(q) + O(x exp(−c√log x))`, uniform `q ≤ (log x)^A`) | §5 | Not in Mathlib. The standard proof needs the Landau–Page theorem and a zero-free region; Mathlib has neither as of v4.36.0. |
 | **Brun–Titchmarsh** | §6 | Not in Mathlib. |
-| **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `|θ_k| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`final/25-补篇A-体积渐近.md` §A.8). Not attempted. |
+| **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `\|θ_k\| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`final/25-补篇A-体积渐近.md` §A.8). Not attempted. |
 | **`Σ_k J_k = 5ω(5)`** as an identity | §3 | The numerical check (`final/27-补篇C-数值包围.md`) is a script, not a proof. The closed form is proved in prose in `final/25-补篇A-体积渐近.md` Lemma A.8 only. (`J₅ = 0` because `𝒟₅` is a null set — this is the analytic shadow of the machine-checked `cardFactors_le_four_of_rough`.) |
 | **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206115827491` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `final/27-补篇C-数值包围.md`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
 | **The linear sieve with weights** (Rosser–Iwaniec, `F(5/2) = (4/5)e^γ`) | §6 | Not in Mathlib. `final/26-补篇B-带权线性筛.md` fills the gap in prose. |
@@ -89,10 +108,11 @@ are usually waved through with "obviously":
 - `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
 
 None of the three is deep. They are formalised because each is a place where an
-off-by-one would silently change a constant in the final bound. (The count of *named
-theorems* is eleven, but three of those are re-statements of the same fibre argument in
-increasingly aggregated form, and four more are counting bookkeeping for the density
-computation.)
+off-by-one would silently change a constant in the final bound. (The count of *named theorems* is twenty-four; three of those restate the same fibre
+argument in increasingly aggregated form, six turn the fibre bound into an exact
+cardinality, four are counting bookkeeping for the density computation, and six are the
+constant arithmetic of `P3/Main.lean`. None of them is deep — the point is that each is
+a place where an off-by-one would silently change a constant.)
 
 ---
 
