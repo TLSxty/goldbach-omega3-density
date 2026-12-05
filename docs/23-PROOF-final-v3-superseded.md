@@ -2,11 +2,11 @@
 
 **结论.** 对充分大的偶数 $N$，令 $z=\lfloor N^{1/5}\rfloor$，
 ```math
-C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\rbrace,
+C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)\gt z,\ P^-(N-m)\gt z\rbrace,
 ```
 则有
 ```math
-\#\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.245172\thinspace|C_N|\cdot(1+o(1))\ <\ 0.30\thinspace|C_N|.
+\#\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.245172\thinspace|C_N|\cdot(1+o(1))\ \lt \ 0.30\thinspace|C_N|.
 ```
 余量 $1.2236$ 倍。本文给出完整证明。
 
@@ -18,15 +18,15 @@ C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\rbrace,
 |---|---|
 | $N$ | 充分大的偶数 |
 | $L=\log N$, $z=\lfloor N^{1/5}\rfloor$, $X=2N/3$ | |
-| $I_z=\lbrace m\in(N/3,2N/3]:P^-(m)>z\rbrace$ | 中央 $z$-粗糙集 |
+| $I_z=\lbrace m\in(N/3,2N/3]:P^-(m)\gt z\rbrace$ | 中央 $z$-粗糙集 |
 | $\Omega_z(m)$ | $m$ 的素因子个数（计重数）；$m\in I_z$ 时即 $\Omega(m)$ |
 | $`N_k=\#\lbrace m\in I_z:\Omega_z(m)=k\rbrace`$ | |
-| $C_N=\lbrace m\in I_z:P^-(N-m)>z\rbrace$ | 双侧粗糙集（题目对象） |
+| $C_N=\lbrace m\in I_z:P^-(N-m)\gt z\rbrace$ | 双侧粗糙集（题目对象） |
 | $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$ | 目标量 |
 | $V_1(z)=\prod_{3\le p\le z,\thinspace p\nmid N}(1-\frac1{p-1})$ | 单侧筛密度 |
 | $\mathcal P(z)=\prod_{p\le z}p$ | |
 
-**结构事实 F1.** $m\in I_z$ 且 $m<2N/3<(z+1)^5$ ⟹ $\Omega_z(m)\le 4$。
+**结构事实 F1.** $m\in I_z$ 且 $m\lt 2N/3\lt (z+1)^5$ ⟹ $\Omega_z(m)\le 4$。
 
 ---
 
@@ -34,7 +34,7 @@ C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\rbrace,
 
 $m\mapsto N-m$ 把 $(N/3,2N/3]$ 映到自身，且交换"$m$ 粗糙"与"$N-m$ 粗糙"。故
 ```math
-T_N=\#\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\rbrace. \tag{1.1}
+T_N=\#\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)\gt z\rbrace. \qquad(1.1)
 ```
 以下一律以 $W$ 记 $I_z$ 中 $\Omega_z=3$ 的元素。
 
@@ -42,9 +42,9 @@ T_N=\#\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\rbrace. \tag{1.1}
 
 ## 2. 乘性拆解：$T_N=T''_N-T^{(2)}_N$（精确等式）
 
-设 $W=q_1q_2q_3$（$z<q_1\le q_2\le q_3$）。对每个素因子 $n\mid W$ 令 $m=W/n$。称 $n$ **合法**，若
+设 $W=q_1q_2q_3$（$z\lt q_1\le q_2\le q_3$）。对每个素因子 $n\mid W$ 令 $m=W/n$。称 $n$ **合法**，若
 ```math
-n>z,\qquad P^-(m)>z,\qquad \Omega_z(m)=2,\qquad m\le n^2 .
+n\gt z,\qquad P^-(m)\gt z,\qquad \Omega_z(m)=2,\qquad m\le n^2 .
 ```
 记 $c(W)$ 为合法素因子的**多重集计数**（即按重数）。
 
@@ -60,22 +60,22 @@ n>z,\qquad P^-(m)>z,\qquad \Omega_z(m)=2,\qquad m\le n^2 .
 
 **引理 2.2（精确分解）.** 记
 ```math
-T''_N=\#\lbrace(m,n):\ n>z\ \text{素},\ P^-(m)>z,\ \Omega_z(m)=2,\ m\le n^2,\ mn\in(\tfrac N3,\tfrac{2N}3],\ P^-(N-mn)>z\rbrace,
+T''_N=\#\lbrace(m,n):\ n\gt z\ \text{素},\ P^-(m)\gt z,\ \Omega_z(m)=2,\ m\le n^2,\ mn\in(\tfrac N3,\tfrac{2N}3],\ P^-(N-mn)\gt z\rbrace,
 ```
 
 ```math
 T^{(2)}_N=\#\lbrace(m,n)\in T''_N:\ n\ \text{是}\ mn\ \text{的中间素因子}\rbrace
-=\#\lbrace W:\Omega_z(W)=3,\ c(W)=2,\ P^-(N-W)>z\rbrace.
+=\#\lbrace W:\Omega_z(W)=3,\ c(W)=2,\ P^-(N-W)\gt z\rbrace.
 ```
 则
 ```math
-T_N=T''_N-T^{(2)}_N. \tag{2.1}
+T_N=T''_N-T^{(2)}_N. \qquad(2.1)
 ```
 
 *证明.* $W$ 的合法素因子个数为 $c(W)$，而 $T''$ 按合法对 $(m,n)$ 计数，故
-$T''=\sum_{W:\thinspace P^-(N-W)>z}c(W)$，$T=\sum_{W:\thinspace P^-(N-W)>z}1$。
+$T''=\sum_{W:\thinspace P^-(N-W)\gt z}c(W)$，$T=\sum_{W:\thinspace P^-(N-W)\gt z}1$。
 又 $c(W)\in\lbrace 1,2\rbrace$ 且 $c(W)=2$ 的那一对恰是 $n=q_2$（引理 2.1），故
-$`T''-T=\#\lbrace W:c(W)=2,\ P^-(N-W)>z\rbrace=T^{(2)}`$。$\square$
+$`T''-T=\#\lbrace W:c(W)=2,\ P^-(N-W)\gt z\rbrace=T^{(2)}`$。$\square$
 
 **注解：$T^{(2)}$ 是"中间素因子"那一支的计数，与 $T''$ 是两套不同的配对集**，因此可以对两者分别用筛法（一个取上界、一个取下界），不会循环。
 
@@ -89,9 +89,9 @@ $N=10^8$：$215012-52182=162830=T_N$ ✓。
 **引理 3.1（体积渐近）.** 记 $u_i=\log q_i/L$。则
 ```math
 N_k=\frac{N}{3L}\thinspace J_k\thinspace(1+O(1/L)),\qquad
-J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i<k}\frac{du_i}{u_i\thinspace(1-\sum_{i<k}u_i)},
+J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i\lt k}\frac{du_i}{u_i\thinspace(1-\sum_{i\lt k}u_i)},
 ```
-$\mathcal D_k=\lbrace u_i\ge 1/5,\ \sum_{i<k}u_i\le 4/5\rbrace$。
+$\mathcal D_k=\lbrace u_i\ge 1/5,\ \sum_{i\lt k}u_i\le 4/5\rbrace$。
 
 数值：$J_1=1$，$J_2=\ln 4=1.386294361$（精确），$J_3=0.406091634$，$J_4=0.014886347$，
 $\sum_kJ_k=2.807272341$ 对比 Buchstab 恒等式 $5e^{-\gamma}=2.807297418$（相对差 $8.9\times10^{-6}$）。
@@ -118,33 +118,33 @@ $u_1+u_3\le 2u_2\iff \tfrac45-b\le\tfrac25+2b\iff b\ge\tfrac2{15}$。
 ## 4. 局部密度（引理 B：逐 $p$ 核算）
 
 **引理 4.1.** 设 $d\mid\mathcal P(z)$ 平方自由、$(d,N)=1$。则在集合
-$\mathcal A=\lbrace(m,n):n>z\ \text{素},P^-(m)>z,\Omega_z(m)=2,m\le n^2\rbrace$ 上，
+$\mathcal A=\lbrace(m,n):n\gt z\ \text{素},P^-(m)\gt z,\Omega_z(m)=2,m\le n^2\rbrace$ 上，
 ```math
 \#\lbrace(m,n)\in\mathcal A:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace
-=\frac{|\mathcal A|}{\varphi(d)}\thinspace(1+o(1))\qquad(d\le N^{1/2}). \tag{4.1}
+=\frac{|\mathcal A|}{\varphi(d)}\thinspace(1+o(1))\qquad(d\le N^{1/2}). \qquad(4.1)
 ```
 
 *证明.* 只需对 $d=p$（$p\mid\mathcal P(z)$，即 $p\le z$，$p\nmid N$）验证，再用 CRT 乘性。
 
-固定 $p\mid d$，$3\le p\le z< n$，且 $m$ 是 $z$-粗糙的，故 $p\nmid m$、$p\nmid n$。
+固定 $p\mid d$，$3\le p\le z\lt n$，且 $m$ 是 $z$-粗糙的，故 $p\nmid m$、$p\nmid n$。
 在"$p\nmid m$ 且 $p\nmid n$"的条件下，$mn \bmod p$ 在 $\mathbb F_p^{\ast}$ 上均匀分布，
 故 $mn\equiv N$ 的比例恰为 $1/(p-1)$。又 $\varphi(p)=p-1$。乘性延拓到 $d$ 即得 (4.1)
 （$m\le n^2$ 与 $mn\in(N/3,2N/3]$ 是对 $(m,n)$ 的整体约束，与 $p$ 无关，两侧同时受限，比值不变）。
 
 **注（重数与 $q_1=q_2$）**：$c(W)$ 有重数时，$(m,n)$ 对中 $m$ 允许是 $q_1q_2$ 带 $q_1=q_2$，
-此时 $m$ 是平方；$m$ 的素因子仍全部 $>z$，上述论证不变。$\square$
+此时 $m$ 是平方；$m$ 的素因子仍全部 $\gt z$，上述论证不变。$\square$
 
 ---
 
 ## 5. 分布水平（引理 C：Fouvry–Tenenbaum 卷积原理）
 
-设 $\alpha_m=1_{\lbrace m\ z\text{-粗糙},\ \Omega_z(m)=2,\ m\le n^2\rbrace}$（对固定块）、$\beta_n=1_{\lbrace n>z\ \text{素}\rbrace}$。
+设 $\alpha_m=1_{\lbrace m\ z\text{-粗糙},\ \Omega_z(m)=2,\ m\le n^2\rbrace}$（对固定块）、$\beta_n=1_{\lbrace n\gt z\ \text{素}\rbrace}$。
 
 **$\beta\in SW(1,K)$（无条件）.** 素数指示函数的 $\ell_2$ 范数为 $\lVert\beta\rVert_N=\pi(N)^{1/2}$，
 $SW$ 允许误差 $\lVert\beta\rVert_N\sqrt N/(\log N)^A=N/(\log N)^{A+1/2}$，远小于主项 $\pi(N)=N/\log N$。
 由 PNT-AP（Siegel–Walfisz）即得。
 
-**引理 5.1（FT, Lemma 4.10）.** 设 $A,K>0$，$D\ge1$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$，
+**引理 5.1（FT, Lemma 4.10）.** 设 $A,K\gt 0$，$D\ge1$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$，
 $\alpha\in\mathcal{CN}^{\ast}$、$\beta\in\mathcal{CN}^{\ast}\cap SW(D,K)$、$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$。则
 ```math
 \sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl\vert\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr\vert\ll \frac{X}{(\log X)^A},\qquad X:=MN_1 .
@@ -156,7 +156,7 @@ $\alpha\in\mathcal{CN}^{\ast}$、$\beta\in\mathcal{CN}^{\ast}\cap SW(D,K)$、$|\
 
 **引理 5.2（分布水平 $\theta=1/2$）.** 对 $D=N^{1/2}$，
 ```math
-\sum_{d\mid \mathcal P(z),\thinspace d\le D}\Bigl\vert A''_d-\frac{N''_3}{\varphi(d)}\Bigr\vert=o(N/L). \tag{5.1}
+\sum_{d\mid \mathcal P(z),\thinspace d\le D}\Bigl\vert A''_d-\frac{N''_3}{\varphi(d)}\Bigr\vert=o(N/L). \qquad(5.1)
 ```
 其中 $`A''_d=\#\lbrace(m,n)\in T''_N:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace`$。
 
@@ -193,7 +193,7 @@ f(\tfrac52)=\frac{2e^\gamma\log(1.5)}{2.5}=0.577730176 .
 
 ```math
 T''_N\le N''_3\thinspace V_1\thinspace F(\tfrac52)(1+o(1)),\qquad
-T^{(2)}_N\ge N^{(2)}_3\thinspace V_1\thinspace f(\tfrac52)(1+o(1)). \tag{6.1}
+T^{(2)}_N\ge N^{(2)}_3\thinspace V_1\thinspace f(\tfrac52)(1+o(1)). \qquad(6.1)
 ```
 
 ---
@@ -222,7 +222,7 @@ T^{(2)}_N\ge N^{(2)}_3\thinspace V_1\thinspace f(\tfrac52)(1+o(1)). \tag{6.1}
 ```
 
 ```math
-\boxed{\ \frac{T_N}{|C_N|}\le 0.144657014\times1.694848=0.245172\ <\ 0.30\ }
+\boxed{\ \frac{T_N}{|C_N|}\le 0.144657014\times1.694848=0.245172\ \lt \ 0.30\ }
 ```
 余量 $0.30/0.245172=1.2236$ 倍。
 

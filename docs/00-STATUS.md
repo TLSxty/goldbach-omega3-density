@@ -7,7 +7,7 @@
 线性筛），不假设 GRH / ELLIOTT–HALBERSTAM / Bombieri–Vinogradov / BFI / Selberg 特征值猜想。
 
 ```math
-\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace\ \le\ 0.206248\thinspace|C_N|\thinspace(1+o(1))\ <\ 0.30\thinspace|C_N|
+\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace\ \le\ 0.206248\thinspace|C_N|\thinspace(1+o(1))\ \lt \ 0.30\thinspace|C_N|
 ```
 
 余量 $0.30/0.206248 = 1.454561$ 倍。
@@ -21,12 +21,12 @@
 ## 1. 证明链（四步）
 
 记号：$L=\log N$，$X=2N/3$，$z=\lfloor N^{1/5}\rfloor$，
-$I_z=\lbrace m\in(N/3,2N/3]:P^-(m)>z\rbrace$，$C_N=\lbrace m\in I_z:P^-(N-m)>z\rbrace$，
+$I_z=\lbrace m\in(N/3,2N/3]:P^-(m)\gt z\rbrace$，$C_N=\lbrace m\in I_z:P^-(N-m)\gt z\rbrace$，
 $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$，$`N_3=\#\lbrace m\in I_z:\Omega_z(m)=3\rbrace`$。
 
 1. **对合** $m\mapsto N-m$ 把 $(N/3,2N/3]$ 映到自身，故分子分母都只看 $m\in I_z$，
    补数条件只出现在筛里。
-2. **三倍计数**：$\mathcal A_N=\lbrace(m,n):n>z\text{ 素},P^-(m)>z,\Omega_z(m)=2,mn\in(N/3,2N/3]\rbrace$，
+2. **三倍计数**：$\mathcal A_N=\lbrace(m,n):n\gt z\text{ 素},P^-(m)\gt z,\Omega_z(m)=2,mn\in(N/3,2N/3]\rbrace$，
    映射 $(m,n)\mapsto mn$ 的纤维大小等于 $W$ 的**互异**素因子个数 $\mu(W)\in\lbrace 1,2,3\rbrace$，故 $|\mathcal A_N|=3N_3-e(N)$、$|\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N)$，其中缺陷项 $e(N)=O(N^{4/5})=o(N_3)$（实测 $N=10^7$ 时 $e=3{,}714$，占 $`2.05\%`$）。**只需 $|\mathcal A_N^{\ast}|\le3N_3$**，方向朝小，不影响结论。
 3. **一维筛**：$|\mathcal A_N^{\ast}|\le |\mathcal A_N|V_1F(5/2)\le 3N_3V_1F(5/2)$（筛维数 $\kappa=1$，因为筛条件只看乘积）。
 4. **分布水平 $\theta=1/2$**：由 Fouvry–Tenenbaum 引理 4.10，取 $Q\le X^{1/2}/(\log X)^A$。
@@ -50,7 +50,7 @@ $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$，$`N_3=\#\lbrace m\in I_z:\Omeg
 | $\eta_0$ | $e^{-5\log 5+O(1)} = 3.2\times10^{-4}$ | `24` 引理 9.1 |
 | 最终界 | $0.206115827491/(1-2\times3.2\times10^{-4}) = 0.206248$ | |
 
-临界阈值是 $P_3 < 0.210547$，实际 $P_3 \le 0.144657$。
+临界阈值是 $P_3 \lt 0.210547$，实际 $P_3 \le 0.144657$。
 
 ---
 
@@ -73,9 +73,9 @@ $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$，$`N_3=\#\lbrace m\in I_z:\Omeg
 
 | 路线 | 死因 |
 |---|---|
-| 下界筛替代渐近式 | $0.1446571\times1.424858/0.577730 = 0.356768 > 0.30$，**硬失败** |
+| 下界筛替代渐近式 | $0.1446571\times1.424858/0.577730 = 0.356768 \gt 0.30$，**硬失败** |
 | 用基本引理绕开分布水平 | 基本引理对 $\Omega_z=3$ 是盲的，给 $\lvert I_z\rvert F(s)/\phi(d)$，要的是 $P_3\lvert I_z\rvert /\phi(d)$，差 $1/P_3=6.9$ 倍 |
-| 自建 $x^{1/5}$ 段分布定理 | Fouvry–Tenenbaum 的 $\tau_3$ 机器强制 $n_j > x^{2/7}=x^{0.2857}$，我们 $q_i>x^{0.2}$ 落在被排除侧 |
+| 自建 $x^{1/5}$ 段分布定理 | Fouvry–Tenenbaum 的 $\tau_3$ 机器强制 $n_j \gt x^{2/7}=x^{0.2857}$，我们 $q_i\gt x^{0.2}$ 落在被排除侧 |
 | 交换 $q_3$ 的 AP 与 $(q_1,q_2)$ 求和 | 可证界是真值 5,133 倍、预算 66 倍（`g92swap.py`） |
 
 ---
@@ -159,13 +159,13 @@ GRH 路线对 $C_1$ 敏感（$C_1:16\to2$ 使 $N_0$ 降到 $10^{54}$）；Khale 
 | 路线 | 死因 |
 |---|---|
 | Liu 有效 BV | 误差是 $(\log\log x)^9(\log x)^{-2}$，**增长型**，无论 $N$ 多大都不收敛 |
-| Akbary–Hambrook / Sedunova | 只跑 $\ell(d)>D_1$ 的模数，**把 Siegel 零点模数切掉而不是治好** |
+| Akbary–Hambrook / Sedunova | 只跑 $\ell(d)\gt D_1$ 的模数，**把 Siegel 零点模数切掉而不是治好** |
 | Johnston Thm 1.6 | (1.17) 要求 $r(d)$ 本身就是素数 AP 误差；我们的 $r(d)$ 是二重卷积 |
-| Fouvry–Radziwiłł | 每个分支都要求 $N\ll M$：需 $p\ge71/72$、$83/90$、$529/630$、$>45/46$，我们 $p\le4/5$ |
+| Fouvry–Radziwiłł | 每个分支都要求 $N\ll M$：需 $p\ge71/72$、$83/90$、$529/630$、$\gt 45/46$，我们 $p\le4/5$ |
 | Yang（level $5/8$） | 级别够，但要求 **well-factorable 权**，我们的 $\alpha,\beta$ 都不是 |
 | BFI 本身（level $4/7$） | 同样只对 well-factorable 权成立 |
 
-**no-go（对任何 $z$ 成立）**：固定 $m$ 块时 $n$ 的区间长度 $\asymp N/m$；在 $m$ 的上端 $m\asymp N/z$ 处长度 $\asymp z$，单序列 BV 只能触到模数 $\sqrt z$，故 $s=\log\sqrt z/\log z=\tfrac12<1$，**与 $z$ 的取法无关**。而基本引理只在 $s\ge1$ 成立。所以卷积原理不是方便的工具，而是这条路线唯一可能的分布水平来源。详见 `30-有效化的可行性.md` §3。
+**no-go（对任何 $z$ 成立）**：固定 $m$ 块时 $n$ 的区间长度 $\asymp N/m$；在 $m$ 的上端 $m\asymp N/z$ 处长度 $\asymp z$，单序列 BV 只能触到模数 $\sqrt z$，故 $s=\log\sqrt z/\log z=\tfrac12\lt 1$，**与 $z$ 的取法无关**。而基本引理只在 $s\ge1$ 成立。所以卷积原理不是方便的工具，而是这条路线唯一可能的分布水平来源。详见 `30-有效化的可行性.md` §3。
 
 ### 6.5 四段拆解：其中三段已经打通
 
@@ -174,8 +174,8 @@ GRH 路线对 $C_1$ 敏感（$C_1:16\to2$ 使 $N_0$ 降到 $10^{54}$）；Khale 
 | 环节 | 状态 |
 |---|---|
 | **S1** 小模数 $d\le(\log N)^{A+2}$ | **打通**——用 Khale（arXiv:2210.06457）的显式 Vinogradov–Korobov 零自由区，代价 $L\ge5.09\times10^{5}$（$A=3.5$ 最优，偏保守的充分判据） |
-| **S2** 大模数 $d>(\log N)^{A+2}$ | **本来就没病**——Brun–Titchmarsh + $\varphi(d)\gg d/\log\log d$ 都是初等显式的 |
-| **S3** 至多一个例外模数 $k_1$ | **打通**——用 Johnston 的交替和扣掉，代价 $R(q_1)\le1.707<2.075$（需对 3 的幂做有限验证） |
+| **S2** 大模数 $d\gt (\log N)^{A+2}$ | **本来就没病**——Brun–Titchmarsh + $\varphi(d)\gg d/\log\log d$ 都是初等显式的 |
+| **S3** 至多一个例外模数 $k_1$ | **打通**——用 Johnston 的交替和扣掉，代价 $R(q_1)\le1.707\lt 2.075$（需对 3 的幂做有限验证） |
 | **S4** dispersion 主体 | **未打通**——需要 BFI 1986 定理 6 的有效版本 |
 
 ### 6.6 结论
@@ -183,7 +183,7 @@ GRH 路线对 $C_1$ 敏感（$C_1:16\to2$ 使 $N_0$ 降到 $10^{54}$）；Khale 
 $\theta=1/2$ 这条路的完整状态是：**只要补上「有效版 BFI dispersion 定理」，
 本证明就给出 $N_0=\exp(5.09\times10^{5})\approx10^{2.21\times10^{5}}$ 的显式版本**
 （$A=3.5$、$L=5.09\times10^{5}$、$s=2.49839$、$\varepsilon_{\text{sieve}}\approx1.8\times10^{-3}$、
-$\text{bound}\approx0.20640<0.30$，余量 $1.4534$ 倍）。
+$\text{bound}\approx0.20640\lt 0.30$，余量 $1.4534$ 倍）。
 
 瓶颈已经完全移到 (S4)：筛法侧在 $L\ge167$ 就合格，Vinogradov–Korobov 侧要 $L\ge5.09\times10^{5}$，
 而 $N_0$ 由后者决定。
@@ -206,8 +206,8 @@ $\text{bound}\approx0.20640<0.30$，余量 $1.4534$ 倍）。
 $B(A,K,\varepsilon)$。**这两条是工作量问题，不是可获得性问题。**
 
 补一条**解析上的**确认，说明为什么现成品都不行：Fouvry–Radziwiłł 定理 1.1 的两项
-在 $M=X^a$、$N=X^{1-a}$、$Q=X^\theta$ 下分别要求 $a>(19+33\theta)/36$（$\theta=1/2$ 时 $a>71/72$）
-与 $a>29/14>1$（恒不可能），而我们 $a=p\in(2/5,4/5)$。
+在 $M=X^a$、$N=X^{1-a}$、$Q=X^\theta$ 下分别要求 $a\gt (19+33\theta)/36$（$\theta=1/2$ 时 $a\gt 71/72$）
+与 $a\gt 29/14\gt 1$（恒不可能），而我们 $a=p\in(2/5,4/5)$。
 
 全部推导与数值见 **`29-N0-路线图.md`**，路线判据见 **`30-有效化的可行性.md`**，
 四段拆解与代价核算见 **`31-有效化-链条闭合.md`**。

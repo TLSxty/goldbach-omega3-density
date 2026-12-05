@@ -762,7 +762,7 @@ python l2multi.py 7 8 9
 即 **`E_Q = |C|/Q`**，不是 `|C|/φ(Q)`。两者之差
 
 ```math
-\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\thinspace\phi(Q)} \mspace{5mu} <\mspace{5mu}  0,
+\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\thinspace\phi(Q)} \mspace{5mu} \lt \mspace{5mu}  0,
 ```
 
 是一个**固定为负**的系统性偏置，`a+b ≫ 1` 时约为 `−(|C|/Q)(1/a+1/b)`。
