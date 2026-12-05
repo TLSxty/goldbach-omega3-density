@@ -534,14 +534,29 @@ same inequality.
 
 ### 7.1 What has to be shown
 
-The sieve of §6 needs, for $`D=N^{1/2}/(\log N)^A`$,
+The sieve of §6 needs, for $`D=N^{1/2}/(\log N)^A`$ and *only* for admissible
+moduli — those with $`(d,N)=1`$, on which the sieve density $`g(d)=\prod_{p\mid d}g(p)`$
+is non-zero —
 
 ```math
-\sum_{\substack{d\mid\mathcal P(z)\cr d\le D}}\Bigl\vert\#\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\rbrace-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr\vert\ \ll\ \frac{N}{L^{A-1}} . \qquad(7.1)
+\sum_{\substack{d\mid\mathcal P(z),\ d\le D\cr (d,N)=1}}\Bigl\vert\#\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\rbrace-g(d)\thinspace|\mathcal A_N|\Bigr\vert\ \ll\ \frac{N}{L^{A-1}} . \qquad(7.1)
 ```
+
+On $`(d,N)=1`$ one has $`g(d)=\prod_{p\mid d}1/(p-1)=d/\varphi(d)`$, so this is the
+familiar $`|\mathcal A_N|/\varphi(d)`$ up to the factor $`d/\varphi(d)\ll\log\log d`$
+already absorbed in §6. **The restriction $`(d,N)=1`$ is not cosmetic.** For $`p\mid N`$
+with $`p\le z`$ the density is $`g(p)=0`$, not $`1/(p-1)`$: $`m`$ is $`z`$-rough so $`p\nmid m`$,
+and $`n\gt z\ge p`$ is prime so $`p\nmid n`$, whence $`mn\equiv N\equiv0\ (p)`$ has **no**
+solutions and $`|\mathcal A_N|/\varphi(p)`$ is a pure overcount. At $`N=10^6`$, $`z=15`$,
+$`|\mathcal A_N|=20{,}964`$: for $`d=5\mid N`$ the true count is $`0`$ while
+$`|\mathcal A_N|/\varphi(5)=5{,}241`$, and likewise $`d=15`$ gives $`0`$ against
+$`2{,}620.5`$ — a summand far larger than $`N/L^{A-1}`$. Writing (7.1) over all
+$`d\mid\mathcal P(z)`$ would therefore be **false**, and the moduli that the sieve
+actually consumes never include them.
 
 Since the modulus can be as large as $`N^{1/2}`$, and the summand is a *bilinear*
 count, this is exactly the range covered by the convolution principle.
+
 
 ### 7.2 The tool
 

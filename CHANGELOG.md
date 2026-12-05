@@ -1,3 +1,44 @@
+## 2026-12-06 (round 3) — self-review: (7.1) must be restricted to $(d,N)=1$
+
+**What changed.** `PAPER.md` §7.1, equation (7.1) and the paragraph under it.
+
+**What was wrong.** (7.1) summed over *all* `d | P(z)` with the main term
+`|A_N|/phi(d)`. That is false. For `p | N` with `p <= z`:
+
+* `m` is `z`-rough, so `p ∤ m`;
+* `n > z >= p` is prime, so `p ∤ n`;
+* hence `mn ≡ N ≡ 0 (p)` has **no** solution, while `|A_N|/phi(p)` is a large overcount.
+
+Numerically at `N = 10^6`, `z = 15`, `|A_N| = 20,964`:
+
+| d | d divides N | true count of `mn ≡ N (d)` | `|A_N|/phi(d)` |
+|---|---|---|---|
+| 3 | no | 10,464 | 10,482.0 |
+| 5 | **yes** | **0** | **5,241.0** |
+| 7 | no | 3,478 | 3,494.0 |
+| 11 | no | 2,112 | 2,096.4 |
+| 13 | no | 1,740 | 1,747.0 |
+| 15 | **yes** (5 divides N) | **0** | **2,620.5** |
+
+A single summand already exceeds `N/L^{A-1}` by orders of magnitude, so the
+unrestricted sum cannot converge to the claimed bound.
+
+**The fix.** Sum only over admissible moduli: add `(d,N) = 1` to the summation
+conditions and write the main term as `g(d)|A_N|` with
+`g(d) = prod_{p|d} 1/(p-1) = d/phi(d)`, which on `(d,N)=1` is `|A_N|/phi(d)` up to
+the factor `d/phi(d) << log log d` already absorbed in §6. This matches the three
+other places where the same restriction already appears: `V_1(z) = prod_{3<=p<=z, p∤N}(1-1/(p-1))`
+in §6.2, the `(q,D)=1` in the Fouvry–Tenenbaum Lemma 7.1 (§7.2), and the sieve
+input of §6.3.
+
+**Does the conclusion change?** No. The excluded moduli are exactly the ones the
+sieve never consumes, so the restricted sum is the one that is actually needed,
+and §7.3 proves the Siegel–Walfisz condition for `alpha = 1_{I_z}` for every
+admissible modulus. The bound on `T_N` is unchanged.
+
+**Evidence.** Enumeration script output reproduced in the table above; the whole
+`PAPER.md` re-rendered through MathJax 4.1.3 (`total pieces: 3778, bad: 0`).
+
 ## 2026-12-06（第八轮）— 自审发现一处**方向性**错误
 
 **改什么**：`PAPER.md` §2 一页证明的链式、`PAPER.md` 引理 3.1 的 `In particular`
