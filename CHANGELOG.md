@@ -1,3 +1,39 @@
+## 2026-12-06 (round 12) — `eta_0 = 5^{-5}` quietly assumed the unnamed constant is 1
+
+**What changed.** `PAPER.md` (6.2) and the note under it in §6.4.
+
+**What was wrong.** Lemma 6.2 gives
+`S(A, P(z)) = X V(z)(1 + O(e^{-u log u + O(u)}))`. With `u -> 5` that is
+`C * 5^{-5}` for an absolute constant `C` that the lemma does not name. (6.2) then
+defined `eta_0 := 5^{-5} = 3.2e-4` and used `|eta| <= eta_0`. In other words the
+paper was reading the `O(u)` in the exponent as zero, i.e. taking `C = 1`, without
+saying so.
+
+**Why it is nevertheless harmless.** The deficit enters only through `C * 5^{-5}`,
+and the bound survives every `C <= 976`. Recomputed:
+`1 + eta >= 0.2062478/0.30 = 0.68749`, so `eta >= -0.31251`, so
+`C <= 0.31251 / 3.2e-4 = 976.6`. A bookkeeping constant from a fixed number of
+Buchstab iterations is nowhere near `10^3`.
+
+**What the fix is.** (6.2) now writes `eta_0 := e^{-5 log 5 + O(1)} = 3.2e-4`, so
+the unnamed constant is visibly *inside* the quantity rather than dropped. The note
+below states explicitly that this is safe *because* the margin is 976-fold, not
+because `C` is known, and flags that the same abbreviation would not be safe in an
+argument with a smaller margin — which is why the `O(log L/L)` corrections elsewhere
+are only allowed to cancel into a single `(1+o(1))`.
+
+**Does the conclusion change?** No. `0.206248` and the `1.4546` margin stand; the
+Lean development is untouched, since it never encoded `eta_0` as a symbolic
+`5^{-5}` but only as the rational `1/3125` plus the separate hypothesis
+`eta0 <= 312/1000`, which is what actually gets used.
+
+**Evidence.** `$TEMP/n62.py` reproduces `P_3F(5/2)/(1-3.2e-4) = 0.2061818...`,
+`P_3F(5/2)/f(5/2) = 0.356768`, `1/(1-2 eta_0) = 1.0006404`;
+`$TEMP/wk.py` at 50 digits gives `5 omega(5) = 2.8072723413422836...`,
+`5 e^{-gamma} = 2.8072974178344...`, difference `2.5076e-5`, and
+`1/omega(5) = 1.7810883` (§5.2 previously wrote `1/0.5614 = 1.78`).
+MathJax 4.1.3 `total pieces: 3881, bad: 0`; malformed delimiters 0.
+
 ## 2026-12-06 (round 11) — Lean counts corrected again: 39 theorems, 34 audits
 
 **What changed.** `FORMALIZATION.md` and `VERIFICATION.md`.

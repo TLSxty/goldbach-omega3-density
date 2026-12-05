@@ -511,9 +511,29 @@ paper where the trivial bound on large moduli is worth more than a distribution
 theorem.** Consequently
 
 ```math
-|C_N|=|I_z|\thinspace V_1(z)\thinspace(1+\eta),\qquad |\eta|\le\eta_0\thinspace(1+O(\log L/L)),\qquad \eta_0:=5^{-5}=3.2\times10^{-4}. \qquad(6.2)
+|C_N|=|I_z|\thinspace V_1(z)\thinspace(1+\eta),\qquad |\eta|\le\eta_0\thinspace(1+O(\log L/L)),\qquad \eta_0:=e^{-5\log 5+O(1)}=3.2\times10^{-4}. \qquad(6.2)
 ```
 
+> **The $`O(1)`$ in the exponent is a constant, not a slack term.** Lemma 6.2 gives
+> $`e^{-u\log u+O(u)}`$, and $`u\to5`$, so what it gives is $`C\cdot5^{-5}`$ for an
+> absolute constant $`C`$ that the lemma does not name. (6.2) therefore writes
+> $`\eta_0=e^{-5\log5+O(1)}`$ and not $`\eta_0=5^{-5}`$: the $`O(1)`$ is *inside*
+> $`\eta_0`$, not left to the reader.
+>
+> This costs nothing, and the margin is what makes the abbreviation safe. The
+> relative deficit enters only through $`C\cdot5^{-5}`$, so the bound survives every
+> $`C\le976`$ — see the block below, which computes the threshold from
+> $`0.2062478/0.30`$. Any bookkeeping constant arising from iterating Buchstab's
+> identity a fixed number of times is many orders below $`10^3`$.
+> **But note what is and is not being claimed.** The abbreviation is safe *because*
+> the margin is large, not because $`C`$ is known; writing $`\eta_0=5^{-5}`$ and
+> silently setting $`C=1`$, as earlier drafts did, was sloppy rather than wrong —
+> it would only have become an error had the margin been below $`10^3`$. It is worth
+> stating explicitly all the same, because the same abbreviation with $`C`$ unknown
+> is *not* safe in any argument whose margin is smaller than that, and this paper
+> has other places (the $`O(\log L/L)`$ corrections) where it is only safe because
+> everything collapses into one $`(1+o(1))`$.
+>
 > **Why the $`O(\log L/L)`$ is written out.** $`u=\log|I_z|/\log z=5(1-\log L/L+o(1))`$, a
 > little *below* $`5`$; since $`u\mapsto e^{-u\log u}`$ is decreasing there,
 > $`e^{-u\log u}=5^{-5}\bigl( 1+O(\log L/L)\bigr)`$, i.e. slightly **above** $`5^{-5}`$.
