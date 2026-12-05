@@ -1,3 +1,38 @@
+## 2026-12-06 (round 8) — self-review: `P_3` truncation vs normalisation agree to 1.2e-8, not 6e-21
+
+**What changed.** `PAPER.md` §5.3, the closing paragraph.
+
+**What was wrong.** The text said the naive truncation `J_3 / sum_{k<=4} J_k` and
+the exact normalisation `J_3 / (5 omega(5))` "agree to `6e-21`", and justified it by
+"`5 omega(5)` lies inside the enclosure of `sum_{k<=4} J_k`". The justification does
+not support the claim: lying inside an enclosure of width `4.8e-7` says the two
+denominators differ by at most `2.4e-7`, which after division is a difference of
+order `1.2e-8` in `P_3`, not `6e-21`.
+
+**The measured numbers** (60-digit arithmetic on the published intervals):
+
+    sum_{k<=4} J_k in [2.8072721015046216, 2.8072725811800036], width 4.80e-7
+    5 omega(5)                = 2.8072723413422836
+    J_3 / sum  (sharp upper)  = 0.14465708285510348
+    J_3 / 5omega(5)           = 0.14465709521379929
+    difference                = 1.24e-8 absolute, 8.54e-8 relative
+
+That is `6.6%` of the width `1.9e-7` of the quoted `P_3` interval, i.e. a real
+amount inside the enclosure but nowhere near agreement. The paragraph now states
+these figures and warns explicitly not to read the `6e-8` of the preceding
+paragraph as an accuracy for this comparison — that number measures where
+`5 omega(5)` sits inside the enclosure, a different statement.
+
+**Does the conclusion change?** No, but only because the paper uses the *enclosure*.
+`P_3 <= 0.144657107572` holds for both routes, and `P_3 F(5/2) <= 0.206115827491 <
+0.30` either way. What changes is that a reader can no longer be led to believe the
+two denominators are interchangeable to 21 digits.
+
+**Evidence.** `mpmath` at `dps=60`, script output reproduced above; the endpoint
+interval for `sum_{k<=4} J_k` is `J_1 + J_2 + J_3^{lo} + J_4^{lo}` to
+`J_1 + J_2 + J_3^{hi} + J_4^{hi}` with the `J_3, J_4` intervals of §5.3. MathJax
+4.1.3: `total pieces: 3844, bad: 0`.
+
 ## 2026-12-06 (round 7) — self-review: the interval constraint of Section 7 could be read as unhandled
 
 **What changed.** `PAPER.md` §7.1 (a new paragraph after the display) and §7.4 (the

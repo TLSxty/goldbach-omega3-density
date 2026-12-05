@@ -264,7 +264,7 @@ $`N^{-1/5}`$. Also $`T_N=17{,}515`$, $`e^{\ast}(N)=1{,}074`$, $`|\mathcal A_N^{\
 > one: the $`N^{-1/5}`$ alone needs a 32-fold increase in $`N`$ to halve the term. The
 > theorem is asymptotic, so
 > this is harmless; but a reader who checks the bound numerically at $`10^7`$ will
-> see the $`o(1)`$ as $\approx 5\%`$ rather than as invisible, and nothing here is
+> see the $`o(1)`$ as $`\approx 5\%`$ rather than as invisible, and nothing here is
 > hidden inside an unnamed constant.
 
 ---
@@ -372,9 +372,14 @@ P_3=\frac{J_3}{\sum_{k\le4}J_k}\in[0.144656919795,\ 0.144657107572].
 ```
 
 The **naive truncation** $`J_3/\sum_{k\le4}J_k`$ and the **exact normalisation**
-$`J_3/(5\omega(5))`$ agree to $`6\times10^{-21}`$ in the sense that $`5\omega(5)`$ lies
-inside the enclosure of $`\sum_{k\le4}J_k`$; both may be used and give the same
-$`P_3`$ to all quoted digits.
+$`J_3/(5\omega(5))`$ differ by `1.2e-8` in absolute value and `8.5e-8` relatively
+(`0.1446570829` against `0.1446570952`), which is `6.6\%` of the width `1.9e-7` of
+the quoted interval for $`P_3`$. That is the honest figure: the two routes are not
+equal, they are both far inside the enclosure, and the enclosure is what the
+theorem uses. Do not read the `6\times10^{-8}` of the preceding paragraph as an
+accuracy for this comparison — it measures where $`5\omega(5)`$ sits inside the
+enclosure of $`\sum_{k\le4}J_k`$, a different statement about a different pair of
+numbers.
 
 ---
 
