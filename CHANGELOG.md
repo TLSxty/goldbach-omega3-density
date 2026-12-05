@@ -1,3 +1,41 @@
+## 2026-12-06 (round 4) — self-review: the sign of $\eta$ in the §2 chain
+
+**What changed.** `PAPER.md` §2 (the display before "where $P_3=\lim N_3/|I_z|$") and
+`final/24-PROOF-定理与证明.md` §7 (the display and the sentence after it).
+
+**What was wrong.** Both documents derived
+
+    T_N/|C_N| <= (N_3/|I_z|) F(5/2) (1+eta)/(1-eta),   (1+eta)/(1-eta) <= 1/(1-2 eta_0)
+
+and justified the factor `(1+eta)/(1-eta)` by saying "the numerator and the
+denominator each carry a fundamental-lemma error eta, in opposite directions".
+That is not true. The numerator bound of §6 is a **sieve upper bound**,
+`|A*_N| <= 3 N_3 V_1 F(5/2) (1+o(1))`, and no fundamental lemma is used there. Only
+the denominator carries eta, via (6.2). So the true factor is `1/(1+eta)`, and with
+`|eta| <= eta_0` its worst case is `1/(1-eta_0)`.
+
+Why the wrong expression is not merely cosmetic: for `eta < 0` one has
+
+    (1+eta)/(1-eta) < 1/(1+eta)
+
+so the claimed intermediate quantity is **smaller than the true upper bound** and
+cannot serve as a bound at all. At `eta = -eta_0`: `0.999360205` against
+`1.000320102`.
+
+**The fix.** Both documents now write `1/(1-eta_0)`, with a paragraph explaining
+that only the denominator carries eta and why the old factor fails. The theorem
+constant quoted in Theorem 1.1 stays `0.206248` = `P_3F(5/2)/(1-2 eta_0)`, which is
+*looser* than `P_3F(5/2)/(1-eta_0)` and therefore remains valid; the Lean
+development checks exactly that looser ceiling (`P3F52_upper = 206248/1000000`).
+
+**Does the conclusion change?** No. `1/(1-eta_0) < 1/(1-2 eta_0)` pointwise, so
+every bound proved with the looser factor is still true, and the sharper chain now
+gives `0.2061818 < 0.206248 < 0.30`.
+
+**Evidence.** `0.144657108 x 1.424857934 / (1 - 3.2e-4) = 0.20618180622...`
+(exact rational arithmetic); MathJax 4.1.3 over the whole repository:
+`total pieces: 3808, bad: 0`.
+
 ## 2026-12-06 (round 3) — self-review: (7.1) must be restricted to $(d,N)=1$
 
 **What changed.** `PAPER.md` §7.1, equation (7.1) and the paragraph under it.

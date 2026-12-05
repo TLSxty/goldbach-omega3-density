@@ -89,16 +89,27 @@ are sieved by the same primes with the same local densities — and
 
 ```math
 \frac{T_N}{|C_N|}
-\ \le\ \frac{N_3}{|I_z|}\cdot F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}
-\ \le\ \frac{P_3\thinspace F(\tfrac52)}{1-2\eta_0}
+\ \le\ \frac{N_3}{|I_z|}\cdot\frac{F(\tfrac52)}{1+\eta}\cdot(1+o(1))
+\ \le\ \frac{P_3\thinspace F(\tfrac52)}{1-\eta_0}
 ```
 
-where $`P_3=\lim N_3/|I_z|`$ is computed explicitly in §5. Numerically
+where $`P_3=\lim N_3/|I_z|`$ is computed explicitly in §5. **Note the sign of
+$`\eta`$**: (6.2) writes $`|C_N|=|I_z|V_1(1+\eta)`$ with $`|\eta|\le\eta_0`$, so the
+worst case for the *ratio* is $`\eta=-\eta_0`$ (a small denominator), and the plain
+factor is $`1/(1-\eta_0)=(1-\eta_0)^{-1}`$, **not** $`(1+\eta)/(1-\eta)` — the latter
+is smaller than the true bound whenever $`\eta\lt0`$, so it cannot be used as an
+intermediate step. Numerically
 
 ```math
-\frac{0.144657108\times1.424857934}{0.99936}
-=0.206247826\ldots\lt 0.30 .
+\frac{0.144657108\times1.424857934}{1-3.2\times10^{-4}}
+=0.2061818\ldots\lt 0.206248\lt 0.30 .
 ```
+
+The constant $`0.206248`$ quoted in Theorem 1.1 is the slightly **looser**
+$`(\cdots)/(1-2\eta_0)`$; it is what the Lean development checks
+(`P3F52_upper = 206248/1000000`), and it remains valid because
+$`1/(1-\eta_0)\lt 1/(1-2\eta_0)`$. Either way the conclusion $`\lt0.30`$ is
+unaffected — but the derivation has to use the sign that is actually worst-case.
 
 Everything else in this paper is either the definition of $`\mathcal A_N`$ (§3), the
 evaluation of $`P_3`$ (§5), or one of the two sieve inputs: the asymptotic for the
@@ -521,6 +532,20 @@ theorem.** Consequently
 > cancels *exactly* and only the $`3.2\times10^{-4}`$ residual survives in the ratio.
 > That cancellation is the content of the phrase "the sieve factor cancels"; it is
 > not a figure of speech.
+
+> **The argument is robust in $`\eta`$, with room to spare.** Write (6.2) as
+> $`|C_N|=|I_z|V_1(1+\eta)`$. The ratio then satisfies
+> ```math
+> \frac{T_N}{|C_N|}\le\frac{P_3F(5/2)}{1+\eta}\cdot\frac{1}{1-2\eta_0},
+> 
+> ```
+> and the bound stays below $`0.30`$ for every $`\eta\gt-0.3125`$; the quoted
+> $`\eta=-5^{-5}=-3.2\times10^{-4}`$ (with the sign convention of (6.2), i.e.
+> $`|C_N|`$ *below* its sieve main term) leaves a factor $`1.4546`$ of room, so the
+> error constant in Lemma 6.2 would have to be larger than $`976\times5^{-5}`$
+> before the conclusion failed. Nothing in the rest of the paper is sensitive to a
+> constant of that size. The two-sided statement is that the whole remaining
+> margin is spent on $`P_3F(5/2)`$, not on $`\eta`$.
 
 **Notation warning.** The letter $`X`$ is used twice with different meanings: in §6 it
 is the *sieve total weight* (so $`X=|\mathcal A_N|\le3N_3`$), while in §7 it is the
