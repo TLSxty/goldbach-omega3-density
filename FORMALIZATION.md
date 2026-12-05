@@ -116,13 +116,17 @@ are usually waved through with "obviously":
 - `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
 
 None of the three is deep. They are formalised because each is a place where an
-off-by-one would silently change a constant in the final bound. (The count of *named theorems* is thirty-two: two bridge `Ω_z` to Mathlib's `Ω`,
-three restate the same fibre argument
-in increasingly aggregated form, six turn the fibre bound into an exact cardinality,
-four establish that the fibres are disjoint and that the deficit is a sum of local
-ones, four are counting bookkeeping for the density computation, and six are the
-constant arithmetic of `P3/Main.lean`. None of them is deep — the point is that each is
-a place where an off-by-one would silently change a constant.)
+off-by-one would silently change a constant in the final bound. (There are 37 named
+theorems in all: **6** in `P3/Basic.lean` — four roughness lemmas and two bridging
+`Ω_z` to Mathlib's `Ω`; **5** in `P3/Density.lean` — the mod-`p` unit-pair count and its
+density; **19** in `P3/Triple.lean` — three forms of the fibre *bound*, four
+exact-structure statements, three row restatements, five disjointness/deficit results
+and four supporting lemmas; and **7** in `P3/Main.lean` — the constant arithmetic. Four
+of the 37 are helpers used only inside other proofs (`le_of_mem_primeFactorsList`,
+`mem_fibre`, `isRoughL_of_dvd`, `filter_primeFactors_of_rough`) and are not audited, so
+the command above prints 33 `#print axioms` lines for the remaining 33. None of them is
+deep — the point is that each is a place where an off-by-one would silently change a
+constant.)
 
 ---
 

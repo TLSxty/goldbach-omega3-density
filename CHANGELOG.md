@@ -11,7 +11,7 @@
 
 ### 改了什么
 
-`#print axioms` 从 28 条增至 **32** 条，新增：
+`#print axioms` 从 28 条增至 **33** 条（另加 `card_fibre_eq_omega`、`deficit_eq_sum_of_omega3` 两条，以及把审计行数从 32 补到 33 的那次重排），新增：
 
 | 定理 | 文件 | 内容 |
 |---|---|---|
@@ -42,7 +42,7 @@
 ### 证据
 
 `lake env lean P3/Combined.lean`（cwd `D:\goldbach\work\lean`）exit 0，
-32 行 `#print axioms` 全部 `[propext, Classical.choice, Quot.sound]`。
+33 行 `#print axioms` 全部 `[propext, Classical.choice, Quot.sound]`。
 
 ### 备注
 

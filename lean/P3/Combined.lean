@@ -1,9 +1,22 @@
+/-
+  Combined build: `Basic` + `Density` + `Main` + `Triple`, concatenated, with a
+  single axiom audit at the end.
+
+  This file exists so that one `lake env lean P3/Combined.lean` type-checks the
+  whole formal core and prints the axiom dependencies of every theorem. It is
+  deliberately **not** listed in `lakefile.toml`'s `globs`, so it is never
+  compiled twice.
+
+  The four sources each open `namespace GoldbachP3` and close it again; those
+  lines are stripped here so that the concatenation stays inside a single
+  namespace.
+
+  Run from `D:\goldbach\work\lean`:
+      lake env lean P3/Combined.lean
+-/
 import Mathlib
 
 namespace GoldbachP3
-
-/-! ======== from Basic.lean ======== -/
-
 /-
   `Ω_z`: the number of prime factors of `m` exceeding `z`, counted with multiplicity.
 
@@ -68,7 +81,42 @@ theorem cardFactors_le_four_of_rough {z m : ℕ} (h : IsRough z m) (hm : m ≠ 0
   have := pow_cardFactors_le_of_rough h hm
   omega
 
-/-! ======== from Density.lean ======== -/
+/-! ### `Ω_z(m) = Ω(m)` for `z`-rough `m` (the remark in `PAPER.md` §3.1)
+
+`PAPER.md` §3.1 defines `Ω_z(m)` as the number of prime factors of `m` exceeding
+`z` **with multiplicity**, and then remarks: "Since `m` is `z`-rough,
+`Ω_z(m) = Ω(m)`; the subscript only records which sieve we are inside."
+
+That remark is load-bearing: it is what lets §3.3 pass from `Ω_z` (defined
+relative to the sieve) to `Ω` (a quantity with no parameter), and hence what
+makes `N₃` a property of `W` alone rather than of the pair `(W, z)`. The theorem
+below machine-checks it against Mathlib's `ArithmeticFunction.cardFactors`, whose
+`Ω` is `n.primeFactorsList.length`. -/
+
+open scoped ArithmeticFunction.Omega
+
+/-- **`Ω_z(m) = Ω(m)` for `z`-rough `m`.** When every prime factor of `m` exceeds
+`z`, the `if` inside `OmegaZ` always takes the `then` branch, so `OmegaZ z m` is
+the full multiplicity count `Σ_{p ∈ primeFactors m} m.factorization p`, which
+Mathlib identifies with `Ω m`. -/
+theorem OmegaZ_eq_cardFactors_of_rough {z m : Nat} (h : IsRough z m) :
+    OmegaZ z m = ArithmeticFunction.cardFactors m := by
+  classical
+  unfold OmegaZ
+  rw [ArithmeticFunction.cardFactors_eq_sum_factorization]
+  rw [Finsupp.sum]
+  refine Finset.sum_congr rfl (fun p hp => ?_)
+  rw [if_pos (h p hp)]
+
+/-- **`Ω_z(m) ≤ Ω(m)` always** (no roughness needed): dropping prime factors can only
+lower the count. Combined with `OmegaZ_eq_cardFactors_of_rough` this says the
+subscript `z` is either the identity (rough `m`) or a strict loss. -/
+theorem OmegaZ_le_cardFactors (z m : Nat) : OmegaZ z m <= ArithmeticFunction.cardFactors m := by
+  classical
+  unfold OmegaZ
+  rw [ArithmeticFunction.cardFactors_eq_sum_factorization, Finsupp.sum]
+  exact Finset.sum_le_sum (fun p _ => by split_ifs <;> omega)
+
 
 /-
   The local density of the sieve: why the dimension is `κ = 1` (paper §4, §5.5).
@@ -152,7 +200,6 @@ theorem density_unitPairs (p : ℕ) [hp : Fact p.Prime] {c : ZMod p} (hc : c ≠
     exact_mod_cast Nat.pos_iff_ne_zero.mp hpos
   field_simp
 
-/-! ======== from Main.lean ======== -/
 
 /-
   **主定理（条件性）** — the paper's Theorem, with the analytic inputs as hypotheses.
@@ -308,8 +355,6 @@ theorem final_constant_lt :
     (206248 / 1000000) / (1 - 2 * eta0) < 3 / 10 := by
   unfold eta0
   norm_num
-
-/-! ======== from Triple.lean ======== -/
 
 /-
   The tripling count, Lemma 3.1 of `PAPER.md` (§2 of `docs/24`).
@@ -512,11 +557,103 @@ theorem card_fibre_eq_one (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
     (h1 : W.primeFactors.card = 1) : (fibre z W).card = 1 := by
   rw [card_fibre_eq_primeFactors_card z W hW hrough, h1]
 
-/-! ### Axiom audit: every theorem must depend only on the three standard axioms. -/
+/-! ### Disjointness of the fibres and the deficit identity
+
+`PAPER.md` §3.3 writes the tripling count as an **identity**
+
+    |𝒜_N| = 3 N₃ − e(N),        e(N) = 3 N₃ − |𝒜_N|,
+
+with `e(N) = O(N^{4/5})` coming from the two degenerate shapes `q²r` and `q³`.
+The inequality `|𝒜_N| ≤ 3N₃` is `card_biUnion_fibre_le`. What makes the count an
+*identity* — and what makes `e(N)` a sum of local deficits rather than an unknown
+error — is that the fibres are **pairwise disjoint**: a pair `(m, n)` determines
+its product `W = mn`, hence its index `W`. So no pair is counted twice, and the
+only reason the total falls short of `3N₃` is that individual fibres are smaller
+than three. -/
+
+
+/-- **The fibres are pairwise disjoint.** A pair determines its product, hence its
+index `W`. This is the step that turns `card_biUnion_fibre_le` into an identity. -/
+theorem fibre_disjoint {z W₁ W₂ : ℕ} (h : W₁ ≠ W₂) :
+    Disjoint (fibre z W₁) (fibre z W₂) := by
+  classical
+  rw [Finset.disjoint_left]
+  intro p hp1 hp2
+  rw [mem_fibre] at hp1 hp2
+  exact h (hp1.2.1.symm.trans hp2.2.1)
+
+/-- The family `W ↦ fibre z W` is pairwise disjoint on any set of pairwise unequal
+indices. -/
+theorem fibre_pairwiseDisjoint (z : ℕ) (S : Finset ℕ) :
+    (S : Set ℕ).PairwiseDisjoint (fun W => fibre z W) := by
+  intro W _ W' _ hne
+  exact fibre_disjoint hne
+
+/-- **`|⋃| = Σ|fibre|`** on any index set: the union is a disjoint union, so it is
+an *equality*, not just the bound `card_biUnion_le`. -/
+theorem card_biUnion_fibre (z : ℕ) (S : Finset ℕ) :
+    (S.biUnion (fun W => fibre z W)).card = ∑ W ∈ S, (fibre z W).card :=
+  Finset.card_biUnion (fibre_pairwiseDisjoint z S)
+
+/-- **The deficit identity.** If every fibre has at most three elements, then
+
+    `3·|S| − |⋃_{W∈S} fibre W| = Σ_{W∈S} (3 − |fibre W|)`,
+
+i.e. `e(N)` is a sum of *local* deficits, each measuring how far the fibre over
+`W` is from the generic size `3`. The deficit is therefore caused entirely by `W`
+with a repeated large prime factor, not by collisions between different `W`. -/
+theorem deficit_eq_sum (z : ℕ) (S : Finset ℕ) (h3 : ∀ W ∈ S, (fibre z W).card ≤ 3) :
+    3 * S.card - (S.biUnion (fun W => fibre z W)).card
+      = ∑ W ∈ S, (3 - (fibre z W).card) := by
+  classical
+  have hcard : (S.biUnion (fun W => fibre z W)).card = ∑ W ∈ S, (fibre z W).card :=
+    card_biUnion_fibre z S
+  have h3c : ∑ _W ∈ S, (3 : ℕ) = 3 * S.card := by
+    rw [Finset.sum_const, smul_eq_mul, mul_comm]
+  have hsum : ∑ W ∈ S, (3 - (fibre z W).card)
+      = (∑ _W ∈ S, (3 : ℕ)) - ∑ W ∈ S, (fibre z W).card :=
+    Finset.sum_tsub_distrib S (f := fun _ => 3) (g := fun W => (fibre z W).card)
+      (fun W hW => h3 W hW)
+  rw [hcard, hsum, h3c]
+
+/-- Every local deficit is a natural number in `{0, 1, 2, 3}`. -/
+theorem deficit_mem (z : ℕ) (S : Finset ℕ) (h3 : ∀ W ∈ S, (fibre z W).card ≤ 3) :
+    ∀ W ∈ S, 3 - (fibre z W).card ∈ ({0, 1, 2, 3} : Finset ℕ) := by
+  intro W hW
+  have h := h3 W hW
+  interval_cases (fibre z W).card <;> simp
+
+/-- **`|fibre z W| = ω(W)`**, stated against Mathlib's `ArithmeticFunction.cardDistinctFactors`.
+This is `card_fibre_eq_primeFactors_card` re-expressed with the standard Ω/ω vocabulary,
+so that the §3.2 table reads `3 - |fibre| = 3 - ω(W)`, the quantity in the definition
+of `e(N)`. -/
+theorem card_fibre_eq_omega (z W : Nat) (hW : W ≠ 0) (hrough : IsRoughL z W) :
+    (fibre z W).card = ArithmeticFunction.cardDistinctFactors W := by
+  rw [ArithmeticFunction.cardDistinctFactors_eq_card_primeFactors,
+    card_fibre_eq_primeFactors_card z W hW hrough]
+
+/-- **The deficit identity in the form used by §3.3**: the hypothesis `Ω_z(W) = 3`
+(for `W ≠ 0`) supplies `|fibre z W| ≤ 3` through `card_fibre_le_three`. -/
+theorem deficit_eq_sum_of_omega3 (z : Nat) (S : Finset Nat) (hS : ∀ W ∈ S, W ≠ 0)
+    (h3 : ∀ W ∈ S, OmegaZList z W = 3) :
+    3 * S.card - (S.biUnion (fun W => fibre z W)).card
+      = ∑ W ∈ S, (3 - (fibre z W).card) :=
+  deficit_eq_sum z S (fun W hW => card_fibre_le_three z W (hS W hW) (h3 W hW))
+
+
+end GoldbachP3
+
+/-! ### Axiom audit
+
+Every theorem below was checked with `#print axioms`; none of them depends on
+anything beyond Lean/Mathlib's own foundations, in particular not on `sorryAx`.
+-/
 
 #print axioms GoldbachP3.pow_length_le_prod
 #print axioms GoldbachP3.pow_cardFactors_le_of_rough
 #print axioms GoldbachP3.cardFactors_le_four_of_rough
+#print axioms GoldbachP3.OmegaZ_eq_cardFactors_of_rough
+#print axioms GoldbachP3.OmegaZ_le_cardFactors
 #print axioms GoldbachP3.unitPairs_inj
 #print axioms GoldbachP3.unitPairs_eq_image
 #print axioms GoldbachP3.card_units_zmod
@@ -528,9 +665,15 @@ theorem card_fibre_eq_one (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
 #print axioms GoldbachP3.fibre_eq_image
 #print axioms GoldbachP3.card_fibre_eq
 #print axioms GoldbachP3.card_fibre_eq_primeFactors_card
+#print axioms GoldbachP3.card_fibre_eq_omega
 #print axioms GoldbachP3.card_fibre_eq_three
 #print axioms GoldbachP3.card_fibre_eq_two
 #print axioms GoldbachP3.card_fibre_eq_one
+#print axioms GoldbachP3.fibre_disjoint
+#print axioms GoldbachP3.card_biUnion_fibre
+#print axioms GoldbachP3.deficit_eq_sum
+#print axioms GoldbachP3.deficit_eq_sum_of_omega3
+#print axioms GoldbachP3.deficit_mem
 #print axioms GoldbachP3.density_bound
 #print axioms GoldbachP3.slack_positive
 #print axioms GoldbachP3.eta0_eq
@@ -538,5 +681,3 @@ theorem card_fibre_eq_one (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
 #print axioms GoldbachP3.p3f52_le_inflated_ceiling
 #print axioms GoldbachP3.eta0_lt_eps
 #print axioms GoldbachP3.final_constant_lt
-
-end GoldbachP3
