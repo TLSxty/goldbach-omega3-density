@@ -72,7 +72,7 @@ $z$-rough $W$ with $\Omega_z(W)=3$; $V_1$ is a sieve density and $F$ the linear
 sieve upper-bound function.
 
 $$
-\underbrace{T_N\le\tfrac13|\mathcal A_N^{*}|}_{\S3,\ \text{tripling}}
+\underbrace{T_N\le\tfrac13|\mathcal A_N^{\ast}|}_{\S3,\ \text{tripling}}
 \ \le\ \underbrace{N_3V_1F(\tfrac52)(1+o(1))}_{\S6,\ \text{linear sieve}}
 $$
 
@@ -118,7 +118,7 @@ $$
 $$
 
 $$
-\mathcal A_N^{*}=\bigl\\{(m,n)\in\mathcal A_N:\ P^-(N-mn)>z\bigr\\},
+\mathcal A_N^{\ast}=\bigl\\{(m,n)\in\mathcal A_N:\ P^-(N-mn)>z\bigr\\},
 $$
 
 where $\Omega_z(m)$ counts prime factors of $m$ exceeding $z$ **with multiplicity**.
@@ -154,22 +154,22 @@ Put
 $$
 e(N)=\sum_{\substack{W\in I_z\\\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ge0,
 \qquad
-e^{*}(N)=\sum_{\substack{W\in C_N\\\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ \le e(N).
+e^{\ast}(N)=\sum_{\substack{W\in C_N\\\\ \Omega_z(W)=3}}\bigl(3-\mu(W)\bigr)\ \le e(N).
 $$
 
 > **Lemma 3.1.** With $N_3=\\#\\{W\in I_z:\Omega_z(W)=3\\}$ and $T_N$ as in §1,
 > $$
-> |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{*}|=3T_N-e^{*}(N). \tag{3.1}
+> |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N). \tag{3.1}
 > $$
-> In particular $|\mathcal A_N|\le3N_3$ and $T_N\le\tfrac13|\mathcal A_N^{*}|$.
+> In particular $|\mathcal A_N|\le3N_3$ and $T_N\le\tfrac13|\mathcal A_N^{\ast}|$.
 
-*Proof.* The map $(m,n)\mapsto mn$ sends $\mathcal A_N^{*}$ onto
+*Proof.* The map $(m,n)\mapsto mn$ sends $\mathcal A_N^{\ast}$ onto
 $\\{W\in C_N:\Omega_z(W)=3\\}$; inside a fibre the first component $m=W/q$ is
 determined by $q$, and the admissible $q$ are precisely the distinct prime factors
 of $W$. So the fibre size is $\mu(W)$ and
 
 $$
-|\mathcal A_N^{*}|=\sum_{W\in C_N}\mu(W)=\sum_{W\in C_N}\bigl(3-(3-\mu(W))\bigr)=3T_N-e^{*}(N).
+|\mathcal A_N^{\ast}|=\sum_{W\in C_N}\mu(W)=\sum_{W\in C_N}\bigl(3-(3-\mu(W))\bigr)=3T_N-e^{\ast}(N).
 $$
 
 The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
@@ -197,10 +197,10 @@ The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 $3N_3=181{,}530$; $e(N)=3{,}714=3{,}700+2\cdot7$ (3,700 of shape $q^2r$ and 7 of
 shape $q^3$); as a set $|\mathcal A_N|=177{,}816$, so $e(N)/(3N_3)=2.05\\%$. At
 $N=10^8$: $e(N)=20{,}619$ and the ratio drops to $1.11\\%$, consistent with
-$N^{-1/5}$. Also $T_N=17{,}515$, $e^{*}(N)=1{,}074$, $|\mathcal A_N^{*}|=51{,}471$.
+$N^{-1/5}$. Also $T_N=17{,}515$, $e^{\ast}(N)=1{,}074$, $|\mathcal A_N^{\ast}|=51{,}471$.
 
 > **Why Remark 3.2 is all we need.** Theorem 1.1 only asks for an **upper** bound,
-> and by (3.1) $|\mathcal A_N^{*}|\le|\mathcal A_N|\le3N_3$. The defect pushes the
+> and by (3.1) $|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3$. The defect pushes the
 > bound *down*, never up; ignoring it produces a weaker, not a stronger, result.
 > It enters neither the sieve (whose condition depends only on $W$) nor the main
 > term (which is $N_3$, not $|\mathcal A_N|$). This is why §3.2's error was a
@@ -223,7 +223,7 @@ second condition amenable to a one-dimensional sieve:
 * the objects being sieved are the **products** $W=mn$, and the condition to be
   sieved is $W\not\equiv N \pmod p$ for $p\le z$;
 * the density of the condition is $1/(p-1)$ for every $p\nmid N$, because $m$ is
-  $z$-rough (so $p\nmid m$) and the prime factor $n$ ranges over $\mathbb F_p^{*}$;
+  $z$-rough (so $p\nmid m$) and the prime factor $n$ ranges over $\mathbb F_p^{\ast}$;
 * the multiplicity of the fibre over $W$ is a bounded ($\le3$) variable weight
   rather than a constant — harmless for upper bounds, see §6.3.
 
@@ -380,12 +380,12 @@ $$
 This is a **variable** multiplicity, not a constant one. Only two facts are used:
 
 * $a_W\le3$, hence $X=\sum_W a_W\le3N_3$;
-* the sieve bound is monotone in $X$, and $|\mathcal A_N^{*}|\le X$.
+* the sieve bound is monotone in $X$, and $|\mathcal A_N^{\ast}|\le X$.
 
 Both push in the same (safe) direction, so
 
 $$
-|\mathcal A_N^{*}|\ \le\ |\mathcal A_N|\\,V_1(z)\\,F(\tfrac52)\\,(1+o(1))\ \le\ 3N_3\\,V_1\\,F(\tfrac52)(1+o(1)). \tag{6.1}
+|\mathcal A_N^{\ast}|\ \le\ |\mathcal A_N|\\,V_1(z)\\,F(\tfrac52)\\,(1+o(1))\ \le\ 3N_3\\,V_1\\,F(\tfrac52)(1+o(1)). \tag{6.1}
 $$
 
 **No lower bound is used anywhere**, which is why the variable multiplicity costs
@@ -489,7 +489,7 @@ count, this is exactly the range covered by the convolution principle.
 > $A>0$, $K>0$, $\varepsilon>0$. There is $B=B(A,K,\varepsilon)$ such that,
 > uniformly for $D\ge1$, $M,N\ge e^{(\log X)^\varepsilon}$,
 > $Q\le X^{1/2}/(\log X)^A$, and all sequences
-> $\alpha=(\alpha_m)\in CN^{*}$, $\beta=(\beta_n)\in CN^{*}\cap SW(D,K)$ with
+> $\alpha=(\alpha_m)\in CN^{\ast}$, $\beta=(\beta_n)\in CN^{\ast}\cap SW(D,K)$ with
 > $|\alpha_m|\le\tau_K(m)$, $|\beta_n|\le\tau_K(n)$,
 > $$
 > \sum_{\substack{q\le Q\\\\(q,D)=1}}\max_{(a,q)=1}\bigl|\Delta_{\alpha,\beta}(M,N;q,a)\bigr|
@@ -665,7 +665,7 @@ Ordered by "probability of hiding a fatal error", highest first.
    upper bound survives; and that the variable multiplicity $a_W\in\\{1,2,3\\}$ is
    used only through $a_W\le3$.
 4. **§6.3, monotonicity.** "Sieve bound monotone in $X$" is used to go from
-   $X=|\mathcal A_N|$ to $3N_3$; and $|\mathcal A_N^{*}|\le X$ is used on the other
+   $X=|\mathcal A_N|$ to $3N_3$; and $|\mathcal A_N^{\ast}|\le X$ is used on the other
    side. Both are trivially true but both are used, so they should be stated.
 5. **§7.4, the block decomposition.** $s=5/2$ requires that the $n$-interval is not
    sub-divided. Sub-dividing is natural-looking and would silently cost the theorem.
