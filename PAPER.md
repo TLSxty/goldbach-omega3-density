@@ -596,8 +596,9 @@ of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^
 | $`P_3F(5/2)`$ | $`[0.206115559934,\thinspace 0.206115827491]`$ | product |
 | $`\eta_0`$ | $`e^{-5\log5+O(1)}=3.2\times10^{-4}`$ | §6.4, Lemma 6.2 |
 | $`1/(1-2\eta_0)`$ | $`1.00064040986231`$ | |
-| **$`T_N/\lvert C_N\rvert \le`$** | $`\mathbf{0.2062478261}`$ | §2 |
-| margin | $`0.30/0.2062478=1.4545608`$ | |
+| $`P_3F(5/2)/(1-2\eta_0)`$ | $`0.2062478261`$ (sharp, from the interval upper ends) | §5.3, §6.4 |
+| **$`T_N/\lvert C_N\rvert \le`$** | $`\mathbf{0.206248}`$ (the ceiling used in the proof) | §2, appendix C |
+| margin | $`0.30/0.206248=1.454559`$ (sharp value: $`0.30/0.2062478=1.4545608`$) | |
 | absolute gap | $`0.0937522`$ (31.2507%) | |
 | threshold on $`P_3`$ | $`0.30/F(5/2)=0.2105473`$ | actual $`0.1446571`$ |
 
@@ -674,8 +675,11 @@ Ordered by "probability of hiding a fatal error", highest first.
    enough to be invisible in a sanity check, large enough to be a real error.
 3. **§3, the tripling count.** $`|\mathcal A_N|\le3N_3`$ with defect $`O(N^{4/5})`$.
    The point to check is that the defect can only *decrease* the count, so the
-   upper bound survives; and that the variable multiplicity $`a_W\in\lbrace 1,2,3\rbrace`$ is
-   used only through $`a_W\le3`$.
+   upper bound survives. Precisely (and this part is machine-checked, see
+   `FORMALIZATION.md`): the fibres $`\lbrace(m,n):mn=W\rbrace`$ are pairwise disjoint,
+   so $`|\mathcal A_N|=3N_3-e(N)`$ with $`e(N)=\sum_{W}(3-\omega(W))`$, and $`\omega(W)\le3`$
+   for every $`W`$ with $`\Omega_z(W)=3`$. The weight $`a_W`$ of §6.3 is a *different*
+   object, introduced later when the tripling count is fed into the sieve.
 4. **§6.3, monotonicity.** "Sieve bound monotone in $`X`$" is used to go from
    $`X=|\mathcal A_N|`$ to $`3N_3`$; and $`|\mathcal A_N^{\ast}|\le X`$ is used on the other
    side. Both are trivially true but both are used, so they should be stated.

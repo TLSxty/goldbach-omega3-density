@@ -81,18 +81,20 @@ The last command prints exactly **thirty-five** `#print axioms` lines —
    *then* the density is below `3/10`. The hypotheses are exactly the un-formalised
    inputs of §2 below. What is gained is that the arithmetic connecting them — the
    place where a factor of 3 or a mis-multiplied `1/(1−2η₀)` would hide — is checked.
-2. **It uses `0.206248`, not `0.206116`.** That is the Fundamental-Lemma-corrected value of
-   `P₃·F(5/2)`. The corrected value including the fundamental-lemma error is
-   `0.206115827491/(1−2η₀) = 0.206247967...`; the hypothesis `ε ≤ 0.312` absorbs it via
-   `0.30 × (1 − 0.312) = 0.2064 > 0.206248`. The margin is thin (`1.52·10⁻⁴`) but the
+2. **It uses `0.206248`, not `0.206116`.** Two numbers are easy to confuse here, and the
+   paper states both. The **sharp** one comes from the upper ends of the `J₃`, `J₄`
+   intervals of §5.3: `0.206115827491/(1−2η₀) = 0.2062478261`, which the theorem's
+   `0.206248` ceiling clears by `1.7·10⁻⁷`. The one **Lean verifies** is deliberately
+   looser: `P₃_upper = 0.1446572` and `F52_upper = 1.424858` are each rounded up
+   *before* multiplying, giving `0.2061159686776`, hence `0.2062479674` — still under
+   the ceiling, but only by `3.26·10⁻⁸`. Both are correct; the Lean path is stated on
+   rounded rationals because `norm_num` has to close the goal, and that is precisely
+   why the paper's ceiling is on the *inflated* quantity rather than on `P₃F(5/2)`
+   itself. Rounding `P₃F(5/2)` up to six decimals first and dividing afterwards would
+   make the bound false (`0.206116/0.99936 = 0.206248...`, i.e. exactly at the
+   ceiling). The hypothesis `ε ≤ 0.312` then absorbs the inflation via
+   `0.30 × (1 − 0.312) = 0.2064 > 0.206248`; that margin is thin (`1.52·10⁻⁴`) but the
    implication is valid.
-   The arithmetic that produces `0.206248` is itself checked, and checked *tightly*:
-   `p3f52_inflated_le` shows `P₃_upper · F52_upper / (1 − 2η₀) ≤ 0.206248` for the
-   published `P₃_upper = 0.1446572` and `F52_upper = 1.424858`, by `norm_num` alone.
-   The exact value is `0.206247967376...`, so the **margin is only `3.26·10⁻⁸`** — which
-   means the division by `1 − 2η₀` *must* happen inside the enclosure: rounding
-   `P₃F(5/2)` up to six decimals first and dividing afterwards would make the bound
-   false. That is why the paper states its ceiling on the inflated quantity.
 
 ---
 
