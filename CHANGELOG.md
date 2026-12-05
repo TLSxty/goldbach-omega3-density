@@ -1,3 +1,38 @@
+## 2026-12-06 (round 10) — §10 was telling referees to check a wrong formula
+
+**What changed.** `PAPER.md` §10, items 1, 2 and 3.
+
+**What was wrong.** §10 is the list a referee is told to work from, so a stale
+entry there is worse than a stale entry anywhere else: it directs attention to the
+wrong inequality and certifies the wrong one as fine.
+
+1. Item 1 still said the removal of `(n,d)=1` "costs `<= 2 tau(d)`". §7.3 had
+   already been corrected to `O(tau(d) + tau(k))`, because the right-hand side of
+   the `SW` condition also drops the primes `p | dk`. The item now states the
+   correct cost and says where the `tau(k)` term comes from.
+2. Item 2 said a wrong normalisation "moves the constant by only `9e-6`" without
+   saying relative or absolute. Measured: `8.93e-6` relative in `sum J_k`,
+   `1.29e-6` absolute in `P_3`, `1.84e-6` absolute in the final bound
+   (`5e^{-gamma}` versus `5 omega(5)`). Both are now given, together with the
+   reason the error is not washed out by the `O(1/L)` convergence: it is a
+   systematic bias in the constant, not a truncation.
+3. Item 3 opened with "the defect can only *decrease* the count, so the upper
+   bound survives" and stopped there. That sentence is true of the chain
+   `|A_N^*| <= |A_N| <= 3 N_3` and the exact opposite of the naive
+   `T_N <= (1/3)|A_N^*|`, which is **false** — the whole point of the Lemma 3.1
+   correction. A referee reading item 3 in isolation would have been told the
+   dangerous direction was safe. The item now names both chains and states that
+   an earlier draft had the direction backwards.
+
+**Does the conclusion change?** No. All three are exposition; no number in the
+theorem moves. But item 3 was actively misleading about which inequality to
+audit, and that is the one kind of error a "what to check first" list must not
+contain.
+
+**Evidence.** `$TEMP/p3wrong.py` (60-digit arithmetic for the normalisation
+figures); `PAPER.md` re-read after the splice; MathJax 4.1.3 `total pieces: 3856,
+bad: 0`; malformed-delimiter scan `total malformed: 0`.
+
 ## 2026-12-06 (round 9) — a self-inflicted error, reverted: `z = 40` was wrong
 
 **What changed.** `PAPER.md` §8.2, one clause.

@@ -806,21 +806,35 @@ Ordered by "probability of hiding a fatal error", highest first.
 
 1. **§7.3, the claim $`\beta\in SW(1,K)`$.** This is the only place the proof
    touches an ineffective theorem, and it is load-bearing. In particular:
-   (a) the removal of $`(n,d)=1`$ costs $`\le2\tau(d)`$ — check the absorption into
-   $`\tau(d)^K`$; (b) the large-$`k`$ range genuinely covers $`k`$ beyond
+   (a) the coprimality bookkeeping costs $`O\bigl(\tau(d)+\tau(k)\bigr)`$, not
+   $`2\tau(d)`$ — the $`\tau(k)`$ term comes from the right side, where the
+   primes $`p\mid dk`$ are omitted; check that $`\tau(d)^K`$ absorbs the first and
+   $`N_1`$ the second; (b) the large-$`k`$ range genuinely covers $`k`$ beyond
    $`(\log N_1)^{A+2}`$ where neither Siegel–Walfisz nor the PNT is uniform.
 2. **§5.2, the normalisation.** The identity $`\sum_kJ_k=5\omega(5)`$ replaced an
    earlier, wrong $`5e^{-\gamma}`$. Check: $`J_5=0`$ because $`\mathcal D_5`$ has measure
    zero; the Buchstab factor $`\omega(u)`$ must be present because $`u\to5`$ is bounded.
-   A wrong normalisation moves the constant by only $`9\times10^{-6}`$ — small
-   enough to be invisible in a sanity check, large enough to be a real error.
+   A wrong normalisation moves the constant by only $`8.9\times10^{-6}`$ in
+   *relative* terms ($`1.3\times10^{-6}`$ absolute in $`P_3`$, $`1.8\times10^{-6}`$
+   in the final bound) — small enough to be invisible in a sanity check, large
+   enough to be a real error. It is not cancelled by the $`O(1/L)`$ convergence:
+   it is a systematic bias in the constant itself.
 3. **§3, the tripling count.** $`|\mathcal A_N|\le3N_3`$ with defect $`O(N^{4/5})`$.
-   The point to check is that the defect can only *decrease* the count, so the
-   upper bound survives. Precisely (and this part is machine-checked, see
+   The point to check is that the defect can only *decrease* the count of pairs,
+   so the upper bound on $`|\mathcal A_N|`$ survives — but see the warning at the
+   end of this item, because the *same* defect helps in one chain and hurts in the
+   other. Precisely (and this part is machine-checked, see
    `FORMALIZATION.md`): the fibres $`\lbrace(m,n):mn=W\rbrace`$ are pairwise disjoint,
    so $`|\mathcal A_N|=3N_3-e(N)`$ with $`e(N)=\sum_{W}(3-\omega(W))`$, and $`\omega(W)\le3`$
    for every $`W`$ with $`\Omega_z(W)=3`$. The weight $`a_W`$ of §6.3 is a *different*
    object, introduced later when the tripling count is fed into the sieve.
+   **The direction is not the same in both chains.** For
+   $`\lvert\mathcal A_N^{\ast}\rvert\le\lvert\mathcal A_N\rvert\le3N_3`$ the defect
+   *helps*; for the naive $`T_N\le\tfrac13\lvert\mathcal A_N^{\ast}\rvert`$ it
+   *hurts*, and that inequality is false as stated — see Lemma 3.1, which carries
+   the extra $`\tfrac13e^{\ast}(N)`$. An earlier draft asserted that the defect
+   "only makes the bound looser", which is true of one chain and the exact
+   opposite of the other.
 4. **§6.3, monotonicity.** "Sieve bound monotone in $`X`$" is used to go from
    $`X=|\mathcal A_N|`$ to $`3N_3`$; and $`|\mathcal A_N^{\ast}|\le X`$ is used on the other
    side. Both are trivially true but both are used, so they should be stated.
