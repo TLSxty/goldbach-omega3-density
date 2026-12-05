@@ -1,41 +1,134 @@
 # PROBE A
 
-P1 $$ a\#b $$
+**P1**
 
-P2 $$ \Bigl\{ x \Bigr\} $$
+$$
+\#
+$$
 
-P3 $$ a\,b $$
+**P2**
 
-P4 $$ \|x\| $$
+$$
+\Bigl\{ x \Bigr\}
+$$
 
-P5 $$ \begin{cases}a&b\\ c&d\end{cases} $$
+**P3**
 
-P6 $$ 50\% $$
+$$
+a\,b
+$$
 
-P7 $$ \lparen x \rparen $$
+**P4**
 
-P8 $$ \char35 x $$
+$$
+\|x\|
+$$
 
-P9 $$ a\thickspace b $$
+**P5**
 
-P10 $$ \lVert x \rVert $$
+$$
+\begin{cases}a&b\\ c&d\end{cases}
+$$
 
-P11 $$ a\thinspace b $$
+**P6**
 
-P12 $$ \text{\#}x $$
+$$
+50\%
+$$
 
-P13 $$ a\quad b $$
+**P7**
 
-P14 $$ \negthinspace x $$
+$$
+\lparen x \rparen
+$$
 
-P15 $$ \medspace x $$
+**P8**
 
-P16 $$ \lbrace x \rbrace $$
+$$
+\char35 x
+$$
 
-P17 $$ \Bigl\lbrace x \Bigr\rbrace $$
+**P9**
 
-P18 $$ \mathchar"0023 x $$
+$$
+a\thickspace b
+$$
 
-P19 $$ a\;b $$
+**P10**
 
-P20 $$ \square x $$
+$$
+\lVert x \rVert
+$$
+
+**P11**
+
+$$
+a\thinspace b
+$$
+
+**P12**
+
+$$
+\text{\#}x
+$$
+
+**P13**
+
+$$
+a\quad b
+$$
+
+**P14**
+
+$$
+\negthinspace x
+$$
+
+**P15**
+
+$$
+\medspace x
+$$
+
+**P16**
+
+$$
+\lbrace x \rbrace
+$$
+
+**P17**
+
+$$
+\Bigl\lbrace x \Bigr\rbrace
+$$
+
+**P18**
+
+$$
+a\;b
+$$
+
+**P19**
+
+$$
+\square x
+$$
+
+**P20**
+
+$$
+\Bigl( x\Bigr)
+$$
+
+**P21**
+
+$$
+\bigl\lparen x \bigr\rparen
+$$
+
+**P22**
+
+$$
+a\!b
+$$
+
