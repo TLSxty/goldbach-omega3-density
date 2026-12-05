@@ -154,4 +154,42 @@ theorem final_constant_lt :
     (206248 / 1000000) / (1 - 2 * eta0) < 3 / 10 := by
   unfold eta0
   norm_num
+
+/-! ### Closing the loop: appendix C actually feeds `density_bound`
+
+`density_bound` takes `P3 * F52 <= 206248/1000000` as a *hypothesis*, so on its own
+it says nothing about the published constants. Appendix C supplies the bound on the
+**inflated** quantity, `P3 F(5/2)/(1 - 2 eta0) <= 0.206248`; getting from there to
+the plain bound is the step `1 - 2 eta0 <= 1`, and it is the step that makes the
+constants in `P3_upper` / `F52_upper` the ones the theorem actually uses.
+
+The theorem below is the composition: no free numerical parameter is left. -/
+
+/-- The inflated enclosure implies the plain one, because `1 - 2 eta0 <= 1`. -/
+theorem p3f52_le_plain : P3_upper * F52_upper <= 206248 / 1000000 := by
+  have h := p3f52_le_inflated_ceiling
+  have h1 : (206248 / 1000000 : ℚ) * (1 - 2 * eta0) <= 206248 / 1000000 := by
+    unfold eta0
+    norm_num
+  linarith
+
+/-- **The published constants, end to end.** With `P3 = 0.1446572` (appendix C),
+`F(5/2) = 1.424858`, `eta0 = 1/3125` and the sieve error `eps <= 0.312`, any `N`
+whose data satisfies the four analytic inputs obeys `T_N <= 0.3 |C_N|`.
+
+The difference from `density_bound` is that `P3`, `F52` and the ceiling are no longer
+parameters: they are the numbers computed in appendix C and `P3/Main.lean`. -/
+theorem main_bound_concrete {T Am N3 V1 F C Iz eps : ℚ}
+    (hAm : Am = 3 * T)
+    (hsieve : Am <= 3 * (N3 * V1 * F))
+    (hC : C >= Iz * V1 * (1 - eps))
+    (hP3 : N3 <= P3_upper * Iz)
+    (hF : F <= F52_upper)
+    (hV1 : 0 < V1) (hIz : 0 < Iz)
+    (hF0 : 0 <= F)
+    (heps : eps <= 312 / 1000)
+    : T <= 3 / 10 * C :=
+  density_bound hAm hsieve hC hP3 hF p3f52_le_plain hV1 hIz hF0
+    (by unfold P3_upper; norm_num) heps
+
 end GoldbachP3

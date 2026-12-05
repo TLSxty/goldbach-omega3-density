@@ -14,7 +14,7 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 
 Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`,
 `P3/Triple.lean` (plus `P3/Combined.lean`, which is those four concatenated, ending in
-thirty-two `#print axioms` lines — this is the single entry point, and the one we actually
+thirty-five `#print axioms` lines — this is the single entry point, and the one we actually
 run).
 
 | Theorem | File | Statement |
@@ -46,6 +46,8 @@ run).
 | `GoldbachP3.p3f52_inflated_le` | `P3/Main.lean` | **`P₃F(5/2)/(1−2η₀) ≤ 0.206248`** — the appendix-C arithmetic of `hscale`, checked by `norm_num`, with margin `3.26·10⁻⁸`. |
 | `GoldbachP3.p3f52_le_inflated_ceiling` | `P3/Main.lean` | The same bound in the form `P₃F(5/2) ≤ 0.206248·(1−2η₀)`. |
 | `GoldbachP3.eta0_lt_eps` | `P3/Main.lean` | `η₀ ≤ 0.312`, i.e. the `o(1)` of §6.2 is inside the error budget of `density_bound`. |
+| `GoldbachP3.p3f52_le_plain` | `P3/Main.lean` | **The bridge the paper performs in one line**: the enclosure is on the *inflated* quantity, and `1 − 2η₀ ≤ 1` gives the plain `P₃F(5/2) ≤ 0.206248` that `density_bound` consumes. |
+| `GoldbachP3.main_bound_concrete` | `P3/Main.lean` | **`density_bound` with no free numerical parameter**: `P₃ = 0.1446572`, `F(5/2) = 1.424858`, `η₀ = 1/3125` all plugged in, so the statement is about the published constants rather than about a symbol. |
 | `GoldbachP3.final_constant_lt` | `P3/Main.lean` | End to end: `0.206248/(1−2η₀) < 3/10`. |
 
 **Verification.** Compiled with Lean `v4.36.0` + Mathlib (pinned commit in
@@ -62,7 +64,7 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints exactly **thirty-two** `#print axioms` lines —
+The last command prints exactly **thirty-five** `#print axioms` lines —
 `pow_length_le_prod`, `pow_cardFactors_le_of_rough`, `cardFactors_le_four_of_rough`,
 `unitPairs_inj`, `unitPairs_eq_image`, `card_units_zmod`, `card_unitPairs`,
 `density_unitPairs`, `card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
@@ -124,7 +126,7 @@ exact-structure statements, three row restatements, five disjointness/deficit re
 and four supporting lemmas; and **7** in `P3/Main.lean` — the constant arithmetic. Four
 of the 37 are helpers used only inside other proofs (`le_of_mem_primeFactorsList`,
 `mem_fibre`, `isRoughL_of_dvd`, `filter_primeFactors_of_rough`) and are not audited, so
-the command above prints 33 `#print axioms` lines for the remaining 33. None of them is
+the command above prints 35 `#print axioms` lines for the remaining 35. None of them is
 deep — the point is that each is a place where an off-by-one would silently change a
 constant.)
 

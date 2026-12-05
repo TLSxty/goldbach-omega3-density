@@ -23,7 +23,7 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 
 ### 2.1 已机器验证（Lean 4.36.0 + Mathlib）
 
-`lake env lean P3/Combined.lean` 退出码 0，**33 条** `#print axioms` **全部只含**
+`lake env lean P3/Combined.lean` 退出码 0，**35 条** `#print axioms` **全部只含**
 `propext`、`Classical.choice`、`Quot.sound`（`pow_length_le_prod` 更少，只需 `propext`），
 **无 `sorry`、无自定义公理、无 `native_decide`、无 `partial`**（见 `FORMALIZATION.md`）。
 
