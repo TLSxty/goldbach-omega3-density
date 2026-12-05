@@ -1,3 +1,41 @@
+## 2026-12-06 (round 5) — self-review: two margins were being mixed, and 8.1 quoted one route as three
+
+**What changed.** `final/27-补篇C-数值包围.md` (the margin line at the end of C.4) and
+`PAPER.md` §8.1 (the `J_3`/`J_4` rows plus a new note under the table).
+
+**What was wrong, part 1.** Appendix C ended with
+
+    余量 >= 0.30/0.206115827491 = 1.454561,   绝对差 >= 0.093886 (31.30%)
+
+but `0.30/0.206115827491 = 1.455492` and the gap at that value is `0.0938842`
+(31.2947%). The numbers `1.454561` and `0.093886` were computed from two different
+quantities: `1.454559` belongs to the **ceiling** `0.206248`, `0.0938842` belongs to
+the **sharp** upper end `0.206115827491`. Writing them on one line silently mixes
+the two. Corrected, with a note explaining which margin belongs to which constant.
+
+**What was wrong, part 2.** The `J_3`/`J_4` rows of §8.1 were labelled "§5.3, three
+routes", but they are the interval of `h20rigor3.py` alone. The other two routes
+give
+
+| script | J_3 interval |
+|---|---|
+| `h20rigor3.py` (n = 2e6) | [0.406091404617495, 0.406091862372616] |
+| `h20rigor4.py` (n = 4e6) | [0.406091518695564, 0.406091748294489] |
+| `h20rigor5_iv.py` (dps = 60) | [0.406089344716454, 0.406093922277009] |
+
+so the three are nested, not identical, and their union is the last one. A reader
+who assumes "three routes" means "all three agree" would be misled. The rows are now
+labelled with the script they come from, and a note gives the other two intervals
+and states plainly that the proof needs one valid interval and any of the three
+suffices — the least assumption-laden being `h20rigor5_iv.py`.
+
+**Does the conclusion change?** No. Every candidate interval keeps `P_3F(5/2)` below
+`0.2061171` and hence below `0.30`; the margins move in the fourth decimal only.
+
+**Evidence.** `0.30/0.206115827491 = 1.4554923...`, `0.30/0.206248 = 1.4545595...`
+(40-digit decimal arithmetic); the three intervals are printed by the scripts
+themselves in `data/`; MathJax 4.1.3 whole repository: `total pieces: 3823, bad: 0`.
+
 ## 2026-12-06 (round 4) — self-review: the sign of $\eta$ in the §2 chain
 
 **What changed.** `PAPER.md` §2 (the display before "where $P_3=\lim N_3/|I_z|$") and

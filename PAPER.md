@@ -692,8 +692,8 @@ of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^
 |---|---|---|
 | $`J_1`$ | $`1`$ | exact |
 | $`J_2`$ | $`\ln4=1.386294361119891`$ | exact |
-| $`J_3`$ | $`[0.406091404617495,\thinspace 0.406091862372616]`$ | §5.3, three routes |
-| $`J_4`$ | $`[0.014886335767236,\thinspace 0.014886357687497]`$ | §5.3, three routes |
+| $`J_3`$ | $`[0.406091404617495,\thinspace 0.406091862372616]`$ | §5.3, `h20rigor3.py` (`n=2·10^6`); see below |
+| $`J_4`$ | $`[0.014886335767236,\thinspace 0.014886357687497]`$ | §5.3, `h20rigor3.py` |
 | $`\sum_{k\le4}J_k`$ | $`5\omega(5)=2.807272341342284`$ | §5.2 |
 | $`P_3`$ | $`[0.144656919795,\thinspace 0.144657107572]`$ | $`J_3/\sum_{k\le4}J_k`$ |
 | $`F(5/2)`$ | $`\tfrac45e^\gamma=1.4248579343921584`$ | closed form |
@@ -705,6 +705,20 @@ of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^
 | margin | $`0.30/0.206248=1.454559`$ (sharp value: $`0.30/0.2062478=1.4545608`$) | |
 | absolute gap | $`0.0937522`$ (31.2507%) | |
 | threshold on $`P_3`$ | $`0.30/F(5/2)=0.2105473`$ | actual $`0.1446571`$ |
+
+> **Which of the three routes the table quotes.** The $`J_3,J_4`$ rows are the
+> interval of `h20rigor3.py` (the tightest of the three). The other two are wider
+> and also prove the bound, so quoting the tightest is legitimate — but the
+> table must not be read as the *intersection*: `h20rigor4.py` gives
+> $`[0.406091518695564,\thinspace0.406091748294489]`$ and `h20rigor5_iv.py`
+> (true interval arithmetic) gives
+> $`[0.406089344716454,\thinspace0.406093922277009]`$. All three contain
+> $`0.406091633495`$, and the union of all three is
+> $`[0.406089344716454,\thinspace0.406093922277009]`$, still far below the
+> threshold. The proof only needs *one* valid interval, and any of the three
+> will do; if a referee prefers the one with the fewest implementation
+> assumptions, that is `h20rigor5_iv.py`, and it costs nothing but a wider
+> interval.
 
 ### 8.2 What the numbers actually verify
 
