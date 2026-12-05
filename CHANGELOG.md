@@ -1,3 +1,27 @@
+## 2026-12-06 (round 9) — a self-inflicted error, reverted: `z = 40` was wrong
+
+**What changed.** `PAPER.md` §8.2, one clause.
+
+**What was wrong.** An earlier self-review pass changed "`z=39`" to "`z=40`" on the
+grounds that `z = floor(N^{1/5})` with `N = 10^8`. That floor is `39`
+(`39.8107...`), not `40`, so the edit introduced an error into a line that had been
+correct. Reverted, and the reason is now spelled out inline
+(`floor((10^8)^{1/5}) = floor(39.81) = 39`) so that the same mistake is harder to
+repeat.
+
+**Does the data change?** No. No prime lies between `39` and `40`, so `|I_z|` is
+unchanged: an independent segmented sieve gives `|I_z| = 4,957,370` for both `z=39`
+and `z=40`, matching the value in the table. The error was in the prose only.
+
+**A note on `scripts/h16v4.py`.** It computes `z = int(N ** 0.2)`, which is a
+floating-point truncation rather than a true floor. On `N = 10^8` the two agree
+(`39`); in general they can differ by one near a perfect fifth power. This is
+recorded here rather than changed, because changing it would alter the reported
+`|I_z|` for some `N` and the paper's table is quoted at `10^7` and `10^8` only.
+
+**Evidence.** Independent segmented sieve in `$TEMP/izchk.py`; `PAPER.md` re-read
+after the edit; MathJax 4.1.3 `total pieces: 3844, bad: 0`.
+
 ## 2026-12-06 (round 8) — self-review: `P_3` truncation vs normalisation agree to 1.2e-8, not 6e-21
 
 **What changed.** `PAPER.md` §5.3, the closing paragraph.
