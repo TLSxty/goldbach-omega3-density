@@ -71,7 +71,7 @@ multiplicity. Then
 ```
 
 Sharper, and rigorous: `P₃·F(5/2) ≤ 0.206115827491` and the Fundamental-Lemma
-error factor is `1/(1−2η₀) = 1.00064`, giving `≤ 0.206248`, i.e. **headroom 1.454561×**,
+error factor is `1/(1−2η₀) = 1.00064`, giving `≤ 0.206248`, i.e. **headroom 1.454560×**,
 absolute gap `≥ 0.093752` (31.2507 % of the threshold).
 
 Replacing the linear sieve by a Selberg upper-bound sieve improves the constant to

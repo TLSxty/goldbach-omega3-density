@@ -53,7 +53,7 @@ T_N=\#\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace.
 > In particular $`T_N\lt 0.30\thinspace|C_N|`$ for all sufficiently large even $`N`$.
 
 The constant is not best possible and no attempt was made to optimise it; what
-matters is the factor $`0.30/0.206248=1.454561`$ of room, which is what absorbs
+matters is the factor $`0.30/0.206248=1.454560`$ of room, which is what absorbs
 every error term in the proof.
 
 **What this is and is not.** It is a statement about the *density* of one odd part
@@ -745,7 +745,7 @@ of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^
 | $`1/(1-2\eta_0)`$ | $`1.00064040986231`$ | |
 | $`P_3F(5/2)/(1-2\eta_0)`$ | $`0.2062478261`$ (sharp, from the interval upper ends) | §5.3, §6.4 |
 | **$`T_N/\lvert C_N\rvert \le`$** | $`\mathbf{0.206248}`$ (the ceiling used in the proof) | §2, appendix C |
-| margin | $`0.30/0.206248=1.454559`$ (sharp value: $`0.30/0.2062478=1.4545608`$) | |
+| margin | $`0.30/0.206248=1.454560`$ (sharp value: $`0.30/0.2062478261=1.4545608`$) | |
 | absolute gap | $`0.0937522`$ (31.2507%) | |
 | threshold on $`P_3`$ | $`0.30/F(5/2)=0.2105473`$ | actual $`0.1446571`$ |
 
