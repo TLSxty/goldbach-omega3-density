@@ -338,7 +338,7 @@ Hence
 > The earlier derivation expanded $`\Phi(x,z)=x\prod_{p\le z}(1-1/p)(1+O(e^{-c\sqrt L}))`$
 > and dropped the Buchstab factor $`\omega(u)`$. That expansion is only valid as
 > $`u=\log x/\log z\to\infty`$; here $`u\to5`$ is bounded and $`\omega(5)=0.5614545`$,
-> so dropping it overestimates $`|I_z|`$ by $`1/0.5614=1.78`$. Because the same factor
+> so dropping it overestimates $`|I_z|`$ by $`1/\omega(5)=1.7811`$. Because the same factor
 > was simultaneously *inserted* on the $`N_k`$ side, dividing the two errors left a
 > residual of only $`8.93\times10^{-6}`$ — which is why the mistake survived several
 > rounds of numerical checks. The general identity
