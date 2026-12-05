@@ -347,11 +347,14 @@ J_4\in[0.014886335767236,\ 0.014886357687497],
 
 the intervals coming from piecewise monotonicity plus endpoint evaluation (widths
 $`4.6\times10^{-7}`$ and $`2.2\times10^{-8}`$; $`J_4`$'s integrand is unimodal with peak
-at $`s=1/10`$, so the segmentation matters). Three independent numerical routes
-(the one-dimensional reduction, a two-dimensional direct integral, and a
-three-dimensional direct integral) agree to 21 significant digits, and
-$`5\omega(5)`$ falls strictly inside the resulting interval, $`4\times10^{-8}`$ from
-its centre. Therefore
+at $`s=1/10`$, so the segmentation matters). The enclosure of
+$`\sum_{k\le4}J_k`$ has width $`4.8\times10^{-7}`$ and centre
+$`2.8072723413423128`$; the value $`5\omega(5)=2.807272341342284`$ lies strictly
+inside it, at distance $`2.9\times10^{-14}`$ from the centre — that is,
+$`6\times10^{-8}`$ of the width, not a natural place to stop if the two sides
+were merely close. Three independent numerical routes (the one-dimensional
+reduction, a two-dimensional direct integral, and a three-dimensional direct
+integral) agree to 21 significant digits. Therefore
 
 ```math
 P_3=\frac{J_3}{\sum_{k\le4}J_k}\in[0.144656919795,\ 0.144657107572].
@@ -678,7 +681,7 @@ At $`N=10^7`$, $`z=25`$:
 The bound at this $`N`$ is $`(N_3/|I_z|)F(5/2)=0.158115`$, i.e. $`1.4301`$ times the
 truth, and the ratio of bound to truth converges to $`F(5/2)=1.424858`$ — exactly as
 §2 predicts, since the sieve factor $`V_1`$ cancels between numerator and
-denominator. At $`N=10^8`$, $`z=39`$: $`|I_z|=4{,}957{,}370`$, $`N_3=618{,}183`$,
+denominator. At $`N=10^8`$, $`z=40`$: $`|I_z|=4{,}957{,}370`$, $`N_3=618{,}183`$,
 $`|C_N|=1{,}305{,}242`$, $`T_N=162{,}830`$, $`T_N/|C_N|=0.124751`$, bound ratio $`1.4243`$.
 
 The combinatorial content of §3 was checked pointwise: the number of admissible
