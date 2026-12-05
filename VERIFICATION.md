@@ -23,7 +23,7 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 
 ### 2.1 已机器验证（Lean 4.36.0 + Mathlib）
 
-`lake env lean P3/Combined.lean` 退出码 0，**24 条** `#print axioms` **全部只含**
+`lake env lean P3/Combined.lean` 退出码 0，**28 条** `#print axioms` **全部只含**
 `propext`、`Classical.choice`、`Quot.sound`（`pow_length_le_prod` 更少，只需 `propext`），
 **无 `sorry`、无自定义公理、无 `native_decide`、无 `partial`**（见 `FORMALIZATION.md`）。
 
@@ -51,6 +51,18 @@ $`\#\lbrace m\in\mathcal C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\lvert\mathcal
 | 10 | `card_fibre_eq` | 纤维大小 = 大素因子个数 |
 | 11 | `card_fibre_eq_primeFactors_card` | **$`\lvert\text{fibre}\,z\,W\rvert=\omega(W)`$** |
 | 12 | `card_fibre_eq_three` / `_two` / `_one` | §3.2 三行：$`q_1q_2q_3\to3`$、$`q^2r\to2`$、$`q^3\to1`$ |
+
+**B2 组 — 纤维的不交性与差额恒等式（`P3/Triple.lean`，本轮新增 4 条）**
+
+这一组说明 (3.1) 里的 $`e(N)`$ **不是**「不同 $`W`$ 之间撞车」造成的误差，
+而是每个 $`W`$ 自己的纤维不足 3 个元素的**局部缺陷之和**——这正是 $`e(N)=O(N^{4/5})`$ 的前提。
+
+| # | 定理 | 内容 |
+|---|---|---|
+| 12a | `fibre_disjoint` | **$`W_1\neq W_2\Rightarrow\text{fibre}\,W_1\perp\text{fibre}\,W_2`$**：一对 $`(m,n)`$ 决定其乘积 $`W`$，故只属于一个纤维 |
+| 12b | `card_biUnion_fibre` | **$`\lvert\bigcup\rvert=\sum\lvert\text{fibre}\rvert`$**：并集是不交并，`card_biUnion_le` 的不等号变等号 |
+| 12c | `deficit_eq_sum` | **差额恒等式**：若各纤维 $`\le3`$，则 $`3\lvert S\rvert-\lvert\bigcup_W\text{fibre}\,W\rvert=\sum_W(3-\lvert\text{fibre}\,W\rvert)`$ |
+| 12d | `deficit_mem` | 每个局部缺陷落在 $`\lbrace0,1,2,3\rbrace`$ |
 
 **C 组 — 模 $`p`$ 单位对密度（`P3/Density.lean`）**
 

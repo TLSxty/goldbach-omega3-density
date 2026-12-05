@@ -201,6 +201,72 @@ theorem card_fibre_eq_one (z W : ℕ) (hW : W ≠ 0) (hrough : IsRoughL z W)
     (h1 : W.primeFactors.card = 1) : (fibre z W).card = 1 := by
   rw [card_fibre_eq_primeFactors_card z W hW hrough, h1]
 
+/-! ### Disjointness of the fibres and the deficit identity
+
+`PAPER.md` §3.3 writes the tripling count as an **identity**
+
+    |𝒜_N| = 3 N₃ − e(N),        e(N) = 3 N₃ − |𝒜_N|,
+
+with `e(N) = O(N^{4/5})` coming from the two degenerate shapes `q²r` and `q³`.
+The inequality `|𝒜_N| ≤ 3N₃` is `card_biUnion_fibre_le`. What makes the count an
+*identity* — and what makes `e(N)` a sum of local deficits rather than an unknown
+error — is that the fibres are **pairwise disjoint**: a pair `(m, n)` determines
+its product `W = mn`, hence its index `W`. So no pair is counted twice, and the
+only reason the total falls short of `3N₃` is that individual fibres are smaller
+than three. -/
+
+
+/-- **The fibres are pairwise disjoint.** A pair determines its product, hence its
+index `W`. This is the step that turns `card_biUnion_fibre_le` into an identity. -/
+theorem fibre_disjoint {z W₁ W₂ : ℕ} (h : W₁ ≠ W₂) :
+    Disjoint (fibre z W₁) (fibre z W₂) := by
+  classical
+  rw [Finset.disjoint_left]
+  intro p hp1 hp2
+  rw [mem_fibre] at hp1 hp2
+  exact h (hp1.2.1.symm.trans hp2.2.1)
+
+/-- The family `W ↦ fibre z W` is pairwise disjoint on any set of pairwise unequal
+indices. -/
+theorem fibre_pairwiseDisjoint (z : ℕ) (S : Finset ℕ) :
+    (S : Set ℕ).PairwiseDisjoint (fun W => fibre z W) := by
+  intro W _ W' _ hne
+  exact fibre_disjoint hne
+
+/-- **`|⋃| = Σ|fibre|`** on any index set: the union is a disjoint union, so it is
+an *equality*, not just the bound `card_biUnion_le`. -/
+theorem card_biUnion_fibre (z : ℕ) (S : Finset ℕ) :
+    (S.biUnion (fun W => fibre z W)).card = ∑ W ∈ S, (fibre z W).card :=
+  Finset.card_biUnion (fibre_pairwiseDisjoint z S)
+
+/-- **The deficit identity.** If every fibre has at most three elements, then
+
+    `3·|S| − |⋃_{W∈S} fibre W| = Σ_{W∈S} (3 − |fibre W|)`,
+
+i.e. `e(N)` is a sum of *local* deficits, each measuring how far the fibre over
+`W` is from the generic size `3`. The deficit is therefore caused entirely by `W`
+with a repeated large prime factor, not by collisions between different `W`. -/
+theorem deficit_eq_sum (z : ℕ) (S : Finset ℕ) (h3 : ∀ W ∈ S, (fibre z W).card ≤ 3) :
+    3 * S.card - (S.biUnion (fun W => fibre z W)).card
+      = ∑ W ∈ S, (3 - (fibre z W).card) := by
+  classical
+  have hcard : (S.biUnion (fun W => fibre z W)).card = ∑ W ∈ S, (fibre z W).card :=
+    card_biUnion_fibre z S
+  have h3c : ∑ _W ∈ S, (3 : ℕ) = 3 * S.card := by
+    rw [Finset.sum_const, smul_eq_mul, mul_comm]
+  have hsum : ∑ W ∈ S, (3 - (fibre z W).card)
+      = (∑ _W ∈ S, (3 : ℕ)) - ∑ W ∈ S, (fibre z W).card :=
+    Finset.sum_tsub_distrib S (f := fun _ => 3) (g := fun W => (fibre z W).card)
+      (fun W hW => h3 W hW)
+  rw [hcard, hsum, h3c]
+
+/-- Every local deficit is a natural number in `{0, 1, 2, 3}`. -/
+theorem deficit_mem (z : ℕ) (S : Finset ℕ) (h3 : ∀ W ∈ S, (fibre z W).card ≤ 3) :
+    ∀ W ∈ S, 3 - (fibre z W).card ∈ ({0, 1, 2, 3} : Finset ℕ) := by
+  intro W hW
+  have h := h3 W hW
+  interval_cases (fibre z W).card <;> simp
+
 end GoldbachP3
 
 #print axioms GoldbachP3.card_fibre_le
@@ -212,3 +278,7 @@ end GoldbachP3
 #print axioms GoldbachP3.card_fibre_eq_three
 #print axioms GoldbachP3.card_fibre_eq_two
 #print axioms GoldbachP3.card_fibre_eq_one
+#print axioms GoldbachP3.fibre_disjoint
+#print axioms GoldbachP3.card_biUnion_fibre
+#print axioms GoldbachP3.deficit_eq_sum
+#print axioms GoldbachP3.deficit_mem

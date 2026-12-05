@@ -14,7 +14,7 @@ years of work, and one (Fouvry–Tenenbaum Lemma 4.10) does not exist in Mathlib
 
 Directory `lean/`. Files: `P3/Basic.lean`, `P3/Density.lean`, `P3/Main.lean`,
 `P3/Triple.lean` (plus `P3/Combined.lean`, which is those four concatenated, ending in
-twenty-four `#print axioms` lines — this is the single entry point, and the one we actually
+twenty-eight `#print axioms` lines — this is the single entry point, and the one we actually
 run).
 
 | Theorem | File | Statement |
@@ -32,6 +32,10 @@ run).
 | `GoldbachP3.card_fibre_eq` | `P3/Triple.lean` | The cardinality of that image. |
 | `GoldbachP3.card_fibre_eq_primeFactors_card` | `P3/Triple.lean` | **`card (fibre z W) = ω(W)`** for `z`-rough `W` — the equality behind the table of §3.2. |
 | `GoldbachP3.card_fibre_eq_three`, `_two`, `_one` | `P3/Triple.lean` | The three rows of the §3.2 table: `q₁q₂q₃` ↦ `3`, `q²r` ↦ `2`, `q³` ↦ `1`. |
+| `GoldbachP3.fibre_disjoint` | `P3/Triple.lean` | **The fibres are pairwise disjoint**: `W₁ ≠ W₂` ⟹ `Disjoint (fibre z W₁) (fibre z W₂)`. A pair determines its product `W`, hence its index. |
+| `GoldbachP3.card_biUnion_fibre` | `P3/Triple.lean` | **`\|⋃\| = Σ\|fibre\|`**: on any index set the union of the fibres is a *disjoint* union, so `card_biUnion_le` becomes an equality. |
+| `GoldbachP3.deficit_eq_sum` | `P3/Triple.lean` | **The deficit identity.** If every fibre has at most three elements then `3·\|S\| − \|⋃_{W∈S} fibre W\| = Σ_{W∈S} (3 − \|fibre W\|)`, i.e. `e(N)` of (3.1) is a sum of *local* deficits. |
+| `GoldbachP3.deficit_mem` | `P3/Triple.lean` | Each local deficit lies in `{0,1,2,3}`. |
 | `GoldbachP3.density_bound` | `P3/Main.lean` | **The arithmetic core of the main theorem.** Given `Am = 3T`, `Am ≤ 3·N₃·V₁·F`, `C ≥ Iz·V₁·(1−ε)`, `N₃ ≤ P₃·Iz`, `F ≤ F₅₂`, `P₃F₅₂ ≤ 0.206248`, `ε ≤ 0.312` ⟹ `T ≤ (3/10)·C`. |
 | `GoldbachP3.slack_positive` | `P3/Main.lean` | `0.206248 < 3/10`. |
 | `GoldbachP3.eta0_eq` | `P3/Main.lean` | `η₀ = 5⁻⁵ = 1/3125`. |
@@ -54,7 +58,7 @@ lake exe cache get          # ~2 GB of prebuilt Mathlib oleans
 lake env lean P3/Combined.lean
 ```
 
-The last command prints exactly **twenty-four** `#print axioms` lines —
+The last command prints exactly **twenty-eight** `#print axioms` lines —
 `pow_length_le_prod`, `pow_cardFactors_le_of_rough`, `cardFactors_le_four_of_rough`,
 `unitPairs_inj`, `unitPairs_eq_image`, `card_units_zmod`, `card_unitPairs`,
 `density_unitPairs`, `card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le`,
@@ -108,9 +112,10 @@ are usually waved through with "obviously":
 - `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
 
 None of the three is deep. They are formalised because each is a place where an
-off-by-one would silently change a constant in the final bound. (The count of *named theorems* is twenty-four; three of those restate the same fibre
-argument in increasingly aggregated form, six turn the fibre bound into an exact
-cardinality, four are counting bookkeeping for the density computation, and six are the
+off-by-one would silently change a constant in the final bound. (The count of *named theorems* is twenty-eight: three restate the same fibre argument
+in increasingly aggregated form, six turn the fibre bound into an exact cardinality,
+four establish that the fibres are disjoint and that the deficit is a sum of local
+ones, four are counting bookkeeping for the density computation, and six are the
 constant arithmetic of `P3/Main.lean`. None of them is deep — the point is that each is
 a place where an off-by-one would silently change a constant.)
 
