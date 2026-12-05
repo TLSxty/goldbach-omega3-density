@@ -246,12 +246,15 @@ $`N^{-1/5}`$. Also $`T_N=17{,}515`$, $`e^{\ast}(N)=1{,}074`$, $`|\mathcal A_N^{\
 > $`(1+o(1))`$ pays.
 >
 > **How big the payment actually is, numerically.** Against the *sieve main term*
-> $`N_3V_1F(\tfrac52)`$ the repair costs $`4.94\%`$ at $`N=10^7`$ and $`2.96\%`$ at
-> $`N=10^8`$ — far larger than the $`0.064\%`$ that $`(1-2\eta_0)^{-1}`$ costs, and a
-> visible reminder that $`N^{-1/5}L^2`$ is still $`16\%`$ at $`N=10^7`$. It is nonetheless
-> a genuine $`o(1)`$: the ratio is $`e(N)/(3N_3V_1F)\asymp N^{-1/5}L^2\to0`$, and the
-> theorem is asymptotic, not numerical at $`10^7`$. Nothing here is hidden inside a
-> constant — the payment is explicit and its size is stated.
+> $`N_3V_1F(\tfrac52)`$ the repair costs $`e(N)/(3N_3V_1F)=4.94\%`$ at $`N=10^7`$ and
+> $`2.96\%`$ at $`N=10^8`$ — two orders of magnitude more than the $`0.064\%`$ that
+> $`(1-2\eta_0)^{-1}`$ costs. The asymptotic size is
+> $`e/(3N_3V_1F)\asymp N^{-1/5}L^2\to0`$, which is a genuine $`o(1)`$ but a very slow
+> one: the $`N^{-1/5}`$ alone needs a 32-fold increase in $`N`$ to halve the term. The
+> theorem is asymptotic, so
+> this is harmless; but a reader who checks the bound numerically at $`10^7`$ will
+> see the $`o(1)`$ as $\approx 5\%`$ rather than as invisible, and nothing here is
+> hidden inside an unnamed constant.
 
 ---
 
