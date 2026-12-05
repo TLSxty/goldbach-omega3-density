@@ -6,9 +6,9 @@
 已发表的定理（Fouvry–Tenenbaum 引理 4.10、Siegel–Walsz、Brun–Titchmarsh、Rosser–Iwaniec
 线性筛），不假设 GRH / ELLIOTT–HALBERSTAM / Bombieri–Vinogradov / BFI / Selberg 特征值猜想。
 
-$$
+```math
 \#\lbrace m\in C_N:\Omega(N-m)=3\rbrace\ \le\ 0.206248\thinspace|C_N|\thinspace(1+o(1))\ <\ 0.30\thinspace|C_N|
-$$
+```
 
 余量 $0.30/0.206248 = 1.454561$ 倍。
 
@@ -116,17 +116,17 @@ $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$，$`N_3=\#\lbrace m\in I_z:\Omeg
 `24` §5.2 把筛法误差 $B(N)\cdot N/L^{A-1}$ 与 $|\mathcal A_N|\asymp N/L$ 相比，得相对误差 $L^{2-A}$。
 正确的分母是**筛法主项** $X\cdot V(z)\cdot F(s)$，它含 $V_1(z)\asymp\kappa_1/L$，于是
 
-$$
+```math
 \varepsilon_{\rm sieve}=\frac{B(N)L^{2-A}}{J_3\kappa_1F(s)}\ \sim\ 0.640\thinspace L^{3-A},
-$$
+```
 
 **比 `24` 多一个 $L$**。对主定理没有影响（$A=10$ 时仍是 $o(1)$），只影响 $N_0$ 的数值。
 
 第二处是体积渐近的 $16/L$（`25` §A.8，$|\theta_k|\le16/L$），算有限 $L$ 时必须计入：
 
-$$
+```math
 \text{bound}(L,A)=P_3F(s)\cdot\Bigl( 1+\frac{16}{L}\Bigr)\cdot\frac{1+\eta_0}{1-\eta_0},
-$$
+```
 
 $L=100$ 时它把 $0.206248$ 抬到 $0.239245$，$L=500$ 时抬到 $0.212846$。
 
@@ -134,9 +134,9 @@ $L=100$ 时它把 $0.206248$ 抬到 $0.239245$，$L=500$ 时抬到 $0.212846$。
 
 $F(s)=2e^\gamma/s$ 单调递减，解 $P_3F(s)\cdot(1+\eta_0)/(1-\eta_0)=0.30$：
 
-$$
+```math
 s^{\ast}=1.718716032454,\qquad \theta^{\ast}=s^{\ast}/5=0.343743206491 ,
-$$
+```
 
 即只要分布水平做到 $D=N^{s/2}$ 且 $s\ge1.71872$，主定理就成立。
 

@@ -23,32 +23,33 @@
 
 Fix a large even integer $N$ and put
 
-$$
+```math
 z=\lfloor N^{1/5}\rfloor,\qquad
 L=\log N,\qquad
 P^-(k)=\text{least prime factor of }k .
-$$
+```
 
 Let
 
-$$
+```math
 I_z=\Bigl\lbrace m\in\Bigl(\tfrac N3,\tfrac{2N}3\Bigr]:\ P^-(m)>z\Bigr\rbrace,
 \qquad
 C_N=\bigl\lbrace m\in I_z:\ P^-(N-m)>z\bigr\rbrace.
-$$
+```
 
 Both $I_z$ and $C_N$ are the sets surviving a sieve of level $z$; $C_N$ is the
 *central doubly-sifted set*. Write $\Omega(n)$ for the number of prime factors of
 $n$ counted with multiplicity, and let
 
-$$
+```math
 T_N=\#\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace.
-$$
+```
 
 > **Theorem 1.1.** As $N\to\infty$ through even integers,
-> $$
+> ```math
 > T_N\ \le\ 0.206248\thinspace|C_N|\thinspace\bigl( 1+o(1)\bigr).
-> $$
+> 
+> ```
 > In particular $T_N<0.30\thinspace|C_N|$ for all sufficiently large even $N$.
 
 The constant is not best possible and no attempt was made to optimise it; what
@@ -71,33 +72,33 @@ Notation: $\mathcal A_N$ is a set of pairs defined in §3; $N_3$ counts the
 $z$-rough $W$ with $\Omega_z(W)=3$; $V_1$ is a sieve density and $F$ the linear
 sieve upper-bound function.
 
-$$
+```math
 \underbrace{T_N\le\tfrac13|\mathcal A_N^{\ast}|}_{\S3,\ \text{tripling}}
 \ \le\ \underbrace{N_3V_1F(\tfrac52)(1+o(1))}_{\S6,\ \text{linear sieve}}
-$$
+```
 
 and on the other side
 
-$$
+```math
 \underbrace{|C_N|=|I_z|V_1(1+\eta),\quad|\eta|\le\eta_0}_{\S6.4,\ \text{fundamental lemma}}
 \qquad\text{with }\eta_0=e^{-5\log 5+O(1)}=3.2\times10^{-4}.
-$$
+```
 
 Dividing, the factor $V_1$ cancels **exactly** — the numerator and the denominator
 are sieved by the same primes with the same local densities — and
 
-$$
+```math
 \frac{T_N}{|C_N|}
 \ \le\ \frac{N_3}{|I_z|}\cdot F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}
 \ \le\ \frac{P_3\thinspace F(\tfrac52)}{1-2\eta_0}
-$$
+```
 
 where $P_3=\lim N_3/|I_z|$ is computed explicitly in §5. Numerically
 
-$$
+```math
 \frac{0.144657108\times1.424857934}{0.99936}
 =0.206247826\ldots<0.30 .
-$$
+```
 
 Everything else in this paper is either the definition of $\mathcal A_N$ (§3), the
 evaluation of $P_3$ (§5), or one of the two sieve inputs: the asymptotic for the
@@ -113,13 +114,13 @@ one-dimensional.
 
 ### 3.1 Definition
 
-$$
+```math
 \mathcal A_N=\Bigl\lbrace(m,n):\ n>z\ \text{prime},\ P^-(m)>z,\ \Omega_z(m)=2,\ mn\in\bigl(\tfrac N3,\tfrac{2N}3\bigr]\Bigr\rbrace,
-$$
+```
 
-$$
+```math
 \mathcal A_N^{\ast}=\bigl\lbrace(m,n)\in\mathcal A_N:\ P^-(N-mn)>z\bigr\rbrace,
-$$
+```
 
 where $\Omega_z(m)$ counts prime factors of $m$ exceeding $z$ **with multiplicity**.
 Since $m$ is $z$-rough, $\Omega_z(m)=\Omega(m)$; the subscript only records which
@@ -130,9 +131,9 @@ sieve we are inside.
 For $W\in I_z$ with $\Omega_z(W)=3$ write $W=q_1q_2q_3$, $z<q_1\le q_2\le q_3$,
 with multiplicity. Taking each prime factor once gives three **slots**
 
-$$
+```math
 (m,n)=\Bigl(\tfrac{W}{q_1},q_1\Bigr),\ \Bigl(\tfrac{W}{q_2},q_2\Bigr),\ \Bigl(\tfrac{W}{q_3},q_3\Bigr),
-$$
+```
 
 each satisfying $n>z$ prime, $P^-(m)>z$, $\Omega_z(m)=2$, $mn=W\in(N/3,2N/3]$.
 
@@ -151,16 +152,17 @@ each satisfying $n>z$ prime, $P^-(m)>z$, $\Omega_z(m)=2$, $mn=W\in(N/3,2N/3]$.
 
 Put
 
-$$
+```math
 e(N)=\sum_{\substack{W\in I_z\cr \Omega_z(W)=3}}\bigl( 3-\mu(W)\bigr)\ge0,
 \qquad
 e^{\ast}(N)=\sum_{\substack{W\in C_N\cr \Omega_z(W)=3}}\bigl( 3-\mu(W)\bigr)\ \le e(N).
-$$
+```
 
 > **Lemma 3.1.** With $`N_3=\#\lbrace W\in I_z:\Omega_z(W)=3\rbrace`$ and $T_N$ as in §1,
-> $$
+> ```math
 > |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N). \tag{3.1}
-> $$
+> 
+> ```
 > In particular $|\mathcal A_N|\le3N_3$ and $T_N\le\tfrac13|\mathcal A_N^{\ast}|$.
 
 *Proof.* The map $(m,n)\mapsto mn$ sends $\mathcal A_N^{\ast}$ onto
@@ -168,9 +170,9 @@ $\lbrace W\in C_N:\Omega_z(W)=3\rbrace$; inside a fibre the first component $m=W
 determined by $q$, and the admissible $q$ are precisely the distinct prime factors
 of $W$. So the fibre size is $\mu(W)$ and
 
-$$
+```math
 |\mathcal A_N^{\ast}|=\sum_{W\in C_N}\mu(W)=\sum_{W\in C_N}\bigl( 3-(3-\mu(W))\bigr)=3T_N-e^{\ast}(N).
-$$
+```
 
 The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 
@@ -184,13 +186,15 @@ The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 
 > **Remark 3.2 (size of the defect).** $\mu(W)<3$ happens only for $W=q^2r$
 > (loses 1) or $W=q^3$ (loses 2), so
-> $$
+> ```math
 > e(N)\ \le\ \#\lbrace z<q,r\ \text{prime}:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace+\#\lbrace z<q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace,
-> $$
+> 
+> ```
 > and for each $q$ there are at most $2N/(3q^2)$ choices of $r$, whence
-> $$
+> ```math
 > e(N)\ \ll\ \sum_{z<q\le(2N/3z)^{1/2}}\frac{2N}{3q^2}+O\bigl((N/z)^{1/3}\bigr)\ \ll\ \frac Nz=N^{4/5}. \tag{3.2}
-> $$
+> 
+> ```
 > Since $N_3\asymp N/L$, $e(N)/N_3=O(N^{-1/5}L)=o(1)$.
 
 **Measured.** At $N=10^7$, $z=25$: $N_3=60{,}510$; counting slots gives exactly
@@ -212,9 +216,9 @@ $N^{-1/5}$. Also $T_N=17{,}515$, $e^{\ast}(N)=1{,}074$, $|\mathcal A_N^{\ast}|=5
 
 The map $m\mapsto N-m$ is an involution of $(\tfrac N3,\tfrac{2N}3]$, so
 
-$$
+```math
 T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace=\#\lbrace m\in I_z:\ \Omega_z(m)=3,\ P^-(N-m)>z\rbrace.
-$$
+```
 
 Read the right-hand side as: *among the $z$-rough $m$ with exactly three prime
 factors, how many have a $z$-rough complement?* The role of §3 is to make the
@@ -236,18 +240,18 @@ second condition amenable to a one-dimensional sieve:
 $N_k$ counts the $z$-rough $W\in(N/3,2N/3]$ with $\Omega_z(W)=k$. Writing
 $u_i=\log q_i/L$ and letting
 
-$$
+```math
 \mathcal D_k=\Bigl\lbrace(u_1,\dots,u_{k-1}):\ u_i\ge\tfrac15,\ \textstyle\sum_{i<k}u_i\le\tfrac45\Bigr\rbrace
-$$
+```
 
 (the last factor being determined by $\sum u_i=1$), the standard orthant-lattice
 computation gives
 
-$$
+```math
 N_k=\frac{N}{3L}J_k(1+\theta_k),\qquad |\theta_k|\le\frac{16}{L},
 \qquad
 J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i<k}\frac{\mathrm du_i}{u_i\bigl( 1-\sum_{i<k}u_i\bigr)}.
-$$
+```
 
 There is no ordering constraint in $\mathcal D_k$; the $1/k!$ already accounts for
 it. (Adding a constraint $a\le b$ would compute $J_3=1/6$ and $J_4=1/24$, which
@@ -261,14 +265,15 @@ $\sum_{i<5}u_i\le4/5$ together with the four lower bounds forces *equality*, so
 $\mathcal D_5$ has measure zero and $J_5=0$; for $k\ge6$, $\mathcal D_k=\emptyset$.
 Hence
 
-$$
+```math
 \sum_{k\ge1}J_k=\sum_{k\le4}J_k=J_1+J_2+J_3+J_4 .
-$$
+```
 
 > **Correction (this was wrong in earlier drafts).** The sum is
-> $$
+> ```math
 > \sum_{k\ge1}J_k=5\thinspace\omega(5)=2.8072723413422836\ldots,
-> $$
+> 
+> ```
 > where $\omega$ is the Buchstab function, **not** $5e^{-\gamma}=2.8072974178344\ldots$.
 > The two differ by $2.5076\times10^{-5}$, which is exactly $5(\omega(\infty)-\omega(5))$
 > with $\omega(\infty)=e^{-\gamma}$.
@@ -285,14 +290,14 @@ $$
 
 ### 5.3 The values
 
-$$
+```math
 J_1=1,\qquad J_2=\ln 4=1.3862943611\ldots\ (\text{exact}),
-$$
+```
 
-$$
+```math
 J_3\in[0.406091404617495,\ 0.406091862372616],\qquad
 J_4\in[0.014886335767236,\ 0.014886357687497],
-$$
+```
 
 the intervals coming from piecewise monotonicity plus endpoint evaluation (widths
 $4.6\times10^{-7}$ and $2.2\times10^{-8}$; $J_4$'s integrand is unimodal with peak
@@ -302,9 +307,9 @@ three-dimensional direct integral) agree to 21 significant digits, and
 $5\omega(5)$ falls strictly inside the resulting interval, $4\times10^{-8}$ from
 its centre. Therefore
 
-$$
+```math
 P_3=\frac{J_3}{\sum_{k\le4}J_k}\in[0.144656919795,\ 0.144657107572].
-$$
+```
 
 The **naive truncation** $J_3/\sum_{k\le4}J_k$ and the **exact normalisation**
 $J_3/(5\omega(5))$ agree to $6\times10^{-21}$ in the sense that $5\omega(5)$ lies
@@ -320,15 +325,17 @@ $P_3$ to all quoted digits.
 > **⟦EXT⟧ Lemma 6.1 (Rosser–Iwaniec linear sieve).** Let $\mathcal A$ be a
 > sequence with non-negative weights, total weight $X$, sieve density $g(p)$,
 > $V(z)=\prod_{p\le z}(1-g(p))$, $s=\log D/\log z$. Then
-> $$
+> ```math
 > S(\mathcal A,\mathcal P(z))\le X\thinspace V(z)\thinspace F(s)\thinspace(1+o(1))\quad(1\le s\le3),
 > \qquad
 > S(\mathcal A,\mathcal P(z))\ge X\thinspace V(z)\thinspace f(s)\thinspace(1+o(1))\quad(2\le s\le4),
-> $$
+> 
+> ```
 >
-> $$
+> ```math
 > F(s)=\frac{2e^\gamma}{s},\qquad f(s)=\frac{2e^\gamma\log(s-1)}{s},\qquad F(\infty)=f(\infty)=\frac{2e^\gamma}{C_2},
-> $$
+> 
+> ```
 > the $o(1)$ being uniform in $X$ for $D$ in the stated range.
 >
 > *Source used:* the $F$ and $f$ functions are (2.8) and (2.9) of
@@ -345,11 +352,11 @@ $P_3$ to all quoted digits.
 
 Take $D=N^{1/2}$, $z=N^{1/5}$, so $s=5/2$:
 
-$$
+```math
 F(\tfrac52)=\frac{2e^\gamma}{2.5}=\frac45e^\gamma=1.4248579343921584\ldots,
 \qquad
 f(\tfrac52)=\frac{2e^\gamma\log\frac32}{2.5}=0.577730176\ldots
-$$
+```
 
 Because $\log D/\log z$ uses only the *product* $X=mn$, the sieve is
 one-dimensional: $\kappa=1$, $g(p)=1/(p-1)$, $V(z)=V_1(z)$. It is **not**
@@ -359,9 +366,10 @@ the constant would be $(2e^\gamma/s)^2$, larger by a factor $1.42$.
 > **A notational debt, paid here.** Strictly, the distribution input of §7.2 gives
 > moduli only up to $X^{1/2}/(\log X)^A$, so the sieve level is
 > $D=X^{1/2}/(\log X)^A$ rather than $X^{1/2}$, and
-> $$
+> ```math
 > s=\frac{\log D}{\log z}=\frac52-5A\thinspace\frac{\log L}{L}<\frac52 .
-> $$
+> 
+> ```
 > Since $F$ is *decreasing*, $F(s)>F(5/2)$: quoting $F(5/2)$ is legitimate only
 > because $F(s)=F(5/2)\thinspace(1+O(\log L/L))$, and that factor is absorbed into the
 > $(1+o(1))$ of (6.1) — the same $o(1)$ that absorbs the $O(L)$ dyadic blocks of
@@ -374,9 +382,9 @@ the constant would be $(2e^\gamma/s)^2$, larger by a factor $1.42$.
 The sieve is applied to the weighted sequence $`a_W=\#\lbrace(m,n)\in\mathcal A_N:mn=W\rbrace`$,
 which by §3.2 takes the values
 
-$$
+```math
 a_W=\begin{cases}3,&\mu(W)=3,\cr 2,&\mu(W)=2\ (W=q^2r),\cr 1,&\mu(W)=1\ (W=q^3),\cr 0,&W\notin I_z.\end{cases}
-$$
+```
 
 This is a **variable** multiplicity, not a constant one. Only two facts are used:
 
@@ -385,9 +393,9 @@ This is a **variable** multiplicity, not a constant one. Only two facts are used
 
 Both push in the same (safe) direction, so
 
-$$
+```math
 |\mathcal A_N^{\ast}|\ \le\ |\mathcal A_N|\thinspace V_1(z)\thinspace F(\tfrac52)\thinspace(1+o(1))\ \le\ 3N_3\thinspace V_1\thinspace F(\tfrac52)(1+o(1)). \tag{6.1}
-$$
+```
 
 **No lower bound is used anywhere**, which is why the variable multiplicity costs
 nothing. (A lower bound would require treating the $\mu=1,2$ strata separately.)
@@ -401,9 +409,10 @@ nothing. (A lower bound would require treating the $\mu=1,2$ strata separately.)
 > squarefree $d$, $g$ multiplicative with $g(p)<1$, and
 > $\sum_{d<D}|r(d)|\ll XL^{-A}$ for every $A$. Put $V(z)=\prod_{p\le z}(1-g(p))$
 > and $u=\log X/\log z$. Then for fixed $u>1$,
-> $$
+> ```math
 > S(\mathcal A,\mathcal P(z))=X\thinspace V(z)\thinspace\bigl( 1+O(e^{-u\log u+O(u)})\bigr).
-> $$
+> 
+> ```
 > *Source used:* the classical fundamental lemma; see Friedlander–Iwaniec,
 > *Opera de Cribro*, AMS Colloq. Publ. **57** (2010), Ch. 6, or Iwaniec's
 > sieve-methods notes, Theorem 2.2. The error is $u^{-u+o(u)}$-shaped, **not**
@@ -436,9 +445,9 @@ the trivial range, $u=\log|I_z|/\log z\to5$, and **this is the one place in the
 paper where the trivial bound on large moduli is worth more than a distribution
 theorem.** Consequently
 
-$$
+```math
 |C_N|=|I_z|\thinspace V_1(z)\thinspace(1+\eta),\qquad |\eta|\le\eta_0\thinspace(1+O(\log L/L)),\qquad \eta_0:=5^{-5}=3.2\times10^{-4}. \tag{6.2}
-$$
+```
 
 > **Why the $O(\log L/L)$ is written out.** $u=\log|I_z|/\log z=5(1-\log L/L+o(1))$, a
 > little *below* $5$; since $u\mapsto e^{-u\log u}$ is decreasing there,
@@ -452,10 +461,11 @@ $$
 
 > **Why an asymptotic, and not the provable lower bound.** Replacing (6.2) by the
 > *provable* lower bound $|C_N|\ge|I_z|V_1f(5/2)$ gives
-> $$
+> ```math
 > \frac{T_N}{|C_N|}\le P_3\frac{F(5/2)}{f(5/2)}
 > =0.1446571\times\frac{1.424858}{0.577730}=0.356768>0.30,
-> $$
+> 
+> ```
 > a hard failure: $f$ sits $`42\%`$ below $F$, and the whole budget is $`107\%`$. So
 > the theorem genuinely needs the asymptotics. What it buys is that numerator and
 > denominator are sieved by the same primes with the same densities, so $V_1$
@@ -477,9 +487,9 @@ same inequality.
 
 The sieve of §6 needs, for $D=N^{1/2}/(\log N)^A$,
 
-$$
+```math
 \sum_{\substack{d\mid\mathcal P(z)\cr d\le D}}\Bigl\vert\#\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\rbrace-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr\vert\ \ll\ \frac{N}{L^{A-1}} . \tag{7.1}
-$$
+```
 
 Since the modulus can be as large as $N^{1/2}$, and the summand is a *bilinear*
 count, this is exactly the range covered by the convolution principle.
@@ -492,10 +502,11 @@ count, this is exactly the range covered by the convolution principle.
 > $Q\le X^{1/2}/(\log X)^A$, and all sequences
 > $\alpha=(\alpha_m)\in CN^{\ast}$, $\beta=(\beta_n)\in CN^{\ast}\cap SW(D,K)$ with
 > $|\alpha_m|\le\tau_K(m)$, $|\beta_n|\le\tau_K(n)$,
-> $$
+> ```math
 > \sum_{\substack{q\le Q\cr(q,D)=1}}\max_{(a,q)=1}\bigl\vert\Delta_{\alpha,\beta}(M,N;q,a)\bigr\vert
 > \ \ll\ \frac{X}{(\log X)^A}, \tag{7.2}
-> $$
+> 
+> ```
 > and the same with $\Delta$ replaced by $\Delta^{u,v}$ for $1\le u<v$.
 >
 > *Source used:* Fouvry & Tenenbaum, *Trans. Amer. Math. Soc.* **375** (2022),
@@ -508,10 +519,10 @@ count, this is exactly the range covered by the convolution principle.
 Here $SW(D,K)$ is the Siegel–Walfisz condition: for every $A>0$ and uniformly in
 $N\ge1$, $d\ge1$, $k\ge1$, $(\ell D,k)=1$,
 
-$$
+```math
 \sum_{\substack{n\sim N\cr n\equiv\ell\ (k),\ (n,d)=1}}\beta_n-\frac1{\varphi(k)}\sum_{\substack{n\sim N\cr (n,dk)=1}}\beta_n
 \ \ll\ \frac{\lVert\beta\rVert_N\thinspace\tau(d)^K\sqrt N}{(\log 2N)^A}.
-$$
+```
 
 ### 7.3 $1_{\lbrace n>z\text{ prime}\rbrace}\in SW(1,K)$ ⟦HERE⟧
 
@@ -594,13 +605,13 @@ of blocks is $\mathcal B(N)\le3(2L/(5\log2)+2)$, which is $O(L)$, not $O(L^2)$.
 
 At $N=10^7$, $z=25$:
 
-$$
+```math
 |I_z|=545{,}289,\quad N_3=60{,}510,\quad |C_N|=158{,}418,\quad T_N=17{,}515,
-$$
+```
 
-$$
+```math
 \frac{T_N}{|C_N|}=0.110562,\qquad \frac{N_3}{|I_z|}=0.110969 .
-$$
+```
 
 The bound at this $N$ is $(N_3/|I_z|)F(5/2)=0.158115$, i.e. $1.4301$ times the
 truth, and the ratio of bound to truth converges to $F(5/2)=1.424858$ — exactly as

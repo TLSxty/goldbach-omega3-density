@@ -1,13 +1,13 @@
 # 主定理：中央粗糙候选中三因子补数的占比上界
 
 **结论.** 对充分大的偶数 $N$，令 $z=\lfloor N^{1/5}\rfloor$，
-$$
+```math
 C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\rbrace,
-$$
+```
 则
-$$
+```math
 \#\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.206248\thinspace|C_N|\cdot(1+o(1))\ <\ 0.30\thinspace|C_N| .
-$$
+```
 **严格常数：$\dfrac{P_3F(\frac52)}{1-2\eta_0}\le0.206248$（$P_3F(\frac52)\le0.206115827491$ 是补篇 C 的区间包围，$\eta_0=3.2\times10^{-4}$ 是基本引理的显式误差，见引理 9.1），余量 $0.30/0.206248=1.454561$ 倍，绝对差 $\ge 0.30-0.206248=0.093752$（占 $`31.2507\%`$）。**
 若改用 Selberg 上界筛（第 8 节），常数可压到 $0.163581$，余量 $1.834$ 倍。
 
@@ -19,13 +19,13 @@ $$
 | C | `PROOF_C_numeric.md` | $J_3,J_4$ 的**严格区间包围**与 $P_3F(\frac52)<0.30$ 的严格常数 |
 
 **一页纸逻辑链：**
-$$
+```math
 \underbrace{|\mathcal A_N^{\ast}|\le 3N_3}_{\text{三倍计数 }\S2}
 \ \Longrightarrow\ T_N\le\tfrac13|\mathcal A_N^{\ast}|\ \le\ \underbrace{N_3V_1F(\tfrac52)}_{\text{线性筛 }\S6}
 \ \Longrightarrow\
 \frac{T_N}{|C_N|}\le\underbrace{\frac{N_3}{|I_z|}}_{=\thinspace P_3\ (\S3)}F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}
 \ \le\ \underbrace{\frac{0.144657108\times1.424857934}{1-2\times3.2\times10^{-4}}}_{=\thinspace 0.206248}\thinspace<\thinspace 0.30 .
-$$
+```
 分母用 $\S9$ 的基本引理 $|C_N|=|I_z|V_1(1+\eta)$，$|\eta|\le\eta_0=e^{-s\log s+O(s)}\to3.2\times10^{-4}$——**筛因子 $V_1$ 在分子分母精确抵消**，这是全篇的技术核心；**只剩下 FL 的残余误差 $\eta$，它乘上因子 $(1+\eta)/(1-\eta)\le1/(1-2\eta_0)=1.00064$**。注意这里**不能用下界筛**：$|C_N|\ge|I_z|V_1f(5/2)$ 会给出 $0.3568>0.30$（见引理 9.1 后的说明）。
 
 ---
@@ -50,9 +50,9 @@ $$
 ## 1. 对合
 
 $m\mapsto N-m$ 把 $(N/3,2N/3]$ 映到自身，并交换"$m$ 粗糙"与"$N-m$ 粗糙"。故
-$$
+```math
 T_N=\#\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\rbrace. \tag{1.1}
-$$
+```
 以下一律以 $W$ 记 $I_z$ 中 $\Omega_z=3$ 的元素。
 
 ---
@@ -60,9 +60,9 @@ $$
 ## 2. 三倍计数（关键的一步，替换旧稿的 $c(W)\in\lbrace 1,2\rbrace$ 分析）
 
 对 $W\in I_z$，$\Omega_z(W)=3$ 意味着 $W=q_1q_2q_3$（$z<q_1\le q_2\le q_3$，计重数）。**取每个素因子各一次（按重数）**，共得 3 个**槽位**
-$$
+```math
 (m,n)=\Bigl(\frac{W}{q_1},q_1\Bigr),\ \Bigl(\frac{W}{q_2},q_2\Bigr),\ \Bigl(\frac{W}{q_3},q_3\Bigr).
-$$
+```
 每个槽位都满足：$n>z$ 素数，$P^-(m)>z$，$\Omega_z(m)=2$，$mn=W\in(N/3,2N/3]$。
 
 > **但「3 个槽位」不是「3 个不同的数对」。** 当 $W$ 有重复素因子时槽位会重合：
@@ -76,47 +76,47 @@ $$
 > 所以 $\mathcal A_N$ 作为**集合**并不恰含 $3N_3$ 个元素；只能说 $|\mathcal A_N|\le 3N_3$。下面的引理按这个正确形式陈述。
 
 记
-$$
+```math
 e(N):=\sum_{W\in I_z,\ \Omega_z(W)=3}\bigl( 3-\mu(W)\bigr)\ \ge 0,\qquad
 e^{\ast}(N):=\sum_{W\in C_N,\ \Omega_z(W)=3}\bigl( 3-\mu(W)\bigr)\ \le e(N).
-$$
+```
 
 **引理 2.1（三倍计数，带重数缺陷项）.** 记
-$$
+```math
 \mathcal A_N=\lbrace(m,n):\ n>z\ \text{素数},\ P^-(m)>z,\ \Omega_z(m)=2,\ mn\in(\tfrac N3,\tfrac{2N}3]\rbrace, \tag{2.1}
-$$
+```
 
-$$
+```math
 \mathcal A_N^{\ast}=\lbrace(m,n)\in\mathcal A_N:\ P^-(N-mn)>z\rbrace.
-$$
+```
 则
-$$
+```math
 |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N). \tag{2.2}
-$$
+```
 特别地 $|\mathcal A_N|\le3N_3$，且
-$$
+```math
 T_N\ \le\ \tfrac13|\mathcal A_N^{\ast}|+\tfrac13 e(N). \tag{2.3}
-$$
+```
 
 *证明.* 映射 $(m,n)\mapsto mn$ 把 $\mathcal A_N^{\ast}$ 满射到 $\lbrace W\in C_N:\Omega_z(W)=3\rbrace$；纤维里不同的第一分量 $m=W/q$ 与 $W$ 的**不同**素因子 $q$ 一一对应，故纤维大小恰为 $\mu(W)$。于是
-$$
+```math
 |\mathcal A_N^{\ast}|=\sum_{W\in C_N}\mu(W)=\sum_{W\in C_N}\bigl( 3-(3-\mu(W))\bigr)=3T_N-e^{\ast}(N).
-$$
+```
 第一式同法（把 $C_N$ 换成 $I_z$）。由 $\mu(W)\ge1$ 得 $3-\mu(W)\le2$，但只需 $e^{\ast},e\ge0$ 就有 (2.3)。$\square$
 
 **缺陷项的量级（必须写出，但确实无关紧要）.** $\mu(W)<3$ 只可能由 $W=q^2r$（$q\neq r$，缺 1）或 $W=q^3$（缺 2）造成，故
-$$
+```math
 e(N)\ \le\ \#\lbrace(q,r):\ z<q,r\ \text{素},\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace\ +\ \#\lbrace q:\ z<q\ \text{素},\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace,
-$$
+```
 而对每个 $q$，可取的 $r$ 至多 $2N/(3q^2)$ 个，故第一个和 $\le\sum_{z<q\le(2N/3z)^{1/2}}2N/(3q^2)\ll N/z=N^{4/5}$，第二个 $\le (N/z)^{1/3}=N^{4/15}$。所以
-$$
+```math
 e(N)=O(N^{4/5}). \tag{2.4}
-$$
+```
 
 由于 $N_3\asymp N/L$，有 $e(N)/N_3=O(N^{-1/5}L)=o(1)$。**实测**（`h16v4.py` / 独立复核脚本）：
-$$
+```math
 N=10^7:\quad N_3=60{,}510,\quad |\mathcal A_N|=177{,}816,\quad e(N)=3{,}714=3{,}700\cdot1+7\cdot2
-$$
+```
 （$3{,}700$ 个 $W=q^2r$、$7$ 个 $W=q^3$），于是 $3N_3-|\mathcal A_N|=181{,}530-177{,}816=3{,}714$ ✓，$`e/(3N_3)=2.05\%`$；$N=10^8$ 时该比值降到 $`1.11\%`$，与 (2.4) 的 $N^{-1/5}$ 一致。
 
 **为什么这不影响主定理.** 第 7 节只需要 $|\mathcal A_N^{\ast}|\le 3N_3V_1F(\tfrac52)$，而由 (2.2) 与 $\mu\ge1$ 有 $|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3$，再乘筛法因子即得。缺陷项只以 $O(N^{-1/5})$ 的相对量进入 $T_N$ 的上界（方向**朝小**），被第 7 节的 $(1+o(1))$ 吸收。它**不会**让界变松。
@@ -128,33 +128,34 @@ $$
 ## 3. 主项
 
 **引理 3.1（体积渐近，显式版）.** 记 $u_i=\log q_i/L$，$\mathcal D_k=\lbrace u_i\ge1/5,\ \sum_{i<k}u_i\le4/5\rbrace$。则
-$$
+```math
 N_k=\frac{N}{3L}\thinspace J_k\thinspace(1+\theta_k),\qquad |\theta_k|\le\frac{16}{L},\qquad
 J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i<k}\frac{du_i}{u_i\thinspace(1-\sum_{i<k}u_i)} .
-$$
+```
 常数 $16$ 与 $N_0$ 的取法见**补篇 A §A.8（定理 A.10）**；实测反解的 $c_k=\theta_kL$ 在 $k\le4$、$N=10^7,10^8$ 上最大为 $9.14$，余量充足。
 数值（**区间为严格包围，见补篇 C**）：
-$$
+```math
 J_1=1,\quad J_2=\ln4=1.386294361120\quad(\text{精确}),
-$$
+```
 
-$$
+```math
 J_3\in[0.406091404617,\ 0.406091862373],\qquad
 J_4\in[0.014886335767,\ 0.014886357687],
-$$
+```
 
-$$
+```math
 \textstyle\sum_{k\le4}J_k\in[2.807272101505,\ 2.807272581180].
-$$
+```
 
 > **关于这个截断和，必须说清楚三件事**（旧版本在这里写错了一条，见 (ii) 的更正）。
 >
 > **(i) 它比 $5e^{-\gamma}$ 小 $2.5076\times10^{-5}$，但这个差额不是"截断误差"，而是 $J_5=0$ 的后果。**
 > 上面的区间**已经就是全和**：$\mathcal D_k$ 要求 $u_i\ge1/5$，当 $k=5$ 时 $\sum_{i<5}u_i\le4/5$ 与四条 $u_i\ge1/5$
 > 合起来迫使全部取等号，故 $\mathcal D_5$ 是零测集、$J_5=0$；$k\ge6$ 是空集。于是
-> $$
+> ```math
 > \sum_{k\ge1}J_k=J_1+J_2+J_3+J_4=\sum_{k\le4}J_k=5\thinspace\omega(5)=2.8072723413422836\ldots
-> $$
+> 
+> ```
 > （$\omega$ 为 Buchstab 函数，$\omega(5)=0.5614544683\ldots$）。而 $5e^{-\gamma}=5\omega(\infty)$ 是**另一个**极限。
 > **这件事与 `P3/Basic.lean` 的 `cardFactors_le_four_of_rough`（$z$-粗糙且 $z\ge N^{1/5}$ 的数至多 4 个素因子）
 > 是同一个事实的两个版本。** 完整证明见补篇 A §A.5（引理 A.8，修正版）。
@@ -169,15 +170,15 @@ $$
 
 于是，对本问题**真正需要的量**是 $N_3/|I_z|$ 的极限。由 $N_k=\frac{N}{3L}J_k(1+\theta_k)$ 与
 $|I_z|=\frac{N}{3L}\cdot5\omega(5)\thinspace(1+O(L^{-1}))$（补篇 A 式 (A.11)）得
-$$
+```math
 \frac{N_3}{|I_z|}\mspace{5mu} \longrightarrow\mspace{5mu} \frac{J_3}{5\thinspace\omega(5)}\mspace{5mu} =\mspace{5mu}  0.1446570137\ldots,\qquad\text{当 }L\to\infty .
-$$
+```
 于是定义
-$$
+```math
 P_k:=\frac{J_k}{\sum_{j\ge1}J_j}=\frac{J_k}{5\thinspace\omega(5)}:\qquad
 P_1=0.3562177,\quad P_2=0.4938225,\quad
 P_3\in[0.144656920,\ 0.144657108],\quad P_4=0.0053028 . \tag{3.1}
-$$
+```
 
 > **与旧版的差别，一句话交代。** 旧版 (3.1) 写的是 $P_3\in[0.144655640,\ 0.144655803]$，分母用了 $5e^{-\gamma}$。
 > 修正后 $P_3$ 与 $P_3F(5/2)$ 相对上移 $8.93\times10^{-6}$：$P_3F(\frac52)\le0.206115827$（旧版 $0.206113969$，绝对差 $1.858\times10^{-6}$）。
@@ -205,10 +206,10 @@ $$
 ## 4. 局部密度
 
 **引理 4.1.** 设 $d\mid\mathcal P(z)$ 平方自由、$(d,N)=1$。则
-$$
+```math
 \#\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace
 =\frac{|\mathcal A_N|}{\varphi(d)}\thinspace(1+o(1))\qquad(d\le N^{1/2}). \tag{4.1}
-$$
+```
 
 *证明.* 只需对 $d=p\le z$（$p\nmid N$）验证，再用 CRT 乘性延拓。
 
@@ -221,9 +222,9 @@ $p\le z$，而 $m$ 是 $z$-粗糙的、$n>z$ 是素数，故 $p\nmid m$、$p\nmi
 ## 5. 分布水平 $\theta=1/2$
 
 **引理 5.1（Fouvry–Tenenbaum 卷积原理 = Lemma 4.10）.** 设 $A,K>0$，$\alpha\in\mathcal{CN}^{\ast}$、$\beta\in\mathcal{CN}^{\ast}\cap SW(D,K)$，$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$。则
-$$
+```math
 \sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl\vert\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr\vert\ll \frac{X}{(\log X)^A},\qquad X:=MN_1,
-$$
+```
 其中 $\Delta_{\alpha,\beta}=\sum_{m\sim M,n\sim N_1,\thinspace mn\equiv a(q)}\alpha_m\beta_n-\frac1{\varphi(q)}\sum_{m\sim M,n\sim N_1,\thinspace(mn,q)=1}\alpha_m\beta_n$。
 
 （出处：Fouvry–Tenenbaum, *Trans. Amer. Math. Soc.* **375** (2022), no. 1, 245–299, Lemma 4.10，DOI [10.1090/tran/8442](https://doi.org/10.1090/tran/8442)。**已正式发表**；引理编号与 arXiv v4 一致。**注意 Lemma 4.10 条文中没有 $x^{2/7}$ 限制**——$x^{2/7}$ 只出现在 Lemma 4.7/4.8/4.9，那三条额外要求筛条件 (4.9) $P^-(n)>e^{(\log_2 n)^2}$，本文不用。）
@@ -235,25 +236,25 @@ $$
 ### 5.2 二进分解的显式核算
 
 现在把 §5.1 用到 $\mathcal A_N$ 上。$\mathcal A_N$ 中 $m=q_1q_2>z^2$、$n=q_3$，且 $mn\in(N/3,2N/3]$。故
-$$
+```math
 z^2<m\le \frac{2N}{3z},
-$$
+```
 把它按 $[M,2M)$ 二分。$M$ 的块数为
-$$
+```math
 \#\lbrace M=2^j:\ [M,2M)\cap(z^2,\tfrac{2N}{3z})\neq\varnothing\rbrace
 \ \le\ \log_2\frac{2N}{3z^3}+2=\frac{2L}{5\log 2}+2 .
-$$
+```
 
 固定 $M$，$m\in[M,2M)$ 且 $mn\in(N/3,2N/3]$ 给出
-$$
+```math
 n\in\Bigl(\frac{N}{6M},\ \frac{2N}{3M}\Bigr]\cap(z,\infty),
-$$
+```
 这是一个**比值恰为 $4$** 的区间，故被至多 $3$ 个二进块 $[N_1,2N_1)$ 覆盖（被 $z$ 截断时更少）。
 
 **引理 5.3（块数）.** 覆盖 $\mathcal A_N$ 所需的二进块 $(M,N_1)$ 个数
-$$
+```math
 \mathcal B(N)\ \le\ 3\Bigl(\frac{2L}{5\log 2}+2\Bigr).
-$$
+```
 
 **数值核算**（`h17dyadic.py` 实测，逐块枚举）：
 
@@ -268,25 +269,25 @@ $$
 块数确实是 $O(L)$（实测 $\approx 1.68L$），**不是 $O(L^2)$**。
 
 **关键观察：$X\asymp N$ 而非 $N^2$.** 每块内 $X:=MN_1$，而 $mn\in(N/3,2N/3]$、$M\le m<2M$、$N_1\le n<2N_1$ 给出
-$$
+```math
 \frac{N}{12}<MN_1<\frac{2N}{3},
-$$
+```
 即 $X\asymp N$（数值表的 $X/N$ 上界 $1.34$–$1.68$ 略高于 $2/3$ 是因为末尾块只有部分与 $mn\le 2N/3$ 相交，不影响 $\asymp$）。
 
 **误差预算.** 每块由引理 5.1 得 $\ll X/(\log X)^A\ll N/L^A$（注意 Lemma 4.10 的求和 $\sum_{q\le Q}$ **已经在界内部**，不是逐 $q$ 各给一次）。故
-$$
+```math
 \sum_{d\le D}|\Delta_d|\ \ll\ \mathcal B(N)\cdot\frac{N}{L^A}\ \ll\ \frac{N}{L^{A-1}} .
-$$
+```
 主项 $|\mathcal A_N|\asymp N/L$。取 $A=10$ 得
-$$
+```math
 \frac{\sum_{d\le D}|\Delta_d|}{|\mathcal A_N|}\ \ll\ L^{2-A}=L^{-8},
-$$
+```
 远小于 $1$。数值（`h17dyadic.py`）：$N=10^7$ 时 $A=6$ 已给 $4.0\times10^{-4}$，$A=8$ 给 $1.5\times10^{-6}$，$A=10$ 给 $5.9\times10^{-9}$。
 
 **引理 5.2.** 取 $D=N^{1/2}/(\log N)^A$，则
-$$
+```math
 \sum_{d\mid\mathcal P(z),\thinspace d\le D}\Bigl\vert\#\lbrace(m,n)\in\mathcal A_N:mn\equiv N\ (d)\rbrace-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr\vert=o(N/L). \tag{5.1}
-$$
+```
 
 *证明.* 先按 §5.2 做二进分解，得到 $\mathcal B(N)=O(L)$ 个块，每块上 $m\sim M$、$n\sim N_1$、$X=MN_1\asymp N$。对每块取 $\alpha_m=1_{\lbrace P^-(m)>z,\ \Omega_z(m)=2\rbrace}$、$\beta_n=1_{\lbrace n>z\ \text{素}\rbrace}$，则 $\Delta_{\alpha,\beta}(M,N_1;q,a)$ 把 $mn\equiv a\ (q)$ 的计数与主项之差精确写出，且 $\alpha,\beta$ 满足引理 5.1 的全部假设（$|\alpha_m|\le\tau_2(m)$、$|\beta_n|\le\tau_1(n)$）。对 $q=d$ 用引理 5.1 并求和得 $\mathcal B(N)\cdot N/L^A\ll N/L^{A-1}$。又 $\frac{|\mathcal A_N|}{\varphi(d)}$ 与 $\Delta$ 的定义相容（$\mathcal A_N$ 中各 $(m,n)$ 均满足 $(mn,d)=1$，因 $p\mid d\Rightarrow p\le z$ 而 $mn$ 是 $z$-粗糙的）。取 $A\ge10$ 即得 $o(N/L)$。$\square$
 
@@ -295,48 +296,48 @@ $$
 ### 5.4 $\beta\in SW(1,K)$ 的逐项核验
 
 引理 5.1 要求 $\beta\in SW(D,K)$。取 $D=1$，即需对**一切** $d,k\ge1$、$(\ell,k)=1$、
-$$
+```math
 \Bigl\vert\sum_{\substack{n\sim N_1\cr (n,d)=1\cr n\equiv\ell\ (k)}}\negthinspace\negthinspace\beta_n-\frac1{\varphi(k)}\negthinspace\negthinspace\sum_{\substack{n\sim N_1\cr (n,dk)=1}}\negthinspace\negthinspace\beta_n\Bigr\vert\ \ll\ \lVert\beta\rVert_{N_1}\thinspace\tau(d)^K\frac{\sqrt{N_1}}{(\log 2N_1)^A} \tag{5.2}
-$$
+```
 一致成立，其中 $\beta_n=1_{\lbrace n>z,\ n\ \text{素}\rbrace}$。此时 $`\lVert\beta\rVert_{N_1}^2=\#\lbrace n\sim N_1:n\ \text{素}\rbrace\asymp N_1/L`$，故 (5.2) 的右端 $\asymp N_1\tau(d)^K/L^{A+1/2}$。
 
 第一步：去掉 $(n,d)=1$ 约束。**因 $n$ 是素数**，$(n,d)>1\iff n\mid d$，这样的 $n$ 至多 $\omega(d)\le\tau(d)$ 个。故
-$$
+```math
 \text{LHS}_{(5.2)}\ \le\ \Bigl\vert\sum_{\substack{n\sim N_1\cr n\equiv\ell\thinspace(k)}}\negthinspace\negthinspace\beta_n-\frac1{\varphi(k)}\negthinspace\negthinspace\sum_{\substack{n\sim N_1\cr (n,k)=1}}\negthinspace\negthinspace\beta_n\Bigr\vert+2\tau(d).
-$$
+```
 第二项 $2\tau(d)\le 2\tau(d)^K$。**吸收它的条件必须写出来**，因为这里是全节唯一用到 $K$ 的地方：需要
-$$
+```math
 2\tau(d)\ \le\ \tfrac12\thinspace\lVert\beta\rVert_{N_1}\tau(d)^K\frac{\sqrt{N_1}}{L^{A}}\ \asymp\ \tau(d)^K\frac{N_1}{L^{A+1/2}}
 \iff
 \frac{2}{\tau(d)^{K-1}}\ \le\ \tfrac12\thinspace\frac{N_1}{L^{A+1/2}} .
-$$
+```
 取 $K\ge2$ 时左端 $\le2$，而右端 $\asymp N_1/L^{A+1/2}$；由 $p\le4/5$ 有 $N_1\ge N^{1/5}$，故右端对充分大的 $N$ 远大于 $2$，**对一切 $d$ 一致成立**（不需要 $d$ 有界，也不需要 $\tau(d)$ 有界）。于是只需证无 $d$ 的版本
-$$
+```math
 \max_{(\ell,k)=1}\Bigl\vert\pi(N_1;k,\ell)-\frac{\pi(N_1;(k))}{\varphi(k)}\Bigr\vert\ \ll\ \frac{N_1}{L^{A+1/2}}\thinspace\tau(d)^K . \tag{5.3}
-$$
+```
 
 > **关于 $\tau(d)^K$ 在两端都出现这件事。** 它不是笔误，也不是可去掉的装饰：$SW(D,K)$ 的定义（FT 定义 1.4）右端确实带 $\tau(d)^K$，而 $d$ 只经由第一步进入证明。去掉 $(n,d)=1$ 之后剩下的量**与 $d$ 无关**，所以 (5.3) 右端再挂一个 $\tau(d)^K$ 只是把它放得更松——**放了不要紧，因为我们要的是"对一切 $d$ 一致成立"，放宽右端只会让条件更容易满足**。真正需要核对的是上一步的吸收不等式，那一条要求 $N_1/L^{A+1/2}\gg1$，已验。
 
 **第二步：分两个 $k$ 区间。**
 
 *小 $k$：$k\le(\log N_1)^{A+2}$.* 经典 Siegel–Walfisz 定理（PNT-AP 的显式一致形式）给出对任意 $C>0$
-$$
+```math
 \pi(N_1;k,\ell)=\frac{\operatorname{li}N_1}{\varphi(k)}+O\bigl( N_1e^{-c\sqrt{\log N_1}}\bigr),
-$$
+```
 一致于 $k\le(\log N_1)^C$（其中 $c=c(C)>0$ 只依赖 $C$）。取 $C=A+2$，因指数衰减快于任何幂次，故 (5.3) 成立。
 
 > **这一支的代价，必须与主定理的其余部分分开记账。** 经典 Siegel–Walfisz 定理的隐含常数 $c$ **不可计算**（经 Siegel 零点定理），这正是 `docs/31` §2 记为 (S1)、并在那里改用 Vinogradov–Korobov 显式零自由区重做的**唯一**一处。换句话说：**本节的证明在"结论对不对"的意义上是完整的，但在"常数能不能算出来"的意义上不是。** 主定理（§7）的**无条件**形态只用到本节的结论本身，不受此影响；受影响的是 $N_0$（见 `docs/29`、`docs/31`）。
 
 *大 $k$：$k>(\log N_1)^{A+2}$.* 用 Brun–Titchmarsh 定理：对 $k<N_1$、$(\ell,k)=1$，
-$$
+```math
 \pi(N_1;k,\ell)\ \le\ \frac{2N_1}{\varphi(k)\log(N_1/k)} .
-$$
+```
 又标准下界 $\varphi(k)\ \gg\ \frac{k}{\log\log k}$（$k\ge3$）。于是
-$$
+```math
 \Bigl\vert\pi(N_1;k,\ell)-\frac{\pi(N_1;(k))}{\varphi(k)}\Bigr\vert
 \ \le\ \frac{2N_1}{\varphi(k)\log(N_1/k)}+\frac{N_1}{\varphi(k)\log N_1}
 \ \ll\ \frac{N_1\log\log N_1}{k}\Bigl(\frac1{\log(N_1/k)}+\frac1{\log N_1}\Bigr).
-$$
+```
 分两种情形：
 
 - $(\log N_1)^{A+2}<k\le N_1/2$：则 $\log(N_1/k)\ge\log2$，故上式 $\ll N_1\log\log N_1/k< N_1\log\log N_1/(\log N_1)^{A+2}\ll N_1/L^{A+1/2}$ ✓
@@ -346,9 +347,10 @@ $$
 **结论.** 两种情形都给出 (5.3)，故 $\beta\in SW(1,K)$（取 $K=2$ 即可）。
 
 > **"不依赖 GRH"这句话的准确范围。** 本节确实不用 GRH——(5.3) 的两支分别由经典 SW 与 Brun–Titchmarsh 给出，两者都是无条件定理。但**"无条件"不等于"有效"**：小 $k$ 那一支的常数不可计算。三者的关系是
-> $$
+> ```math
 > \text{不用 GRH}\ \wedge\ \text{常数不可算}\ \Longrightarrow\ \text{定理成立，}N_0\text{ 未知}.
-> $$
+> 
+> ```
 > 想要 $N_0$，就得把这一支换成有效的零自由区（`docs/31` §2 已做，代价是 $N_0$ 极大）。**本节不承担 $N_0$ 的任务，也不应被读成承担了它。**
 
 > **为什么这一步不能省.** 经典 SW 定理的一致性范围只到 $k\le(\log N_1)^C$；而 $SW(D,K)$ 的定义要求对**一切** $k\ge1$ 成立。大 $k$ 情形必须靠 Brun–Titchmarsh 加上 $\varphi(k)\gg k/\log\log k$ 补足，两者缺一不可。
@@ -362,17 +364,17 @@ $$
 这一点必须单独说明，否则 $F(\frac52)=2e^\gamma/\frac52$ 这个常数就用错了。
 
 $(m,n)$ 看似是二维对象，但筛条件只作用在**乘积** $W=mn$ 上：$\mathcal A_N$ 中 $mn$ 恰好跑遍
-$$
+```math
 \lbrace W\in(\tfrac N3,\tfrac{2N}3]:\ \Omega_z(W)=3\rbrace,
-$$
+```
 且每个 $W$ 恰出现 $3$ 次（引理 2.1）。故筛问题等价于**对一个整数集合**（带常数重数 3）筛小素数，是**一维筛**。
 
 再核局部密度：$p\le z$ 时 $m,n$ 都是 $z$-粗糙的，故 $p\nmid mn$ 恒成立；
 在 $(\mathbb F_p^{\ast})^2$ 上方程 $mn\equiv N$ 的解数为 $p-1$（每个 $m\not\equiv0$ 唯一确定 $n$），占 $(p-1)^2$ 的 $1/(p-1)$。
 故
-$$
+```math
 g(p)=\frac1{p-1}\ \ (p\le z,\ p\nmid N),\qquad\sum_{p\le z}g(p)\sim\log\log z\to\infty
-$$
+```
 即**维数 $\kappa=1$**（若真是二维则 $g(p)=1-(1-1/p)^2\approx2/p$，$\kappa=2$，常数会是 $(2e^\gamma/s)^2$ 而非 $2e^\gamma/s$）。
 
 **核对**：由引理 4.1，$\mathcal A_N$ 的元素在模 $d\mid\mathcal P(z)$ 的各既约类中的期望数是 $|\mathcal A_N|/\varphi(d)=\prod_{p\mid d}\frac1{p-1}\cdot|\mathcal A_N|$，与 $\varphi(d)=\prod(p-1)$ 相容——正是 $\kappa=1$、$g(p)=1/(p-1)$ 的特征。
@@ -384,40 +386,40 @@ $$
 **先把多重性理清.** 第 2 节的 $\mathcal A_N$ 是**配对集**，其基数满足 $|\mathcal A_N|=3N_3-e(N)$、$|\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N)$（引理 2.1），**特别地** $|\mathcal A_N^{\ast}|\le|\mathcal A_N|\le3N_3$。
 
 筛法作用在**配对**上，筛条件只有一个：$p\mid W-N$。对 $p\le z$，$W$ 是 $z$-粗糙的故 $p\nmid W$，于是 $W\equiv N\pmod p$ 当且仅当 $N\not\equiv0$；把 $(m,n)$ 中唯一可变的那个素数因子记作 $q$（$q=n$），它在 $\mathbb F_p^{\ast}$ 中的分布给出密度 $\frac1{p-1}$（第 4 节引理 4.1）。故
-$$
+```math
 X=|\mathcal A_N|\le3N_3,\qquad g(p)=\frac1{p-1}\ (p\le z,\ p\nmid N),\qquad g(p)=0\ (p\mid N),\qquad V(z)=V_1(z).
-$$
+```
 用 $X\le3N_3$（而不是 $X=3N_3$）从两个方向都是安全的：筛界对 $X$ 单调递增，而 $|\mathcal A_N^{\ast}|\le X$，故
-$$
+```math
 |\mathcal A_N^{\ast}|\ \le\ |\mathcal A_N|\thinspace V_1F(\tfrac52)(1+o(1))\ \le\ 3N_3\thinspace V_1F(\tfrac52)(1+o(1)).
-$$
+```
 **不需要** $|\mathcal A_N|$ 精确等于 $3N_3$；重数缺陷 $e(N)=O(N^{4/5})$ 只让左边的界更紧，不参与任何估计。
 
 **引理 6.1（Rosser–Iwaniec，线性筛的上、下界函数）.** 设 $\mathcal A$ 为带非负权的整数序列，权总和 $X$，筛 $P(z)$ 的局部密度 $g(p)$，$V(z)=\prod_{p\le z}(1-g(p))$，$s=\log D/\log z$。则
-$$
+```math
 S(\mathcal A,\mathcal P(z))\ \le\ X\thinspace V(z)\thinspace F(s)\thinspace(1+o(1))\quad(1\le s\le3),\qquad
 S(\mathcal A,\mathcal P(z))\ \ge\ X\thinspace V(z)\thinspace f(s)\thinspace(1+o(1))\quad(2\le s\le4),
-$$
+```
 
-$$
+```math
 F(s)=\frac{2e^{\gamma}}{s}\ (1\le s\le3),\qquad f(s)=\frac{2e^{\gamma}\log(s-1)}{s}\ (2\le s\le4),\qquad F(\infty)=f(\infty)=\frac{2e^\gamma}{C_2}.
-$$
+```
 
 **本问题的参数.** 把 $\mathcal A_N$ 按 $W=mn$ 计权（每个 $W$ 权 $1$，共 $3N_3$ 个权单元），则
 $g(p)=\frac1{p-1}$（$p\le z$，$p\nmid N$），$g(p)=0$（$p\mid N$），故 $V(z)=V_1(z)$。
 取 $D=N^{1/2}$、$z=N^{1/5}$：
-$$
+```math
 s=\frac{\log D}{\log z}=\frac{1/2}{1/5}=\frac52 .
-$$
+```
 
-$$
+```math
 F(\tfrac52)=\frac{2e^{\gamma}}{2.5}=1.424857934,\qquad f(\tfrac52)=\frac{2e^{\gamma}\log\frac32}{2.5}=0.577730176 . \tag{6.1}
-$$
+```
 
 于是
-$$
+```math
 |\mathcal A_N^{\ast}|\ \le\ |\mathcal A_N|\thinspace V_1(z)\thinspace F(\tfrac52)\thinspace(1+o(1))\ \le\ 3N_3\thinspace V_1\thinspace F(\tfrac52)(1+o(1)). \tag{6.2}
-$$
+```
 
 > **这里曾经有的一个错误（保留，供审稿者对照）.** 早期版本把 $\mathcal A_N$ 说成"每个 $W$ 恰好被数 3 次"，从而断言 $|\mathcal A_N|=3N_3$ **精确成立**，并把这件事当成引理。这是错的：当 $W=q^2r$ 时只有 2 个不同的数对，$W=q^3$ 时只有 1 个（`24` 引理 2.1 的表）。正确的陈述是 $|\mathcal A_N|=3N_3-e(N)$，$e(N)=O(N^{4/5})=o(N_3)$。
 >
@@ -430,16 +432,16 @@ $$
 ## 7. 主定理
 
 由 (2.2)、(6.2)，以及基本引理（$|C_N|=|I_z|V_1(z)(1+\eta)$，$|\eta|\le\eta_0$，见第 9 节）。注意 (2.2) 给的是 $3T_N=|\mathcal A_N^{\ast}|+e^{\ast}(N)$，即 $T_N$ 只可能**小**于 $|\mathcal A_N^{\ast}|/3$，故第一步就是不等号：
-$$
+```math
 \frac{T_N}{|C_N|}
 \le\frac{|\mathcal A_N^{\ast}|/3}{|C_N|}
 \le\frac{N_3\thinspace V_1\thinspace F(\frac52)\thinspace(1+\eta)}{|I_z|\thinspace V_1\thinspace(1-\eta)}
 =\frac{N_3}{|I_z|}\thinspace F(\tfrac52)\cdot\frac{1+\eta}{1-\eta}\thinspace.
-$$
+```
 **分子与分母各带一个基本引理误差 $\eta$，且方向相反（最坏情形）**，故乘上因子 $(1+\eta)/(1-\eta)\le1/(1-2\eta_0)$。代入 (3.1)：
-$$
+```math
 \boxed{\ \frac{T_N}{|C_N|}\ \le\ \frac{P_3\thinspace F(\frac52)}{1-2\eta_0}\ \le\ \frac{0.206115827491}{1-2\times3.2\times10^{-4}}\ \le\ 0.206248\ <\ 0.30\ }
-$$
+```
 **余量 $0.30/0.206248=1.454561$ 倍，绝对差 $\ge0.093752$（占 $`31.2507\%`$）。**
 临界地，需 $P_3<0.30/F(\frac52)=0.210547$，实际 $P_3\le0.144657108$（留 $`31.29\%`$ 到阈值，即阈值比它大 $`45.56\%`$）。**误差因子 $1/(1-2\eta_0)=1+6.4\times10^{-4}$ 只吃掉余量的 $`0.2\%`$。**
 
@@ -449,9 +451,10 @@ $$
 
 
 > **严格性.** 上式右端的 $0.206115827491$ 来自补篇 C 的**严格区间**（用精确归一化 $\sum_jJ_j=5\thinspace\omega(5)$）：
-> $$
+> ```math
 > P_3F(\tfrac52)\in[0.206115559934,\ 0.206115827491],
-> $$
+> 
+> ```
 > 其中 $J_1=1$、$J_2=\ln4$ 是精确值，$J_3,J_4$ 的区间由分段单调性 + 端点极值给出（宽度 $4.6\times10^{-7}$ 与 $2.2\times10^{-8}$），$F(\frac52)=\frac45e^\gamma$ 是闭式。若改用 $5e^{-\gamma}$ 作分母（旧版做法），上界变为 $0.206113968729$——比上面**低** $8.93\times10^{-6}$，是**低估**。两个数字都远低于 $0.30$，但这正是旧版留给审稿人的陷阱：它看起来更紧，其实是定义错了。**整条链不含任何数值拟合。**
 
 ---
@@ -459,14 +462,14 @@ $$
 ## 8. 加强：Selberg 上界筛
 
 把 (6.2) 的线性筛换成 Selberg 筛（二次型取 $D_0=N^{1/4}$，其误差项涉及 $[d_1,d_2]\le D_0^2=N^{1/2}$，仍由引理 5.2 覆盖）：
-$$
+```math
 |\mathcal A_N^{\ast}|\le \frac{|\mathcal A_N|}{G(D_0)}(1+o(1)),\qquad
 G(D_0)=\sum_{\substack{d\mid\mathcal P(z),\ d\le D_0\cr d\ \text{平方自由},\ (d,N)=1}}\ \prod_{p\mid d}\frac1{p-2},
-$$
+```
 （因为 $g(p)=\frac1{p-1}$ 给出 $h(p)=\frac{g}{1-g}=\frac1{p-2}$）。于是
-$$
+```math
 \frac{T_N}{|C_N|}\le \frac{P_3}{G(N^{1/4})\thinspace V_1(z)} .
-$$
+```
 数值（`h16v4.py` 实测两尺度；界用补篇 C 的严格 $P_3$ 区间）：
 
 | $N$ | $z$ | $D_0=N^{1/4}$ | $G(D_0)$ | $V_1(z)$ | $1/(GV_1)$ | 界 $P_3/(GV_1)$ | 余量 |
@@ -501,25 +504,27 @@ $$
 ## 9. 其余两条标准输入
 
 **引理 9.1（基本引理 / Fundamental Lemma）.** 对 $z=N^{1/5}$、$P^-(N-m)>z$ 的筛（局部密度 $\rho(p)=1$ 若 $p\nmid N$、$\rho(p)=0$ 若 $p\mid N$），记 $s=\log X/\log z$（$X=2N/3$，故 $s\to5$），则
-$$
+```math
 |C_N|=|I_z|\thinspace V_1(z)\thinspace(1+\eta),\qquad |\eta|\le\eta_0:=e^{-s\log s+O(s)},\qquad \eta_0\to e^{-5\log 5}=3.2\times10^{-4}. \tag{9.1}
-$$
+```
 （Iwaniec《Sieve Methods》Thm 2.2；或 Friedlander–Iwaniec《Opera de Cribro》Thm 6.9 的**渐近形式**。）
 
 > **为什么误差是 $e^{-s\log s}$ 而不是 $O(1/L)$——这是本文一处必须改正的记账.**
 >
 > 基本引理处理的是**固定筛层级 $z=X^{1/s}$、筛区间长度 $X=y$** 的情形。它的标准形式是
-> $$
+> ```math
 > S(\mathcal A,\mathcal P(z))=X\prod_{p\le z}\Bigl( 1-\frac{\rho(p)}{p}\Bigr)\bigl( 1+O(e^{-s\log s+O(s)})\bigr),
-> $$
+> 
+> ```
 > 误差**不是** $(\log X)^{-1}$ 型，而是 $s^{-s}$ 型：$s=5$ 时 $5^{-5}=3.2\times10^{-4}$。物理上这是"残余未被筛掉的密度"，与 $1/L$（$z$ 附近素数的 PNT 相对误差）是**两个完全不同的来源**。
 >
 > 此前本文（以及若干旧稿）写 $|C_N|=|I_z|V_1(z)(1+O(1/L))$，等价于说基本引理的误差是 $10^{-7}$–$10^{-8}$ 量级，**这是错的**，实际只有 $3\times10^{-4}$ 量级。改正后结论仍成立（见 §7 的因子 $1/(1-2\eta_0)$），但记账必须如实。
 >
 > **为什么这里不能改用下界筛（Rosser–Iwaniec 的 $f$ 函数）.** 若把 (9.1) 换成可证的下界
-> $$
+> ```math
 > |C_N|\ \ge\ |I_z|\thinspace V_1\thinspace f(\tfrac52),\qquad f(\tfrac52)=\frac{2e^\gamma\log(3/2)}{5/2}=0.577730,
-> $$
+> 
+> ```
 > 则 $\frac{T_N}{|C_N|}\le P_3\frac{F(5/2)}{f(5/2)}=0.1446571\times\frac{1.424858}{0.577730}=0.356768>0.30$，**直接失败**。下界筛损失 $`42\%`$，而总预算只有 $`107\%`$。所以**必须**用渐近式 (9.1)——这既是本文的弱点（依赖 FL 的渐近而非仅其下界），也是它能成立的原因：$T_N$ 与 $|C_N|$ 走的是**同一个筛、同一个 $V_1$**，筛损失在比值里抵消，只剩 $3\times10^{-4}$ 的残余。这一点正是"筛因子精确抵消"的真正含义。
 
 
