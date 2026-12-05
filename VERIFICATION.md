@@ -113,10 +113,13 @@ python scripts/run_all.py             # 加上 N=10^8 那一项，约 16 分钟
 | 5 | `python scripts/chk_norm2.py` | 184 s | 归一化恒等式 `ΣJ_k = nω(n)`（k 维直接积分，最慢但最独立） |
 | 6 | `python scripts/h8ledger.py 7` | 9 s | Möbius 恒等式 `Σ_d μ(d)A_d = T_N` |
 | 7 | `python scripts/h15verify.py` / `h22n0.py` / `h23nstar.py` / `h17dyadic.py` / `h21C1.py` | 各 < 10 s | 其余数值断言 |
-| 8 | `lake env lean P3/Combined.lean` | 约 1 min（需缓存） | 11 条数学定理 |
+| 8 | `lake env lean P3/Combined.lean`（在 `work/lean` 下，需 `lake exe cache get`） | 首跑 665 s（含 Mathlib 装载）；有缓存后更快 | 11 条数学定理 |
 | 9 | 通读 `PAPER.md` §3、§7.3 | 数小时 | 唯二可能藏致命错误的段落 |
 
-> 实测环境：Windows / Python 3（Anaconda）/ 单核串行。全部脚本 exit 0。
+> 实测环境：Windows / Python 3（Anaconda）/ 单核串行 / Lean 4.36.0 + Mathlib。
+> `python scripts/run_all.py --fast` → 12 个脚本全 exit 0，289 s；
+> `lake env lean P3/Combined.lean` → exit 0，11 行 `#print axioms` 全部只含
+> `propext, Classical.choice, Quot.sound`。**以上两组都在 2026-12-06 重跑确认过。**
 
 ---
 
