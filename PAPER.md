@@ -5,7 +5,7 @@
 ---
 
 > **Status of this document.** This is an unpublished, unrefereed manuscript. It is
-> written so that a reader can check every step without reading the `docs/` tree.
+> written so that a reader can check every step without reading the `final/` tree.
 > Where a step depends on work of others it is marked ⟦EXT⟧ and the exact
 > statement used is quoted. Where the step is elementary and proved here it is
 > marked ⟦HERE⟧. Section 10 lists what a referee should attack first.
@@ -256,7 +256,7 @@ J_k=\frac1{k!}\int_{\mathcal D_k}\prod_{i\lt k}\frac{\mathrm du_i}{u_i\bigl( 1-\
 There is no ordering constraint in $`\mathcal D_k`$; the $`1/k!`$ already accounts for
 it. (Adding a constraint $`a\le b`$ would compute $`J_3=1/6`$ and $`J_4=1/24`$, which
 are wrong.) The constant $`16`$ in $`|\theta_k|\le16/L`$ is explicit and is derived in
-`docs/25` §A.8.
+`final/25-补篇A-体积渐近.md` §A.8.
 
 ### 5.2 The normalisation identity — and a correction
 
@@ -346,7 +346,7 @@ $`P_3`$ to all quoted digits.
 > definition. The remainder hypothesis required is
 > $`\sum_{d\lt D}|r(d)|\ll X L^{-A}`$ for every $`A`$, supplied here by §7. The
 > weighted form actually used (variable multiplicity, §6.3) is spelled out in
-> `docs/26`, and only the upper bound is used.
+> `final/26-补篇B-带权线性筛.md`, and only the upper bound is used.
 
 ### 6.2 Application
 
@@ -557,8 +557,8 @@ easier.
 > **This is the only place where the theorem is not explicit.** Both inputs above
 > are *ineffective in their constants*: the first goes through a possible Siegel
 > zero. The theorem of §1 is therefore a theorem for all sufficiently large $`N`$,
-> not for $`N\ge N_0`$ with a written $`N_0`$. See `docs/31` for how far an explicit
-> $`N_0`$ can be pushed with present tools, and `docs/29` for why the remaining step
+> not for $`N\ge N_0`$ with a written $`N_0`$. See `final/31-有效化-链条闭合.md` for how far an explicit
+> $`N_0`$ can be pushed with present tools, and `final/29-N0-路线图.md` for why the remaining step
 > is research-level. It does not affect the constant.
 
 ### 7.4 Completion
@@ -575,7 +575,7 @@ improves things.
 
 **A remark on the block decomposition.** The $`m`$-range is cut into $`\asymp L`$
 dyadic blocks; for a fixed block $`N_1\asymp N/M`$ and the $`n`$-interval is **not**
-sub-divided (sub-dividing would put $`s`$ below $`5/2`$; see `docs/31` §5). The number
+sub-divided (sub-dividing would put $`s`$ below $`5/2`$; see `final/31-有效化-链条闭合.md` §5). The number
 of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^2)`$.
 
 ---

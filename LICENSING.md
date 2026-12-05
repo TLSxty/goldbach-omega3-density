@@ -8,7 +8,10 @@ prose. This file is the map.
 |---|---|---|
 | `scripts/` | Python scripts | **MIT** |
 | `lean/` | Lean 4 sources and Lake configuration (`lakefile.toml`, `lean-toolchain`) | **MIT** |
-| `docs/` | the documentation package, every `.md` in it | **CC BY 4.0** |
+| `final/` | the final documentation package: statement, proof, appendices | **CC BY 4.0** |
+| `archive/` | superseded drafts, dead-end records, methodology notes | **CC BY 4.0** |
+| `PAPER.md` | the paper draft | **CC BY 4.0** |
+| `CHANGELOG.md` | the change log | **CC BY 4.0** |
 | `README.md` | prose | **CC BY 4.0** |
 | `NOTICE.md` | prose | **CC BY 4.0** |
 | `FORMALIZATION.md` | prose | **CC BY 4.0** |

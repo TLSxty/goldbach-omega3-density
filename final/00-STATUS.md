@@ -2,7 +2,7 @@
 
 ## 一句话
 
-`T_N ≤ 0.30|C_N|` 的证明已完成，写在 `24-PROOF-final-v4.md`，**无条件**——只依赖
+`T_N ≤ 0.30|C_N|` 的证明已完成，写在 `24-PROOF-定理与证明.md`，**无条件**——只依赖
 已发表的定理（Fouvry–Tenenbaum 引理 4.10、Siegel–Walsz、Brun–Titchmarsh、Rosser–Iwaniec
 线性筛），不假设 GRH / ELLIOTT–HALBERSTAM / Bombieri–Vinogradov / BFI / Selberg 特征值猜想。
 
@@ -218,7 +218,7 @@ $`B(A,K,\varepsilon)`$。**这两条是工作量问题，不是可获得性问�
 
 | 文件 | 内容 |
 |---|---|
-| `24-PROOF-final-v4.md` | **主证明**（14 节 + 参考文献），权威 |
+| `24-PROOF-定理与证明.md` | **主证明**（14 节 + 参考文献），权威 |
 | `25-补篇A-体积渐近.md` | 引理 3.1 的严格化，$`C_1=16`$ 的六项误差追踪 |
 | `26-补篇B-带权线性筛.md` | 带权线性筛（引理 6.1） |
 | `27-补篇C-数值包围.md` | $`J_3,J_4,P_3F(5/2)`$ 的严格区间 |

@@ -1,7 +1,7 @@
 # What is machine-checked and what is not
 
 This file exists because the distinction matters more than the theorem does. Read it
-before believing anything in `docs/24`.
+before believing anything in `final/24-PROOF-定理与证明.md`.
 
 **Short version.** A small arithmetic core — the part a referee would not want to
 re-derive — is verified in Lean 4 by machine. The analytic inputs on which the paper
@@ -74,10 +74,10 @@ The last command prints exactly **eleven** `#print axioms` lines —
 | **Fouvry–Tenenbaum, Lemma 4.10** (convolution principle; level `Q ≤ X^{1/2}/(log X)^A`) | §5, hypothesis of `density_bound` | Not in Mathlib. Formalising a 2022 Trans. AMS paper on multiplicative functions in APs is a multi-year project on its own. |
 | **Siegel–Walsz** (`ψ(x;q,a) = x/φ(q) + O(x exp(−c√log x))`, uniform `q ≤ (log x)^A`) | §5 | Not in Mathlib. The standard proof needs the Landau–Page theorem and a zero-free region; Mathlib has neither as of v4.36.0. |
 | **Brun–Titchmarsh** | §6 | Not in Mathlib. |
-| **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `|θ_k| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`docs/25` §A.8). Not attempted. |
-| **`Σ_k J_k = 5ω(5)`** as an identity | §3 | The numerical check (`docs/27`) is a script, not a proof. The closed form is proved in prose in `docs/25` Lemma A.8 only. (`J₅ = 0` because `𝒟₅` is a null set — this is the analytic shadow of the machine-checked `cardFactors_le_four_of_rough`.) |
-| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206115827491` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `docs/27`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
-| **The linear sieve with weights** (Rosser–Iwaniec, `F(5/2) = (4/5)e^γ`) | §6 | Not in Mathlib. `docs/26` fills the gap in prose. |
+| **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `|θ_k| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`final/25-补篇A-体积渐近.md` §A.8). Not attempted. |
+| **`Σ_k J_k = 5ω(5)`** as an identity | §3 | The numerical check (`final/27-补篇C-数值包围.md`) is a script, not a proof. The closed form is proved in prose in `final/25-补篇A-体积渐近.md` Lemma A.8 only. (`J₅ = 0` because `𝒟₅` is a null set — this is the analytic shadow of the machine-checked `cardFactors_le_four_of_rough`.) |
+| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206115827491` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `final/27-补篇C-数值包围.md`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
+| **The linear sieve with weights** (Rosser–Iwaniec, `F(5/2) = (4/5)e^γ`) | §6 | Not in Mathlib. `final/26-补篇B-带权线性筛.md` fills the gap in prose. |
 | **Selberg upper-bound strengthening** (§8) | §8 | Not formalised, and depends on a numerical `G(N^{1/4})` that is not enclosed. |
 
 So: **the paper's Theorem is not machine-checked.** What is machine-checked is the
@@ -104,7 +104,7 @@ Ordered by decreasing tractability.
    a four-dimensional box/region volume computation and careful error bookkeeping. This
    is the largest piece that is *merely* laborious.
 2. **The weighted linear sieve.** Months. Rosser–Iwaniec is not in Mathlib in any form;
-   `docs/26` would have to be turned into a development from scratch.
+   `final/26-补篇B-带权线性筛.md` would have to be turned into a development from scratch.
 3. **Siegel–Walsz.** Many months to years. Requires Landau–Page; Mathlib has no
    zero-free region machinery.
 4. **Fouvry–Tenenbaum Lemma 4.10.** Years. A 2022 research paper; nothing close exists
@@ -119,6 +119,6 @@ formal verification claim, and `README.md` does not make one.
 
 ## 4. Reproducing the numerics
 
-The Python scripts in `scripts/` recompute every number quoted in `docs/24` §10 and
-`docs/27`. They need `numpy`/`scipy`/`sympy`; `docs/09` has the commands and the
+The Python scripts in `scripts/` recompute every number quoted in `final/24-PROOF-定理与证明.md` §10 and
+`final/27-补篇C-数值包围.md`. They need `numpy`/`scipy`/`sympy`; `final/09-复现指南.md` has the commands and the
 expected output. None of them is needed to read the proof.

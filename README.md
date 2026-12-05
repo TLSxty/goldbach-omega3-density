@@ -5,15 +5,16 @@
 > * **Not peer reviewed**, not submitted, not on arXiv. No qualified human has read it.
 > * **Not fully formalised in Lean.** The arithmetic core *is* machine-checked
 >   (`lean/P3/`: zero `sorry`, axioms `propext / Classical.choice / Quot.sound`); the
->   analytic inputs are cited, not verified. The split is spelled out in
->   [`FORMALIZATION.md`](FORMALIZATION.md) — **please read that file before quoting the
->   word "verified".**
+>   analytic inputs are cited, not verified. The split is spelled out — per theorem, with
+>   its script and its expected value — in [`VERIFICATION.md`](VERIFICATION.md) and at
+>   length in [`FORMALIZATION.md`](FORMALIZATION.md). **Please read one of those before
+>   quoting the word "verified".**
 > * The volume-asymptotic constant is explicit (`C₁ = 16`, Appendix A §A.8) and so is
 >   the Fundamental-Lemma error (`η₀ = 3.2·10⁻⁴`, Lemma 9.1), but the implicit constant
 >   of the Fouvry–Tenenbaum convolution principle is not, so the statement is "for all
 >   sufficiently large even `N`", not numerically quantified. **Why, and what would be
->   needed to change it, is worked out in [`docs/29`](docs/29-N0-路线图.md) and
->   [`docs/30`](docs/30-有效化的可行性.md)** — the short version is that the constant
+>   needed to change it, is worked out in [`final/29-N0-路线图.md`](final/29-N0-路线图.md) and
+>   [`final/30-有效化的可行性.md`](final/30-有效化的可行性.md)** — the short version is that the constant
 >   cannot be extracted, because the chain passes through Siegel–Walfisz and therefore
 >   through Siegel zeros, whose existence is undecidable in principle. It is not a
 >   computation that is merely laborious.
@@ -21,11 +22,11 @@
 >   Two conditional numbers *have* been computed: assuming GRH one gets
 >   `N₀ ≈ 10^70`, and assuming no Siegel zero `N₀ ≈ 10^{37770}` (`scripts/h22n0.py`).
 >   Unconditionally the gap is one specific missing lemma — an effective form of
->   Fouvry–Tenenbaum Lemma 4.10 — and [`docs/30`](docs/30-有效化的可行性.md) shows that
+>   Fouvry–Tenenbaum Lemma 4.10 — and [`final/30-有效化的可行性.md`](final/30-有效化的可行性.md) shows that
 >   each of the six existing substitutes fails on our parameters for a precise,
 >   checkable reason.
 >
->   [`docs/31`](docs/31-有效化-链条闭合.md) takes that lemma apart into four pieces and
+>   [`final/31-有效化-链条闭合.md`](final/31-有效化-链条闭合.md) takes that lemma apart into four pieces and
 >   settles three of them: the small-modulus range goes through Khale's explicit
 >   Vinogradov–Korobov zero-free region, the large-modulus range was already explicit
 >   via Brun–Titchmarsh, and the one possible Siegel-zero modulus is subtracted by
@@ -48,8 +49,8 @@
 > * **Authorship:** written by an AI agent under human direction; see
 >   [Authorship](#authorship-a-humanai-collaboration-stated-plainly) below.
 >
-> Theorem and proof: `docs/24-PROOF-final-v4.md`. Appendices: `docs/25`, `docs/26`, `docs/27`.
-> `N₀` discussion: `docs/29`, `docs/30`, `docs/31`.
+> Theorem and proof: `final/24-PROOF-定理与证明.md`. Appendices: `final/25-补篇A-体积渐近.md`, `final/26-补篇B-带权线性筛.md`, `final/27-补篇C-数值包围.md`.
+> `N₀` discussion: `final/29-N0-路线图.md`, `final/30-有效化的可行性.md`, `final/31-有效化-链条闭合.md`.
 
 ---
 
@@ -108,7 +109,7 @@ so the two `V₁`'s are literally the same number.
 | §5 distribution level `θ = 1/2` | Fouvry–Tenenbaum convolution principle (Lemma 4.10), `Q ≤ X^{1/2}/(log X)^A`; `β = 1_{n>z prime} ∈ SW(1,K)` unconditionally | published theorem (Trans. AMS **375** (2022) 245–299, DOI 10.1090/tran/8442) + §5.4 |
 | §6 `F(5/2) = (4/5)e^γ` | Rosser–Iwaniec linear sieve, `s = log D/log z = (1/2)/(1/5) = 5/2` | Appendix B |
 | §9 Fundamental Lemma | `\|C_N\| = \|I_z\|V₁(1+η)`, `\|η\| ≤ η₀ = e^{−s log s + O(s)} → 3.2·10⁻⁴` | Iwaniec Thm 2.2 / Opera de Cribro Thm 6.9 |
-| appendix C | `J₃, J₄` enclosed by **strict** intervals via partial-fraction reduction to 1-D + piecewise monotonicity | `scripts/h20rigor3.py` |
+| appendix C | `J₃, J₄` enclosed by **strict** intervals: partial-fraction reduction to 1-D + piecewise monotonicity (+ `fsum` float accounting, + `mpmath.iv`) | `scripts/h20rigor3.py`, `h20rigor4.py`, `h20rigor5_iv.py` |
 
 **Not used anywhere:** GRH, Elliott–Halberstam, Bombieri–Vinogradov, BFI,
 well-factorable weights, the Selberg eigenvalue conjecture, the `21/41`
@@ -116,7 +117,7 @@ distribution level of `τ₃`, or the `x^{2/7}` threshold of Fouvry–Tenenbaum 
 
 ## What was ruled out along the way
 
-`docs/06`, `docs/07`, `docs/14`–`docs/23` record the dead ends, so they need not be
+`archive/06-已否决路线清单.md`, `archive/07-瓶颈与可行方案.md`, `archive/14-PROOF-main.md`–`archive/23-PROOF-final-v3-superseded.md` record the dead ends, so they need not be
 re-derived:
 
 * a `d̃_S`-weight combinatorial ledger (unconditional, but only reaches `0.159`–`0.177`
@@ -134,10 +135,13 @@ re-derived:
 ## Reproduction
 
 ```bash
+python scripts/chk_norm2.py        # Σ_{k≤n} J_k(n) = n·ω(n) for n = 3,4,5   (< 1 min, start here)
+python scripts/h20rigor3.py        # J3, J4, P3, P3*F(5/2) by monotonicity   (~5 min)
+python scripts/h20rigor4.py        # same, with fsum + explicit float bound
+python scripts/h20rigor5_iv.py     # same, in true mpmath.iv interval arithmetic (dps=60)
 python scripts/h16v4.py 7          # N = 10^7: |I_z|, N3, |C_N|, T_N, slots vs. de-duplicated counts, e(N)
 python scripts/h16v4.py 8          # N = 10^8, ~11 min
 python scripts/h17dyadic.py        # dyadic block count B(N) = O(L)
-python scripts/h20rigor3.py        # strict enclosures for J3, J4, P3, P3*F(5/2)   (~5 min)
 python scripts/h8ledger.py 7       # Möbius identity Σ_d μ(d)A_d = T_N
 python scripts/h21C1.py            # the explicit C1 = 16 bound, checked against measured θ_k
 ```
@@ -152,7 +156,7 @@ Measured values (full enumeration):
 | `10⁷` | 545,289 | 60,510 | 0.110969 | 158,418 | 17,515 | **0.110562** | 181,530 ✓ (set: 177,816) | 52,545 ✓ (set: 51,471) |
 | `10⁸` | 4,957,370 | 618,183 | 0.124700 | 1,305,242 | 162,830 | **0.124751** | 1,854,549 ✓ (set: 1,833,930) | 488,490 ✓ |
 
-> The "set" figures are the de-duplicated counts: `|𝒜_N| = 3N₃ − e(N)` with `e(N) = 3,714` at `10⁷` (2.05 %) and `20,619` at `10⁸` (1.11 %), i.e. the defect decays like `N^{−1/5}`. Only `|𝒜_N*| ≤ 3N₃` is ever used, so the defect cannot weaken the bound; see `docs/24` Lemma 2.1.
+> The "set" figures are the de-duplicated counts: `|𝒜_N| = 3N₃ − e(N)` with `e(N) = 3,714` at `10⁷` (2.05 %) and `20,619` at `10⁸` (1.11 %), i.e. the defect decays like `N^{−1/5}`. Only `|𝒜_N*| ≤ 3N₃` is ever used, so the defect cannot weaken the bound; see `final/24-PROOF-定理与证明.md` Lemma 2.1.
 
 Both converge from below to `P₃ = 0.1446571`, and the bound-to-truth ratio converges to
 `F(5/2) = 1.424858` — i.e. the only waste in the argument is the sieve loss itself.
@@ -169,21 +173,49 @@ All satisfy `|c_k| < 16 = C₁`, and `c₄` is still moving toward `−6.15` —
 
 ## Layout
 
+The repository has exactly three kinds of material, and nothing else: **the paper**,
+**the verification**, and **the record**.
+
 ```
-PAPER.md           self-contained paper draft (English; every step marked ⟦HERE⟧ or ⟦EXT⟧)
-README.md          this file
-NOTICE.md          attribution, references, "not peer reviewed"
-FORMALIZATION.md   what is machine-checked and what is not  ← read this
-LICENSE            MIT (code), pointer to the CC BY 4.0 text (prose)
-LICENSE-CC-BY-4.0  full legal code of the Creative Commons licence
-docs/24            the main theorem (14 sections, Chinese; mathematics is language-independent)
-docs/25, 26, 27    appendices A (volume asymptotics), B (weighted linear sieve), C (numeric enclosure)
-docs/00 .. 28      the research trail, including every refuted route
-lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main, Triple)
-scripts/           reproducible scripts; h* are final, g* are exploratory
-scripts/lint_md_math.py   check/fix the math constructs CommonMark escapes (see docs/09 SS7)
-data/              recorded stdout
+── read these ──────────────────────────────────────────────────────────────
+README.md           this file
+VERIFICATION.md     ⭐ one page: what is machine-checked, what is numerically
+                       checked, what is only argued, what is only cited
+PAPER.md            self-contained paper draft (English; ⟦HERE⟧ / ⟦EXT⟧ marks)
+final/              the final documents, Chinese, 10 files
+  ├ 00-STATUS.md                     current state, key constants, honest gaps
+  ├ 01-问题与归约链.md                the six-step reduction chain
+  ├ 09-复现指南.md                    how to reproduce every number, and the
+  │                                  GitHub-rendering post-mortem (§7)
+  ├ 24-PROOF-定理与证明.md            the main theorem (14 sections) ← the paper
+  ├ 25-补篇A-体积渐近.md               appendix A: volume asymptotics (C₁ = 16)
+  ├ 26-补篇B-带权线性筛.md             appendix B: weighted linear sieve
+  ├ 27-补篇C-数值包围.md               appendix C: enclosures for J₃, J₄
+  └ 29/30/31                         N₀: roadmap, feasibility, gap closure
+── verification ────────────────────────────────────────────────────────────
+FORMALIZATION.md    what Lean checks and what it does not ← read before
+                       quoting the word "verified"
+lean/               Lake package, Lean 4.36.0 + Mathlib; P3/{Basic,Density,
+                       Main,Triple}.lean; Combined.lean prints 11 axiom lines
+scripts/            13 live scripts — these produce every number in the paper
+  ├ chk_norm2.py        ΣJ_k = n·ω(n), the normalisation identity
+  ├ h20rigor3/4/5_iv.py J₃, J₄ enclosures (three independent methods)
+  ├ h16v4.py, h17dyadic.py, h8ledger.py, h21C1.py, h15verify.py, h22n0.py,
+  │ h23nstar.py         the remaining numeric assertions
+  └ lint_md_math.py     check/fix the math constructs CommonMark escapes
+data/               recorded stdout of the above
+── the record ──────────────────────────────────────────────────────────────
+CHANGELOG.md        every correction, every refuted claim, newest first
+NOTICE.md           attribution, references, "not peer reviewed"
+archive/            21 files: superseded drafts, dead ends, methodology
+scripts/archive/    168 one-off exploratory scripts
+LICENSE, LICENSE-CC-BY-4.0, LICENSING.md, CITATION.cff
 ```
+
+**The rule that keeps this navigable:** `final/` and `PAPER.md` contain only the
+conclusions. Anything of the form "we used to think X" goes into `CHANGELOG.md`
+instead. If a reader has to know about a past error to avoid repeating it, the error
+gets a short block in `final/` **and** a full entry in `CHANGELOG.md`.
 
 > **Reading the formulas.** The mathematics is written for the *English* rendering of
 > this page and is verified to render correctly there. Every displayed formula sits in
@@ -194,7 +226,7 @@ data/              recorded stdout
 > translation extension, switch it on only after the page has finished loading in
 > English.** A translator rewrites ASCII punctuation inside the math regions, and no
 > repository-side fix can defend against every extension. This is a limitation of the
-> translator, not of the source; `docs/09` §7 has the full post-mortem.
+> translator, not of the source; `final/09-复现指南.md` §7 has the full post-mortem.
 
 ## Citation and licence
 
@@ -217,7 +249,7 @@ Licensing is split by material type:
 | Material | Licence | Why |
 |---|---|---|
 | `scripts/`, `lean/` (code) | **MIT** | Permissive, so the code can be dropped into a proof assistant project or a paper's companion repository without friction |
-| `docs/`, `README.md`, `NOTICE.md`, `FORMALIZATION.md` (prose) | **CC BY 4.0** | Attribution is the point: if this argument is reused, its provenance and its unrefereed status should travel with it |
+| `final/`, `archive/`, `PAPER.md`, `README.md`, `NOTICE.md`, `FORMALIZATION.md` (prose) | **CC BY 4.0** | Attribution is the point: if this argument is reused, its provenance and its unrefereed status should travel with it |
 
 Attribution in both cases can be satisfied by the citation above. [`LICENSING.md`](LICENSING.md)
 is the per-path map, [`LICENSE`](LICENSE) is the MIT text (this is what GitHub's badge
@@ -269,7 +301,7 @@ discussions") would misrepresent what happened here.
 
 * found the reduction to a one-dimensional sieve and the **tripling count**
   `T_N ≤ ⅓|𝒜_N^*|` (as a set, `|𝒜_N| = 3N₃ − e(N)` with `e(N) = O(N^{4/5})`) that makes
-  the sieve one-dimensional (§3 of `PAPER.md`, §2 of `docs/24`);
+  the sieve one-dimensional (§3 of `PAPER.md`, §2 of `final/24-PROOF-定理与证明.md`);
 * discovered that the sieve factor `V₁` **cancels exactly** between numerator and
   denominator, which is the entire reason the bound reaches `0.206` instead of `0.35`;
 * located **Fouvry–Tenenbaum Lemma 4.10** as the distribution-level input, and verified
@@ -300,7 +332,7 @@ they were made — plus one persistent line of questioning:
 3. **Asking *why*, twice, instead of accepting a verdict.** On being told "the `SW`
    step is ineffective, `N₀` cannot be given", the human pushed back rather than
    accepting it; on being told the only route was BFI's dispersion argument, the human
-   again said "let us try anyway". That is what produced `docs/30`–`docs/31` and the
+   again said "let us try anyway". That is what produced `final/30-有效化的可行性.md`–`final/31-有效化-链条闭合.md` and the
    split of the gap into `(S1)`–`(S4)`. Whether the tokens were worth it is still open;
    the honest answer is that it changed the *description* of the result — from "a gap"
    to "one identifiable gap with three of its four parts closed" — without closing it.

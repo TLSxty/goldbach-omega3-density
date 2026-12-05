@@ -39,7 +39,7 @@ keywords:
 notes: >-
   Licensing is split by material type: the code (scripts/, lean/) is MIT,
   which is what the `license` field above records because CFF takes a
-  single SPDX identifier; the prose (docs/, README.md, NOTICE.md,
+  single SPDX identifier; the prose (final/, archive/, PAPER.md, README.md, NOTICE.md,
   FORMALIZATION.md) is CC BY 4.0. Both require attribution, satisfiable
   by the citation above. See LICENSE and LICENSE-CC-BY-4.0.
   Authorship and status, stated plainly: the mathematics and the writing
