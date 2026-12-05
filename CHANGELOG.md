@@ -7,6 +7,45 @@
 
 ---
 
+## 2026-12-06（第七轮）— 自审：§3.2 的 Remark 3.2 系数错，以及 "machine-checked" 说明已过期
+
+按 `PAPER.md:663` 自列的审稿优先级查 §3（三倍计数）。**发现一处真实的数学错误。**
+
+### 1. Remark 3.2 的 $`q^3`$ 项系数漏了 2（**已修**）
+
+旧文：
+
+> $`e(N)\le\#\lbrace z\lt q,r:\ q^2r\in I\rbrace+\#\lbrace z\lt q:\ q^3\in I\rbrace`$
+
+**错在**：$`W=q^3`$ 时 $`3-\mu(W)=3-1=2`$，不是 1。旧式把"这类 $`W`$ 的个数"当成了
+"损失量"。论文自己的实测行就是反证：$`N=10^7`$ 时 $`e(N)=3{,}714=3{,}700+2\cdot7`$，
+而旧上界只给 $`3{,}700+7=3{,}707\lt3{,}714`$。**上界被自己的数据打破。**
+
+现在改为（并加 $`q\ne r`$ 以排除 $`q^2r`$ 与 $`q^3`$ 的重叠）：
+
+```math
+e(N)\ \le\ \#\lbrace z\lt q,r\ \text{prime},\ q\ne r:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace+2\,\#\lbrace z\lt q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace
+```
+
+**对结论的影响**：无。$`(N/z)^{1/3}=N^{4/15}`$，吸收掉系数 2 后仍是 $`O(N^{4/5})=o(N_3)`$，
+而 Remark 3.2 只需要 $`o(N_3)`$ 这个量级。但这是一个**应当被抓住的错误**：
+它说明"界比实测小"这条最基本的自检此前没做过。
+
+### 2. "Machine-checked" 说明已过期（**已修**）
+
+Lemma 3.1 后面那段写「被机器验证的是不等式，不是恒等式 $`|\mathcal A_N|=3N_3-e(N)`$」。
+这在写的时候是对的，但现在 Lean 里已有 `fibre_eq_image`、`card_fibre_eq`、
+`card_fibre_eq_omega`、`fibre_disjoint`、`card_biUnion_fibre`、`deficit_eq_sum`、
+`deficit_eq_sum_of_omega3`、`deficit_mem` 八条，**恒等式本身（而不只是不等式）
+已被验证**。说明已改写，并注明旧说法为何过期。
+
+### 证据
+
+- 数值：`3714 == 3700 + 2*7` 为真；旧上界 `3707 < 3714`。
+- Lean 源码：`D:\goldbach\work\lean\P3\Triple.lean` 中 `card_fibre_eq_omega`
+  的语句是 `(fibre z W).card = ArithmeticFunction.cardDistinctFactors W`。
+- 渲染：MathJax 4.1.3 全仓 `total pieces: 3642 bad: 0`。
+
 ## 2026-12-06（第六轮）— 自审第一轮：`PAPER.md` §8.1 与 §10 的三处不一致
 
 核验顺序 4→2→1→3 中的**第 1 步（自审）**开始。按 `PAPER.md:663` 自列的优先级，

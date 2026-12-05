@@ -176,25 +176,38 @@ of $`W`$. So the fibre size is $`\mu(W)`$ and
 
 The first identity is the same argument with $`C_N`$ replaced by $`I_z`$. $`\square`$
 
-> **Machine-checked.** The fibre bound behind Lemma 3.1 — for $`W\ne0`$ the fibre of
-> $`(m,n)\mapsto mn`$ over $`W`$ has at most $`\Omega_z(W)`$ elements, hence at most $`3`$
-> when $`\Omega_z(W)=3`$, hence $`|\mathcal A_N|\le3N_3`$ after summing over $`W`$ — is
-> formalised as `card_fibre_le`, `card_fibre_le_three` and `card_biUnion_fibre_le`
-> in `lean/P3/Triple.lean` (no `sorry`, axioms `propext / Classical.choice /
-> Quot.sound`). What is *checked* is the inequality, not the identity
-> $`|\mathcal A_N|=3N_3-e(N)`$: the bound is what Theorem 1.1 consumes.
+> **Machine-checked — the identity itself, not just the inequality.** In
+> `lean/P3/Triple.lean` (no `sorry`, axioms `propext / Classical.choice / Quot.sound`):
+> for $`W\ne0`$ the fibre of $`(m,n)\mapsto mn`$ over $`W`$ is *exactly*
+> $`\lbrace(W/q,q):q`$ a distinct prime factor of $`W`$ with $`q\gt z\rbrace`$, so its
+> cardinality is $`\omega(W)`$ (`fibre_eq_image`, `card_fibre_eq`,
+> `card_fibre_eq_omega`); distinct $`W`$ have disjoint fibres (`fibre_disjoint`,
+> `card_biUnion_fibre`); hence for any finite set $`S`$ of admissible $`W`$ with
+> $`\Omega_z(W)=3`$, $`3|S|-\bigl|\bigcup_{W\in S}\text{fibre}(W)\bigr|=\sum_{W\in S}(3-\omega(W))`$
+> (`deficit_eq_sum`, `deficit_eq_sum_of_omega3`). That is (3.1) with $`S=I_z`$ (resp.
+> $`S`$ the elements of $`C_N`$), i.e. the *equality*, and `deficit_mem` adds that
+> each summand lies in $`\lbrace0,1,2,3\rbrace`$. The older, weaker statements
+> `card_fibre_le`, `card_fibre_le_three`, `card_biUnion_fibre_le` are still in the
+> file as the inequality-only route. An earlier version of this note said only the
+> inequality had been checked; that was true when written and is now out of date.
 
 > **Remark 3.2 (size of the defect).** $`\mu(W)\lt 3`$ happens only for $`W=q^2r`$
-> (loses 1) or $`W=q^3`$ (loses 2), so
+> (loses 1) or $`W=q^3`$ (loses 2), so, counting the loss $`3-\mu(W)`$ rather than
+> the number of such $`W`$,
 > ```math
-> e(N)\ \le\ \#\lbrace z\lt q,r\ \text{prime}:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace+\#\lbrace z\lt q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace,
+> e(N)\ \le\ \#\lbrace z\lt q,r\ \text{prime},\ q\ne r:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace+2\,\#\lbrace z\lt q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace,
 > 
 > ```
-> and for each $`q`$ there are at most $`2N/(3q^2)`$ choices of $`r`$, whence
+> and for each $`q`$ there are at most $`2N/(3q^2)`$ choices of $`r`$, while the
+> $`q^3`$ sum contributes at most $`2(N/z)^{1/3}`$ (each $`q\le(2N/3)^{1/3}`$ is
+> counted once, with weight $`2`$); whence
 > ```math
 > e(N)\ \ll\ \sum_{z\lt q\le(2N/3z)^{1/2}}\frac{2N}{3q^2}+O\bigl((N/z)^{1/3}\bigr)\ \ll\ \frac Nz=N^{4/5}. \qquad(3.2)
 > 
 > ```
+> The bound is unchanged: the factor $`2`$ on the $`q^3`$ term is absorbed by the
+> $`O(\cdot)`$, and $`(N/z)^{1/3}=N^{4/15}=o(N^{4/5})`$ regardless.
+
 > Since $`N_3\asymp N/L`$, $`e(N)/N_3=O(N^{-1/5}L)=o(1)`$.
 
 **Measured.** At $`N=10^7`$, $`z=25`$: $`N_3=60{,}510`$; counting slots gives exactly
@@ -530,12 +543,26 @@ Write $`\beta_n=1`$ for primes $`n\gt z`$ in the relevant range, $`\lVert\beta\r
 so the permitted error is $`\pi(N_1)^{1/2}\sqrt{N_1}/(\log N_1)^A=N_1/(\log N_1)^{A+1/2}`$,
 which is $`\ll`$ the main term $`\pi(N_1)\asymp N_1/\log N_1`$.
 
-*Removing the coprimality with $`d`$.* If $`(n,d)\gt 1`$ then $`n\mid d`$ (as $`n`$ is prime),
-so at most $`\omega(d)\le\tau(d)`$ primes are lost; the cost $`2\tau(d)`$ is absorbed by
-the factor $`\tau(d)^K`$ on the right for $`K\ge1`$, provided
-$`2\tau(d)\le\tfrac12\lVert\beta\rVert\tau(d)^K\sqrt{N_1}/(\log N_1)^A`$, which holds
-uniformly for all $`d`$ once $`N_1\ge N^{1/5}`$ (we are in the range where
-$`N_1\asymp N^{1-p}`$, $`p\le4/5`$).
+*Removing the coprimality with $`d`$.* Both sides of the $`SW(D,K)`$ condition are
+restricted by coprimality, and we have to pay for the difference. If $`(n,d)\gt 1`$
+then $`n\mid d`$ (as $`n`$ is prime), so the left side omits at most
+$`\omega(d)\le\tau(d)`$ primes; the right side omits the primes $`p\mid dk`$ with
+$`N_1\lt p\le2N_1`$, of which there are at most $`\omega(dk)\le\tau(d)+\tau(k)`$.
+So the total loss is $`O\bigl(\tau(d)+\tau(k)\bigr)`$, not $`2\tau(d)`$ — the
+$`\tau(k)`$ term is easy to miss because $`k`$ does not appear in the weight, and an
+earlier draft did miss it. Both are harmless: the $`\tau(d)`$ part is absorbed by
+the factor $`\tau(d)^K`$ on the right for $`K\ge1`$, and the $`\tau(k)`$ part is
+absorbed by $`N_1`$ itself, since $`\tau(k)=k^{o(1)}=N^{o(1)}`$ while
+$`N_1\asymp N^{1-p}\ge N^{1/5}`$. Concretely, since
+$`\lVert\beta\rVert_{N_1}\sqrt{N_1}=\pi(N_1)^{1/2}N_1^{1/2}\asymp N_1/L^{1/2}`$, the
+right side of the $`SW`$ inequality is $`\asymp N_1\tau(d)^K/L^{A+1/2}`$, so it
+suffices that $`4\bigl(\tau(d)+\tau(k)\bigr)\le N_1\tau(d)^K/L^{A+1/2}`$. Taking
+$`\tau(d)=1`$ isolates the worst case for $`k`$, which is therefore
+$`\tau(k)\le N_1/L^{A+1/2}`$; since $`\log N_1\ge\tfrac15\log N`$, this holds for
+every $`k`$ as soon as $`\tfrac15\log N\ge(A+\tfrac12)\log\log N+O(1)`$, i.e.
+$`\log N\ge 3\times10^{2}`$ when $`A=10`$ (the root of $`L/5=(A+\tfrac12)\log L`$ is
+$`L=299.33`$). That is a threshold depending on $`A`$ alone, consistent with the
+"sufficiently large" of §1.
 
 *The range of $`k`$.* Split at $`k\le(\log N_1)^{A+2}`$ and $`k\gt (\log N_1)^{A+2}`$.
 
@@ -556,7 +583,8 @@ easier.
 
 > **This is the only place where the theorem is not explicit.** Both inputs above
 > are *ineffective in their constants*: the first goes through a possible Siegel
-> zero. The theorem of §1 is therefore a theorem for all sufficiently large $`N`$,
+> zero. (The coprimality bookkeeping in the preceding paragraph is *not* a gap of
+> this kind — it costs only a threshold, and that threshold is written.) The theorem of §1 is therefore a theorem for all sufficiently large $`N`$,
 > not for $`N\ge N_0`$ with a written $`N_0`$. See `final/31-有效化-链条闭合.md` for how far an explicit
 > $`N_0`$ can be pushed with present tools, and `final/29-N0-路线图.md` for why the remaining step
 > is research-level. It does not affect the constant.
