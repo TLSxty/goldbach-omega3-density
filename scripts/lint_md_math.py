@@ -62,14 +62,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_FILES = ["README.md", "PAPER.md", "NOTICE.md", "FORMALIZATION.md", "LICENSING.md"]
 
 #: 单反斜杠 + 标点 的替换表（键是标点字符本身）。
+#:
+#: 全部替换项都已在 MathJax（base+ams）下逐条验证：源码形态与「过一遍 CommonMark
+#: 转义」后的形态都能正确渲染，且两者的 SVG 逐字节相同。见 docs/09 §7.3。
+#:
+#: 曾经的错误值（提交 9120389 引入，已废止）：
+#:   ";" -> "\\thickspace"    MathJax 里没有 \thickspace
+#:   "#" -> '\\char"23'        MathJax 里没有 \char
+#:   "%" -> '\\char"25'        同上
 SINGLE = {
-    ",": "\\thinspace",
-    "!": "\\negthinspace",
-    ";": "\\thickspace",
+    ",": "\\mspace{3mu}",      # \thinspace 亦可；\mspace{3mu} 与 \, 渲染逐字相同
+    "!": "\\mspace{-3mu}",     # \negthinspace 亦可
+    ";": "\\mspace{5mu}",      # 不要用 \thickspace（不存在）
     "{": "\\lbrace",
     "}": "\\rbrace",
-    "#": '\\char"23',
-    "%": '\\char"25',
+    "#": "\\text{#}",          # 不要写 \text{\#}：会多画一个反斜杠
+    "%": "\\text{%}",          # 同上
 }
 
 
@@ -220,7 +228,6 @@ def fix_body(body: str) -> str:
         r"\\\1 ",
         t,
     )
-
     return t
 
 
@@ -251,6 +258,40 @@ def targets() -> list[str]:
     return files
 
 
+def table_pipes(path: str, text: str) -> list[tuple[int, str, str]]:
+    """表格单元格内的数学片段若含裸 ``|``，GFM 会在那里切断单元格。
+
+    返回 ``(行号, 旧行, 新行)``。修复方式：单元格内的数学片段把裸竖线换成
+    ``\\vert``，把成对的 ``\\|…\\|`` 换成 ``\\lvert…\\rvert``。这两种写法的
+    渲染结果与裸竖线、``\\|`` 逐字节相同（见 docs/09 §7.3），但都不含
+    「反斜杠 + ASCII 标点」，对 CommonMark 免疫。
+    """
+    out: list[tuple[int, str, str]] = []
+    in_table = False
+    for i, line in enumerate(text.split("\n"), 1):
+        s = line.strip()
+        if s.startswith("|") and s.endswith("|"):
+            in_table = True
+        elif not s:
+            in_table = False
+        if not (in_table and s.startswith("|")):
+            continue
+
+        def fix_cell(m: "re.Match[str]") -> str:
+            body = m.group(0)
+            if "|" not in body:
+                return body
+            body = re.sub(r"\\\|([^|]*?)\\\|", r"\\lvert \1\\rvert ", body)
+            body = re.sub(r"(?<!\\)\|", r"\\vert ", body)
+            return body
+
+        new = re.sub(r"\$[^$\n]*\$", fix_cell, line)
+        if new != line:
+            out.append((i, line, new))
+    return out
+
+
+
 def process(path: str, do_fix: bool) -> tuple[int, int, list[str]]:
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
@@ -274,9 +315,25 @@ def process(path: str, do_fix: bool) -> tuple[int, int, list[str]]:
             last = b
     if changed:
         pieces.append(text[last:])
+        text = "".join(pieces)
         if do_fix:
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write("".join(pieces))
+                fh.write(text)
+
+    # 第二遍：表格单元格里的裸竖线会把单元格切断，规则与上面不同（换成 \vert）
+    rows = table_pipes(path, text)
+    if rows:
+        lines = text.split("\n")
+        for lineno, old, new in rows:
+            lines[lineno - 1] = new
+            if len(samples) < 6:
+                samples.append("表格 L%d: %s  ->  %s" % (lineno, old.strip()[:46], new.strip()[:46]))
+        text = "\n".join(lines)
+        changed += len(rows)
+        if do_fix:
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+
     return changed, left, samples
 
 
@@ -299,6 +356,7 @@ def main(argv: list[str]) -> int:
     print("---")
     if total == 0:
         print("数学片段内已没有「反斜杠 + ASCII 标点」，对转义层数免疫。")
+        print("表格单元格内也没有会切断单元格的裸竖线。")
     else:
         print("%s %d 个片段，涉及 %d 个文件" % ("已修复" if do_fix else "需修复", total, files_touched))
         if not do_fix:

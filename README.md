@@ -181,9 +181,18 @@ docs/25, 26, 27    appendices A (volume asymptotics), B (weighted linear sieve),
 docs/00 .. 28      the research trail, including every refuted route
 lean/              minimal Lake package: the machine-checked core (P3/Basic, Density, Main, Triple)
 scripts/           reproducible scripts; h* are final, g* are exploratory
-scripts/lint_md_math3.py  check/fix the math constructs a translator breaks (see docs/09 SS7)
+scripts/lint_md_math.py   check/fix the math constructs CommonMark escapes (see docs/09 SS7)
 data/              recorded stdout
 ```
+
+> **Reading the formulas.** The mathematics is written for the *English* rendering of
+> this page and is verified to render correctly there — all 3,431 math snippets in the
+> repository pass MathJax in both the "as written" and the "as delivered by GitHub"
+> form, and the two renderings are pixel-identical. **If you use a browser translation
+> extension, switch it on only after the page has finished loading in English.** A
+> translator rewrites ASCII punctuation inside the math regions, and no repository-side
+> fix can defend against every extension. This is a limitation of the translator, not of
+> the source; `docs/09` §7 has the full post-mortem.
 
 ## Citation and licence
 

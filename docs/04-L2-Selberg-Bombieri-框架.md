@@ -13,11 +13,11 @@ type: note
 
 普通 CS 把 `#Q` 个偏差直接平方求和：
 $$
-\Big\vert\sum_Q D_Q\Big\vert \le \sqrt{\char35\mathcal{Q}\cdot\sum_Q D_Q^2}.
+\Big\vert\sum_Q D_Q\Big\vert \le \sqrt{\text{#}\mathcal{Q}\cdot\sum_Q D_Q^2}.
 $$
 但 `D_ab` 天然按 `a` 分层。**先在 `b` 方向求和（层内允许抵消），再对 `a` 做 CS**：
 $$
-\Big\vert\sum_a \sum_b D_{ab}\Big\vert \le \sqrt{\char35 a \cdot \sum_a \Big\lparen\sum_b D_{ab}\Big\rparen^2} = \sqrt{\char35 a\cdot \mathrm{DispA}}.
+\Big\vert\sum_a \sum_b D_{ab}\Big\vert \le \sqrt{\text{#} a \cdot \sum_a \Big(\sum_b D_{ab}\Big)^2} = \sqrt{\text{#} a\cdot \mathrm{DispA}}.
 $$
 因为 `#a ≪ #Q`（实测 67 vs 4743），同样的离散度能换来 `√(#Q/#a) ≈ 8` 倍的收紧。
 
@@ -53,7 +53,7 @@ $$
 对每个 `a`，令 `S_a = Σ_b D_ab`、`E_a = Σ_b E_ab`，做过原点最小二乘拟合 `S_a ≈ λ E_a`，
 残差 `R_a = S_a − λ E_a`。然后**只对残差做 CS**：
 $$
-\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\char35 a\cdot \sum_a R_a^2}.
+\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\text{#} a\cdot \sum_a R_a^2}.
 $$
 
 | N | λ | `λ·sE/|C|` | `Γ_A` | `Γ_R` | 降幅 `ΣS²/ΣR²` | 界 | 占允许 |
@@ -756,13 +756,13 @@ python l2multi.py 7 8 9
 所以 `a`、`b` **对 `m` 根本不构成排除**。在 z-粗糙数里，`Q | m` 的密度精确是
 
 $$
-\frac{1}{Q}\cdot\frac{\prod_{p\mid Q}\Big\lparen 1-\frac1p\Big\rparen}{\prod_{p\mid Q}\Big\lparen 1-\frac1p\Big\rparen\Big\vert_{\text{rough}}} \thickspace=\thickspace \frac{1}{Q},
+\frac{1}{Q}\cdot\frac{\prod_{p\mid Q}\Big( 1-\frac1p\Big)}{\prod_{p\mid Q}\Big( 1-\frac1p\Big)\Big\vert_{\text{rough}}} \mspace{5mu} =\mspace{5mu}  \frac{1}{Q},
 $$
 
 即 **`E_Q = |C|/Q`**，不是 `|C|/φ(Q)`。两者之差
 
 $$
-\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\thinspace\phi(Q)} \thickspace<\thickspace 0,
+\frac{1}{Q}-\frac{1}{\phi(Q)}=\frac{1-a-b}{Q\thinspace\phi(Q)} \mspace{5mu} <\mspace{5mu}  0,
 $$
 
 是一个**固定为负**的系统性偏置，`a+b ≫ 1` 时约为 `−(|C|/Q)(1/a+1/b)`。
@@ -787,7 +787,7 @@ $$
 **所以主项必须写成**
 
 $$
-E^{\text{zero}}_Q \thickspace=\thickspace \begin{cases} 0, & a\mid N \ \text{或}\ b\mid N,\cr[2pt] |C_N|/Q, & \text{否则}.\end{cases}
+E^{\text{zero}}_Q \mspace{5mu} =\mspace{5mu}  \begin{cases} 0, & a\mid N \ \text{或}\ b\mid N,\cr[2pt] |C_N|/Q, & \text{否则}.\end{cases}
 $$
 
 这不是拟合，不是启发式，是**从 `A_Q` 的定义直接推出的等式**。

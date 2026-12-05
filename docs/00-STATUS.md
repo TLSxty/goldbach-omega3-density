@@ -7,7 +7,7 @@
 线性筛），不假设 GRH / ELLIOTT–HALBERSTAM / Bombieri–Vinogradov / BFI / Selberg 特征值猜想。
 
 $$
-\char35\lbrace m\in C_N:\Omega(N-m)=3\rbrace\ \le\ 0.206248\thinspace|C_N|\thinspace(1+o(1))\ <\ 0.30\thinspace|C_N|
+\text{#}\lbrace m\in C_N:\Omega(N-m)=3\rbrace\ \le\ 0.206248\thinspace|C_N|\thinspace(1+o(1))\ <\ 0.30\thinspace|C_N|
 $$
 
 余量 $0.30/0.206248 = 1.454561$ 倍。
@@ -22,12 +22,12 @@ $$
 
 记号：$L=\log N$，$X=2N/3$，$z=\lfloor N^{1/5}\rfloor$，
 $I_z=\lbrace m\in(N/3,2N/3]:P^-(m)>z\rbrace$，$C_N=\lbrace m\in I_z:P^-(N-m)>z\rbrace$，
-$T_N=\char35\lbrace m\in C_N:\Omega(N-m)=3\rbrace$，$N_3=\char35\lbrace m\in I_z:\Omega_z(m)=3\rbrace$。
+$T_N=\text{#}\lbrace m\in C_N:\Omega(N-m)=3\rbrace$，$N_3=\text{#}\lbrace m\in I_z:\Omega_z(m)=3\rbrace$。
 
 1. **对合** $m\mapsto N-m$ 把 $(N/3,2N/3]$ 映到自身，故分子分母都只看 $m\in I_z$，
    补数条件只出现在筛里。
 2. **三倍计数**：$\mathcal A_N=\lbrace(m,n):n>z\text{ 素},P^-(m)>z,\Omega_z(m)=2,mn\in(N/3,2N/3]\rbrace$，
-   映射 $(m,n)\mapsto mn$ 的纤维大小等于 $W$ 的**互异**素因子个数 $\mu(W)\in\lbrace 1,2,3\rbrace$，故 $|\mathcal A_N|=3N_3-e(N)$、$|\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N)$，其中缺陷项 $e(N)=O(N^{4/5})=o(N_3)$（实测 $N=10^7$ 时 $e=3{,}714$，占 $2.05\char37$）。**只需 $|\mathcal A_N^{\ast}|\le3N_3$**，方向朝小，不影响结论。
+   映射 $(m,n)\mapsto mn$ 的纤维大小等于 $W$ 的**互异**素因子个数 $\mu(W)\in\lbrace 1,2,3\rbrace$，故 $|\mathcal A_N|=3N_3-e(N)$、$|\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N)$，其中缺陷项 $e(N)=O(N^{4/5})=o(N_3)$（实测 $N=10^7$ 时 $e=3{,}714$，占 $2.05\text{%}$）。**只需 $|\mathcal A_N^{\ast}|\le3N_3$**，方向朝小，不影响结论。
 3. **一维筛**：$|\mathcal A_N^{\ast}|\le |\mathcal A_N|V_1F(5/2)\le 3N_3V_1F(5/2)$（筛维数 $\kappa=1$，因为筛条件只看乘积）。
 4. **分布水平 $\theta=1/2$**：由 Fouvry–Tenenbaum 引理 4.10，取 $Q\le X^{1/2}/(\log X)^A$。
 
@@ -74,7 +74,7 @@ $T_N=\char35\lbrace m\in C_N:\Omega(N-m)=3\rbrace$，$N_3=\char35\lbrace m\in I_
 | 路线 | 死因 |
 |---|---|
 | 下界筛替代渐近式 | $0.1446571\times1.424858/0.577730 = 0.356768 > 0.30$，**硬失败** |
-| 用基本引理绕开分布水平 | 基本引理对 $\Omega_z=3$ 是盲的，给 $|I_z|F(s)/\phi(d)$，要的是 $P_3|I_z|/\phi(d)$，差 $1/P_3=6.9$ 倍 |
+| 用基本引理绕开分布水平 | 基本引理对 $\Omega_z=3$ 是盲的，给 $\lvert I_z\rvert F(s)/\phi(d)$，要的是 $P_3\lvert I_z\rvert /\phi(d)$，差 $1/P_3=6.9$ 倍 |
 | 自建 $x^{1/5}$ 段分布定理 | Fouvry–Tenenbaum 的 $\tau_3$ 机器强制 $n_j > x^{2/7}=x^{0.2857}$，我们 $q_i>x^{0.2}$ 落在被排除侧 |
 | 交换 $q_3$ 的 AP 与 $(q_1,q_2)$ 求和 | 可证界是真值 5,133 倍、预算 66 倍（`g92swap.py`） |
 
@@ -125,7 +125,7 @@ $$
 第二处是体积渐近的 $16/L$（`25` §A.8，$|\theta_k|\le16/L$），算有限 $L$ 时必须计入：
 
 $$
-\text{bound}(L,A)=P_3F(s)\cdot\Bigl\lparen 1+\frac{16}{L}\Bigr\rparen\cdot\frac{1+\eta_0}{1-\eta_0},
+\text{bound}(L,A)=P_3F(s)\cdot\Bigl( 1+\frac{16}{L}\Bigr)\cdot\frac{1+\eta_0}{1-\eta_0},
 $$
 
 $L=100$ 时它把 $0.206248$ 抬到 $0.239245$，$L=500$ 时抬到 $0.212846$。
