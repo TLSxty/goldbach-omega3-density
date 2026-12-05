@@ -13,11 +13,11 @@ type: note
 
 普通 CS 把 `#Q` 个偏差直接平方求和：
 $$
-\Big|\sum_Q D_Q\Big| \le \sqrt{\char"23\mathcal{Q}\cdot\sum_Q D_Q^2}.
+\Big\vert\sum_Q D_Q\Big\vert \le \sqrt{\char35\mathcal{Q}\cdot\sum_Q D_Q^2}.
 $$
 但 `D_ab` 天然按 `a` 分层。**先在 `b` 方向求和（层内允许抵消），再对 `a` 做 CS**：
 $$
-\Big|\sum_a \sum_b D_{ab}\Big| \le \sqrt{\char"23 a \cdot \sum_a \Big(\sum_b D_{ab}\Big)^2} = \sqrt{\char"23 a\cdot \mathrm{DispA}}.
+\Big\vert\sum_a \sum_b D_{ab}\Big\vert \le \sqrt{\char35 a \cdot \sum_a \Big\lparen\sum_b D_{ab}\Big\rparen^2} = \sqrt{\char35 a\cdot \mathrm{DispA}}.
 $$
 因为 `#a ≪ #Q`（实测 67 vs 4743），同样的离散度能换来 `√(#Q/#a) ≈ 8` 倍的收紧。
 
@@ -53,7 +53,7 @@ $$
 对每个 `a`，令 `S_a = Σ_b D_ab`、`E_a = Σ_b E_ab`，做过原点最小二乘拟合 `S_a ≈ λ E_a`，
 残差 `R_a = S_a − λ E_a`。然后**只对残差做 CS**：
 $$
-\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\char"23 a\cdot \sum_a R_a^2}.
+\sum_Q A_Q \le \sum_Q E_Q + \lambda sE + \sqrt{\char35 a\cdot \sum_a R_a^2}.
 $$
 
 | N | λ | `λ·sE/|C|` | `Γ_A` | `Γ_R` | 降幅 `ΣS²/ΣR²` | 界 | 占允许 |
@@ -756,7 +756,7 @@ python l2multi.py 7 8 9
 所以 `a`、`b` **对 `m` 根本不构成排除**。在 z-粗糙数里，`Q | m` 的密度精确是
 
 $$
-\frac{1}{Q}\prod_{p\mid Q}\Big(1-\frac1p\Big)\Big/\prod_{p\mid Q}\Big(1-\frac1p\Big)\Big|_{\text{rough}} \thickspace=\thickspace \frac{1}{Q},
+\frac{1}{Q}\cdot\frac{\prod_{p\mid Q}\Big\lparen 1-\frac1p\Big\rparen}{\prod_{p\mid Q}\Big\lparen 1-\frac1p\Big\rparen\Big\vert_{\text{rough}}} \thickspace=\thickspace \frac{1}{Q},
 $$
 
 即 **`E_Q = |C|/Q`**，不是 `|C|/φ(Q)`。两者之差

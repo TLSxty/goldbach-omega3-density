@@ -6,7 +6,7 @@ C_N=\lbrace m\in(\tfrac N3,\tfrac{2N}3]:\ P^-(m)>z,\ P^-(N-m)>z\rbrace,
 $$
 则有
 $$
-\char"23\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.245172\thinspace|C_N|\cdot(1+o(1))\ <\ 0.30\thinspace|C_N|.
+\char35\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace\ \le\ 0.245172\thinspace|C_N|\cdot(1+o(1))\ <\ 0.30\thinspace|C_N|.
 $$
 余量 $1.2236$ 倍。本文给出完整证明。
 
@@ -20,9 +20,9 @@ $$
 | $L=\log N$, $z=\lfloor N^{1/5}\rfloor$, $X=2N/3$ | |
 | $I_z=\lbrace m\in(N/3,2N/3]:P^-(m)>z\rbrace$ | 中央 $z$-粗糙集 |
 | $\Omega_z(m)$ | $m$ 的素因子个数（计重数）；$m\in I_z$ 时即 $\Omega(m)$ |
-| $N_k=\char"23\lbrace m\in I_z:\Omega_z(m)=k\rbrace$ | |
+| $N_k=\char35\lbrace m\in I_z:\Omega_z(m)=k\rbrace$ | |
 | $C_N=\lbrace m\in I_z:P^-(N-m)>z\rbrace$ | 双侧粗糙集（题目对象） |
-| $T_N=\char"23\lbrace m\in C_N:\Omega(N-m)=3\rbrace$ | 目标量 |
+| $T_N=\char35\lbrace m\in C_N:\Omega(N-m)=3\rbrace$ | 目标量 |
 | $V_1(z)=\prod_{3\le p\le z,\thinspace p\nmid N}(1-\frac1{p-1})$ | 单侧筛密度 |
 | $\mathcal P(z)=\prod_{p\le z}p$ | |
 
@@ -34,7 +34,7 @@ $$
 
 $m\mapsto N-m$ 把 $(N/3,2N/3]$ 映到自身，且交换"$m$ 粗糙"与"$N-m$ 粗糙"。故
 $$
-T_N=\char"23\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\rbrace. \tag{1.1}
+T_N=\char35\lbrace W\in I_z:\ \Omega_z(W)=3,\ P^-(N-W)>z\rbrace. \tag{1.1}
 $$
 以下一律以 $W$ 记 $I_z$ 中 $\Omega_z=3$ 的元素。
 
@@ -60,12 +60,12 @@ $$
 
 **引理 2.2（精确分解）.** 记
 $$
-T''_N=\char"23\lbrace(m,n):\ n>z\ \text{素},\ P^-(m)>z,\ \Omega_z(m)=2,\ m\le n^2,\ mn\in(\tfrac N3,\tfrac{2N}3],\ P^-(N-mn)>z\rbrace,
+T''_N=\char35\lbrace(m,n):\ n>z\ \text{素},\ P^-(m)>z,\ \Omega_z(m)=2,\ m\le n^2,\ mn\in(\tfrac N3,\tfrac{2N}3],\ P^-(N-mn)>z\rbrace,
 $$
 
 $$
-T^{(2)}_N=\char"23\lbrace(m,n)\in T''_N:\ n\ \text{是}\ mn\ \text{的中间素因子}\rbrace
-=\char"23\lbrace W:\Omega_z(W)=3,\ c(W)=2,\ P^-(N-W)>z\rbrace.
+T^{(2)}_N=\char35\lbrace(m,n)\in T''_N:\ n\ \text{是}\ mn\ \text{的中间素因子}\rbrace
+=\char35\lbrace W:\Omega_z(W)=3,\ c(W)=2,\ P^-(N-W)>z\rbrace.
 $$
 则
 $$
@@ -75,7 +75,7 @@ $$
 *证明.* $W$ 的合法素因子个数为 $c(W)$，而 $T''$ 按合法对 $(m,n)$ 计数，故
 $T''=\sum_{W:\thinspace P^-(N-W)>z}c(W)$，$T=\sum_{W:\thinspace P^-(N-W)>z}1$。
 又 $c(W)\in\lbrace 1,2\rbrace$ 且 $c(W)=2$ 的那一对恰是 $n=q_2$（引理 2.1），故
-$T''-T=\char"23\lbrace W:c(W)=2,\ P^-(N-W)>z\rbrace=T^{(2)}$。$\square$
+$T''-T=\char35\lbrace W:c(W)=2,\ P^-(N-W)>z\rbrace=T^{(2)}$。$\square$
 
 **注解：$T^{(2)}$ 是"中间素因子"那一支的计数，与 $T''$ 是两套不同的配对集**，因此可以对两者分别用筛法（一个取上界、一个取下界），不会循环。
 
@@ -120,7 +120,7 @@ $$
 **引理 4.1.** 设 $d\mid\mathcal P(z)$ 平方自由、$(d,N)=1$。则在集合
 $\mathcal A=\lbrace(m,n):n>z\ \text{素},P^-(m)>z,\Omega_z(m)=2,m\le n^2\rbrace$ 上，
 $$
-\char"23\lbrace(m,n)\in\mathcal A:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace
+\char35\lbrace(m,n)\in\mathcal A:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace
 =\frac{|\mathcal A|}{\varphi(d)}\thinspace(1+o(1))\qquad(d\le N^{1/2}). \tag{4.1}
 $$
 
@@ -147,7 +147,7 @@ $SW$ 允许误差 $\lVert\beta\rVert_N\sqrt N/(\log N)^A=N/(\log N)^{A+1/2}$，�
 **引理 5.1（FT, Lemma 4.10）.** 设 $A,K>0$，$D\ge1$，$M,N_1\ge e^{(\log X)^\varepsilon}$，$Q\le X^{1/2}/(\log X)^A$，
 $\alpha\in\mathcal{CN}^{\ast}$、$\beta\in\mathcal{CN}^{\ast}\cap SW(D,K)$、$|\alpha_m|\le\tau_K(m)$、$|\beta_n|\le\tau_K(n)$。则
 $$
-\sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl|\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr|\ll \frac{X}{(\log X)^A},\qquad X:=MN_1 .
+\sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl\vert\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr\vert\ll \frac{X}{(\log X)^A},\qquad X:=MN_1 .
 $$
 
 **关键观察：$X\asymp N$ 而非 $N^2$。** 因为 $(m,n)$ 只在 $mn\in(N/3,2N/3]$ 上求和，二进分块后 $M\cdot N_1\asymp N$。
@@ -156,9 +156,9 @@ $$
 
 **引理 5.2（分布水平 $\theta=1/2$）.** 对 $D=N^{1/2}$，
 $$
-\sum_{d\mid \mathcal P(z),\thinspace d\le D}\Bigl|A''_d-\frac{N''_3}{\varphi(d)}\Bigr|=o(N/L). \tag{5.1}
+\sum_{d\mid \mathcal P(z),\thinspace d\le D}\Bigl\vert A''_d-\frac{N''_3}{\varphi(d)}\Bigr\vert=o(N/L). \tag{5.1}
 $$
-其中 $A''_d=\char"23\lbrace(m,n)\in T''_N:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace$。
+其中 $A''_d=\char35\lbrace(m,n)\in T''_N:\ mn\equiv N\ (\mathrm{mod}\ d)\rbrace$。
 
 *注.* FT 中 $1_{\mathcal Q}\notin SW(1,K)$ 的 $\mathcal Q$ 是**两平方和集合**（Fermat 定理的后果），与素数无关；
 素数序列平凡满足 $SW$。这是本证明能走通的关键。
@@ -205,7 +205,7 @@ $$
 $$
 \frac{T_N}{|C_N|}
 \le \frac{N''_3F(\frac52)-N^{(2)}_3f(\frac52)}{|I_z|}(1+o(1))
-=P_3\Bigl[\langle c\rangle F(\tfrac52)-(\langle c\rangle-1)f(\tfrac52)\Bigr](1+o(1)).
+=P_3\Bigl\lbrack\langle c\rangle F(\tfrac52)-(\langle c\rangle-1)f(\tfrac52)\Bigr\rbrack(1+o(1)).
 $$
 
 代入数值：
@@ -237,7 +237,7 @@ $$
 | $10^7$ | 25 | 0.110969 | 1.312923 | 0.110562 | 0.188075 | **1.7011** |
 | $10^8$ | 39 | 0.124700 | 1.321005 | 0.124751 | 0.211347 | **1.6942** |
 
-理论比值 $1.694848$，实测 $1.7011/1.6942$，吻合到 $0.4\char"25$。渐近界 $0.245172$。
+理论比值 $1.694848$，实测 $1.7011/1.6942$，吻合到 $0.4\char37$。渐近界 $0.245172$。
 
 （表中"界"用实测 $N_3/|I_z|$ 代入公式；渐近界用 $P_3$。）
 

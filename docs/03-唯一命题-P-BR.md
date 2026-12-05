@@ -37,7 +37,7 @@ D_Q  = A_Q − E_Q
 
 > **P-BR(γ).** 存在常数 `γ > 0` 与 `N₀`，使一切偶数 `N ≥ N₀`：
 > $$
-> \sum_{Q \in \mathcal{Q}_N} \Big(\frac{A_Q}{|C_N|} - \frac{1}{Q}\Big)^2 \cdot |C_N| \thickspace\le\thickspace \gamma \cdot \sum_{Q \in \mathcal{Q}_N}\frac{1}{Q}
+> \sum_{Q \in \mathcal{Q}_N} \Big\lparen\frac{A_Q}{|C_N|} - \frac{1}{Q}\Big\rparen^2 \cdot |C_N| \thickspace\le\thickspace \gamma \cdot \sum_{Q \in \mathcal{Q}_N}\frac{1}{Q}
 > $$
 >
 > 等价写法（本文采用的归一化，两边同除 `|C_N|²`）：
@@ -49,15 +49,15 @@ D_Q  = A_Q − E_Q
 
 > **定理.** 设 `P-BR(γ)` 成立，且
 > $$
-> \gamma \thickspace\le\thickspace \gamma_{\max}(N) := \frac{(0.30 - I)^2\thinspace\Sigma_0}{\char"23\mathcal{Q}_N \cdot I^2 }
+> \gamma \thickspace\le\thickspace \gamma_{\max}(N) := \frac{(0.30 - I)^2\thinspace\Sigma_0}{\char35\mathcal{Q}_N \cdot I^2 }
 > $$
 > （精确形式见下）则 `P_3 ≤ 0.30`。
 
 **精确形式与证明**：
 
 $$
-\sum_Q \frac{A_Q}{|C|} \thickspace\le\thickspace \sum_Q \frac{E_Q}{|C|} + \frac{1}{|C|}\sqrt{\char"23\mathcal{Q}\cdot \sum_Q D_Q^2}
-\thickspace\le\thickspace I + \frac{1}{|C|}\sqrt{\char"23\mathcal{Q}\cdot \gamma \cdot |C| \cdot I}
+\sum_Q \frac{A_Q}{|C|} \thickspace\le\thickspace \sum_Q \frac{E_Q}{|C|} + \frac{1}{|C|}\sqrt{\char35\mathcal{Q}\cdot \sum_Q D_Q^2}
+\thickspace\le\thickspace I + \frac{1}{|C|}\sqrt{\char35\mathcal{Q}\cdot \gamma \cdot |C| \cdot I}
 $$
 
 （第二个不等号用了 `Σ_Q E_Q ≤ I·|C|`，见 `02`。）
@@ -65,14 +65,14 @@ $$
 要 `≤ 0.30`，充分条件是
 
 $$
-\frac{1}{|C|}\sqrt{\char"23\mathcal{Q}\cdot\gamma\cdot|C|\cdot I} \thickspace\le\thickspace 0.30 - I
-\iff \gamma \thickspace\le\thickspace \frac{(0.30-I)^2\thinspace|C_N|}{\char"23\mathcal{Q}_N \cdot I}.
+\frac{1}{|C|}\sqrt{\char35\mathcal{Q}\cdot\gamma\cdot|C|\cdot I} \thickspace\le\thickspace 0.30 - I
+\iff \gamma \thickspace\le\thickspace \frac{(0.30-I)^2\thinspace|C_N|}{\char35\mathcal{Q}_N \cdot I}.
 $$
 
 即
 
 $$
-\boxed{\gamma_{\max}(N) = \frac{(0.30-I)^2\thinspace\thinspace|C_N|}{\char"23\mathcal{Q}_N \cdot I}},
+\boxed{\gamma_{\max}(N) = \frac{(0.30-I)^2\thinspace\thinspace|C_N|}{\char35\mathcal{Q}_N \cdot I}},
 \qquad 0.30 - I = 0.117616078825.
 $$
 
@@ -99,7 +99,7 @@ $$
 
 于是
 $$
-\gamma_{\max} \propto \frac{|C_N|}{\char"23\mathcal{Q}} \approx N^{0.892-0.600} = N^{0.292}.
+\gamma_{\max} \propto \frac{|C_N|}{\char35\mathcal{Q}} \approx N^{0.892-0.600} = N^{0.292}.
 $$
 
 **外推检验**：从 1e9 外推到 1e10 预测 `γ_max = 30.50`、`γ = 0.7333`、余量 `41.6×`；
