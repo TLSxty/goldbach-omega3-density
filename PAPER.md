@@ -567,9 +567,13 @@ is non-zero —
 \sum_{\substack{d\mid\mathcal P(z),\ d\le D\cr (d,N)=1}}\Bigl\vert\#\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\rbrace-g(d)\thinspace|\mathcal A_N|\Bigr\vert\ \ll\ \frac{N}{L^{A-1}} . \qquad(7.1)
 ```
 
-On $`(d,N)=1`$ one has $`g(d)=\prod_{p\mid d}1/(p-1)=d/\varphi(d)`$, so this is the
-familiar $`|\mathcal A_N|/\varphi(d)`$ up to the factor $`d/\varphi(d)\ll\log\log d`$
-already absorbed in §6. **The restriction $`(d,N)=1`$ is not cosmetic.** For $`p\mid N`$
+On squarefree $`d`$ with $`(d,N)=1`$ one has the identity
+$`g(d)=\prod_{p\mid d}1/(p-1)=1/\varphi(d)`$ — **exactly**, not up to a factor:
+$`\varphi(d)=\prod_{p\mid d}(p-1)`$ for squarefree $`d`$, so the two reciprocals agree.
+(The factor $`d/\varphi(d)=\prod_{p\mid d}(1-1/p)^{-1}`$ belongs to $`1/\varphi(d)`$
+versus $`1/d`$, i.e. to the comparison with a *uniform* main term, and does not
+appear here.) Hence the main term in (7.1) is literally $`|\mathcal A_N|/\varphi(d)`$
+as in the standard linear sieve, and $`V_1(z)`$ of §1 is exactly $`\prod(1-g(p))`$. **The restriction $`(d,N)=1`$ is not cosmetic.** For $`p\mid N`$
 with $`p\le z`$ the density is $`g(p)=0`$, not $`1/(p-1)`$: $`m`$ is $`z`$-rough so $`p\nmid m`$,
 and $`n\gt z\ge p`$ is prime so $`p\nmid n`$, whence $`mn\equiv N\equiv0\ (p)`$ has **no**
 solutions and $`|\mathcal A_N|/\varphi(p)`$ is a pure overcount. At $`N=10^6`$, $`z=15`$,

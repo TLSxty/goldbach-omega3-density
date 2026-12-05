@@ -1,3 +1,31 @@
+## 2026-12-06 (round 6) — self-review: `g(d) = d/phi(d)` was wrong
+
+**What changed.** `PAPER.md` §7.1, the sentence right after display (7.1).
+
+**What was wrong.** The text read
+
+    g(d) = prod_{p|d} 1/(p-1) = d/phi(d),  up to the factor d/phi(d) << log log d
+
+which is self-contradictory and numerically false. For squarefree `d`,
+
+    phi(d) = prod_{p|d} (p-1),  so  prod_{p|d} 1/(p-1) = 1/phi(d)   exactly.
+
+Check: `d = 15`, `phi = 8`, `prod 1/(p-1) = 1/2 * 1/4 = 1/8` — equal, while
+`d/phi(d) = 15/8`. The factor `d/phi(d) = prod (1-1/p)^{-1}` is the ratio between
+`1/phi(d)` and `1/d`; it belongs to a comparison with a *uniform* main term and has
+nothing to do with this identity.
+
+**The fix.** The sentence now states `g(d) = 1/phi(d)` exactly, notes that
+`phi(d) = prod(p-1)` for squarefree `d`, and says where `d/phi(d)` actually belongs.
+
+**Does the conclusion change?** No. It makes the main term of (7.1) literally
+`|A_N|/phi(d)`, which is the standard linear-sieve form, and confirms
+`V_1(z) = prod (1-g(p))`.
+
+**Evidence.** The identity was checked for d = 3, 5, 7, 15, 21, 35, 105, 385: all
+equal to 1/phi(d) to 15 digits, none equal to d/phi(d). MathJax 4.1.3:
+`total pieces: 3830, bad: 0`.
+
 ## 2026-12-06 (round 5) — self-review: two margins were being mixed, and 8.1 quoted one route as three
 
 **What changed.** `final/27-补篇C-数值包围.md` (the margin line at the end of C.4) and
