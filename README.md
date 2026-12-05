@@ -186,16 +186,15 @@ data/              recorded stdout
 ```
 
 > **Reading the formulas.** The mathematics is written for the *English* rendering of
-> this page and is verified to render correctly there — all 3,435 math snippets in the
-> repository pass MathJax in both the "as written" and the "as delivered by GitHub"
-> form, and the two renderings are pixel-identical. (GitHub runs CommonMark over the
-> body of a plain `$...$` span before handing it to MathJax, which strips one backslash;
-> the 40 inline snippets that need one therefore use the official `` $`...`$ `` form,
-> which is passed through untouched.) **If you use a browser translation
-> extension, switch it on only after the page has finished loading in English.** A
-> translator rewrites ASCII punctuation inside the math regions, and no repository-side
-> fix can defend against every extension. This is a limitation of the translator, not of
-> the source; `docs/09` §7 has the full post-mortem.
+> this page and is verified to render correctly there. Every displayed formula sits in
+> a ```` ```math ```` fence, which GitHub passes to MathJax byte for byte -- so the
+> source is ordinary LaTeX and can be copied straight into a `.tex` file. All 3,435
+> math snippets in the repository are checked offline against MathJax, both as written
+> and as delivered, and the two renderings are identical. **If you use a browser
+> translation extension, switch it on only after the page has finished loading in
+> English.** A translator rewrites ASCII punctuation inside the math regions, and no
+> repository-side fix can defend against every extension. This is a limitation of the
+> translator, not of the source; `docs/09` §7 has the full post-mortem.
 
 ## Citation and licence
 
