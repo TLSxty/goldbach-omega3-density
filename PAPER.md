@@ -42,7 +42,7 @@ Both $I_z$ and $C_N$ are the sets surviving a sieve of level $z$; $C_N$ is the
 $n$ counted with multiplicity, and let
 
 $$
-T_N=\text{#}\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace.
+T_N=\#\lbrace m\in C_N:\ \Omega(N-m)=3\rbrace.
 $$
 
 > **Theorem 1.1.** As $N\to\infty$ through even integers,
@@ -157,7 +157,7 @@ e(N)=\sum_{\substack{W\in I_z\cr \Omega_z(W)=3}}\bigl( 3-\mu(W)\bigr)\ge0,
 e^{\ast}(N)=\sum_{\substack{W\in C_N\cr \Omega_z(W)=3}}\bigl( 3-\mu(W)\bigr)\ \le e(N).
 $$
 
-> **Lemma 3.1.** With $N_3=\text{#}\lbrace W\in I_z:\Omega_z(W)=3\rbrace$ and $T_N$ as in §1,
+> **Lemma 3.1.** With $`N_3=\#\lbrace W\in I_z:\Omega_z(W)=3\rbrace`$ and $T_N$ as in §1,
 > $$
 > |\mathcal A_N|=3N_3-e(N),\qquad |\mathcal A_N^{\ast}|=3T_N-e^{\ast}(N). \tag{3.1}
 > $$
@@ -185,7 +185,7 @@ The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 > **Remark 3.2 (size of the defect).** $\mu(W)<3$ happens only for $W=q^2r$
 > (loses 1) or $W=q^3$ (loses 2), so
 > $$
-> e(N)\ \le\ \text{#}\lbrace z<q,r\ \text{prime}:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace+\text{#}\lbrace z<q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace,
+> e(N)\ \le\ \#\lbrace z<q,r\ \text{prime}:\ q^2r\in(\tfrac N3,\tfrac{2N}3]\rbrace+\#\lbrace z<q:\ q^3\in(\tfrac N3,\tfrac{2N}3]\rbrace,
 > $$
 > and for each $q$ there are at most $2N/(3q^2)$ choices of $r$, whence
 > $$
@@ -195,8 +195,8 @@ The first identity is the same argument with $C_N$ replaced by $I_z$. $\square$
 
 **Measured.** At $N=10^7$, $z=25$: $N_3=60{,}510$; counting slots gives exactly
 $3N_3=181{,}530$; $e(N)=3{,}714=3{,}700+2\cdot7$ (3,700 of shape $q^2r$ and 7 of
-shape $q^3$); as a set $|\mathcal A_N|=177{,}816$, so $e(N)/(3N_3)=2.05\text{%}$. At
-$N=10^8$: $e(N)=20{,}619$ and the ratio drops to $1.11\text{%}$, consistent with
+shape $q^3$); as a set $|\mathcal A_N|=177{,}816$, so $`e(N)/(3N_3)=2.05\%`$. At
+$N=10^8$: $e(N)=20{,}619$ and the ratio drops to $`1.11\%`$, consistent with
 $N^{-1/5}$. Also $T_N=17{,}515$, $e^{\ast}(N)=1{,}074$, $|\mathcal A_N^{\ast}|=51{,}471$.
 
 > **Why Remark 3.2 is all we need.** Theorem 1.1 only asks for an **upper** bound,
@@ -213,7 +213,7 @@ $N^{-1/5}$. Also $T_N=17{,}515$, $e^{\ast}(N)=1{,}074$, $|\mathcal A_N^{\ast}|=5
 The map $m\mapsto N-m$ is an involution of $(\tfrac N3,\tfrac{2N}3]$, so
 
 $$
-T_N=\text{#}\lbrace m\in C_N:\Omega(N-m)=3\rbrace=\text{#}\lbrace m\in I_z:\ \Omega_z(m)=3,\ P^-(N-m)>z\rbrace.
+T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace=\#\lbrace m\in I_z:\ \Omega_z(m)=3,\ P^-(N-m)>z\rbrace.
 $$
 
 Read the right-hand side as: *among the $z$-rough $m$ with exactly three prime
@@ -371,7 +371,7 @@ the constant would be $(2e^\gamma/s)^2$, larger by a factor $1.42$.
 
 ### 6.3 The weight, honestly
 
-The sieve is applied to the weighted sequence $a_W=\text{#}\lbrace(m,n)\in\mathcal A_N:mn=W\rbrace$,
+The sieve is applied to the weighted sequence $`a_W=\#\lbrace(m,n)\in\mathcal A_N:mn=W\rbrace`$,
 which by §3.2 takes the values
 
 $$
@@ -456,7 +456,7 @@ $$
 > \frac{T_N}{|C_N|}\le P_3\frac{F(5/2)}{f(5/2)}
 > =0.1446571\times\frac{1.424858}{0.577730}=0.356768>0.30,
 > $$
-> a hard failure: $f$ sits $42\text{%}$ below $F$, and the whole budget is $107\text{%}$. So
+> a hard failure: $f$ sits $`42\%`$ below $F$, and the whole budget is $`107\%`$. So
 > the theorem genuinely needs the asymptotics. What it buys is that numerator and
 > denominator are sieved by the same primes with the same densities, so $V_1$
 > cancels *exactly* and only the $3.2\times10^{-4}$ residual survives in the ratio.
@@ -478,7 +478,7 @@ same inequality.
 The sieve of §6 needs, for $D=N^{1/2}/(\log N)^A$,
 
 $$
-\sum_{\substack{d\mid\mathcal P(z)\cr d\le D}}\Bigl\vert\text{#}\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\rbrace-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr\vert\ \ll\ \frac{N}{L^{A-1}} . \tag{7.1}
+\sum_{\substack{d\mid\mathcal P(z)\cr d\le D}}\Bigl\vert\#\lbrace(m,n)\in\mathcal A_N:\ mn\equiv N\ (d)\rbrace-\frac{|\mathcal A_N|}{\varphi(d)}\Bigr\vert\ \ll\ \frac{N}{L^{A-1}} . \tag{7.1}
 $$
 
 Since the modulus can be as large as $N^{1/2}$, and the summand is a *bilinear*
@@ -633,11 +633,11 @@ obituary.
 |---|---|
 | merged-weight Selberg sieve $(\tilde d_S)$ | requires $R_{\min}\ge1.3346$; even $D=\sqrt{2N/3}$ leaves a factor $1.33$ short |
 | plain Selberg sieve | needs level $2\theta$ (moduli up to $D^2$); at $\theta=1/2$ that is level $1.0$ |
-| per-triple allocation of $\theta$ | best variant gains $0.85\text{%}$ over uniform $\theta=1/2$ while demanding a much stronger $\tau_2$ input |
+| per-triple allocation of $\theta$ | best variant gains $`0.85\%`$ over uniform $\theta=1/2$ while demanding a much stronger $\tau_2$ input |
 | building an $x^{1/5}$-segment distribution theorem from scratch | the Fouvry–Tenenbaum machinery forces $n_j>x^{2/7}=x^{0.2857}$, but our $q_i>x^{0.2}$ lie on the excluded side |
 | swapping the order of the $q_3$-average and the $(q_1,q_2)$-sum | provable bound is $5{,}133\times$ the truth, $66\times$ the budget; the true cancellation comes from 1,117 values of $Q$ |
 | replacing the distribution input by the fundamental lemma | the fundamental lemma is blind to $\Omega_z=3$: it gives $\lvert I_z\rvert F(s)/\varphi(d)$, and we need $P_3\lvert I_z\rvert /\varphi(d)$ — a factor $1/P_3=6.9$ |
-| lower-bound sieve instead of asymptotics | $0.1446571\times1.424858/0.577730=0.356768>0.30$ — hard failure (the lower-bound function $f$ is $42\text{%}$ smaller than $F$, and the budget is only $107\text{%}$) |
+| lower-bound sieve instead of asymptotics | $0.1446571\times1.424858/0.577730=0.356768>0.30$ — hard failure (the lower-bound function $f$ is $`42\%`$ smaller than $F$, and the budget is only $`107\%`$) |
 | circle method | minor arcs are not the obstruction (decay $0.381$, same order as primes), but the major arcs have no Hua-type $L^s$ mechanism |
 | free $z$ re-selection | $T_N$ is tied to $z=N^{1/5}$; changing $z$ changes the sieved object |
 | single-sequence Bombieri–Vinogradov | for fixed $m$ the $n$-range has length $\asymp N/m$, so at the top of the $m$-range ($m\asymp N/z$) the length is $\asymp z$ and BV only reaches moduli $\sqrt z$: always $s=1/2<1$, **independently of $z$** |
