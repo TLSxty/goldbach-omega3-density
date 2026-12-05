@@ -1,149 +1,89 @@
-TEST 01 | h_double
+TEST 01 | tag_raw
 
 $$
-\\#S
+a=b \tag{6.1}
 $$
 
-TEST 02 | h_lvert
+TEST 02 | tag_qquad
 
 $$
-\lvert S\rvert
+a=b \qquad (6.1)
 $$
 
-TEST 03 | h_operatorname
-
-$$
-\operatorname{card}\ S
-$$
-
-TEST 04 | h_entity
-
-$$
-&#92;#S
-$$
-
-TEST 05 | h_entity_hash
-
-$$
-&#35;S
-$$
-
-TEST 06 | h_mathord
-
-$$
-\mathord{\text{#}}S
-$$
-
-TEST 07 | r_cr
+TEST 03 | rows_cr
 
 $$
 \begin{cases}1,&a\cr 2,&b\end{cases}
 $$
 
-TEST 08 | r_quad
-
-$$
-\begin{cases}1,&a\\\\2,&b\end{cases}
-$$
-
-TEST 09 | r_cr_aligned
-
-$$
-\begin{aligned}a&=b\cr c&=d\end{aligned}
-$$
-
-TEST 10 | r_cr_2pt
+TEST 04 | rows_cr_2pt
 
 $$
 \begin{cases}1,&a\cr[2pt] 2,&b\end{cases}
 $$
 
-TEST 11 | s_backslash
+TEST 05 | rows_double
 
 $$
-a\ b
+\\begin{cases}1,&a\\\\2,&b\end{cases}
 $$
 
-TEST 12 | s_mkern
+TEST 06 | hash_double
 
 $$
-a\mkern2mu b
+\\#S
 $$
 
-TEST 13 | s_thinspace
+TEST 07 | brace_double
 
 $$
-a\thinspace b
+\Bigl\\{m\Bigr\\}
 $$
 
-TEST 14 | s_negthin
+TEST 08 | thin_double
 
 $$
-a\negthinspace b
+a\\,b
 $$
 
-TEST 15 | n_lVert
+TEST 09 | norm_double
 
 $$
-\lVert x\rVert
+\\|x\\|
 $$
 
-TEST 16 | n_Vert
+TEST 10 | semi_double
 
 $$
-\Vert x\Vert
+a\\;b
 $$
 
-TEST 17 | n_lvert
+TEST 11 | bang_double
 
 $$
-\lvert x\rvert
+a\\!b
 $$
 
-TEST 18 | p_bare
+TEST 12 | pct_double
 
 $$
-50%
+50\\%
 $$
 
-TEST 19 | p_text
+TEST 13 | aligned_cr
 
 $$
-50\text{ percent}
+\begin{aligned}a&=b\cr c&=d\end{aligned}
 $$
 
-TEST 20 | b_lbrace
+TEST 14 | substack_cr
 
 $$
-\lbrace m\rbrace
+\sum_{\substack{a\cr b}}x
 $$
 
-TEST 21 | b_lbrace_big
+TEST 15 | combined
 
 $$
-\Bigl\lbrace m\Bigr\rbrace
-$$
-
-TEST 22 | b_left_lbrace
-
-$$
-\left\lbrace m\right\rbrace
-$$
-
-TEST 23 | o_question
-
-$$
-\frac{1}{?}
-$$
-
-TEST 24 | o_semicolon_thick
-
-$$
-\mspace{5mu}
-$$
-
-TEST 25 | o_backslash_rows_text
-
-$$
-\text{a\cr b}
+\\#\\{m\in C_N\\}
 $$
