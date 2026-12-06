@@ -96,7 +96,7 @@ are sieved by the same primes with the same local densities — and
 where $`P_3=\lim N_3/|I_z|`$ is computed explicitly in §5. **Note the sign of
 $`\eta`$**: (6.2) writes $`|C_N|=|I_z|V_1(1+\eta)`$ with $`|\eta|\le\eta_0`$, so the
 worst case for the *ratio* is $`\eta=-\eta_0`$ (a small denominator), and the plain
-factor is $`1/(1-\eta_0)=(1-\eta_0)^{-1}`$, **not** $`(1+\eta)/(1-\eta)` — the latter
+factor is $`1/(1-\eta_0)=(1-\eta_0)^{-1}`$, **not** $`(1+\eta)/(1-\eta)`$ — the latter
 is smaller than the true bound whenever $`\eta\lt0`$, so it cannot be used as an
 intermediate step. Numerically
 
@@ -720,7 +720,7 @@ $`|\alpha_m|,|\beta_n|\le\tau_K`$ is trivial, and every pair in $`\mathcal A_N`$
 $`mn\in(N/3,2N/3]`$, which is the region $`\Delta^{u,v}`$ singles out. Taking the
 > **Two hypotheses of Lemma 7.1 that are easy to overlook, and why they hold here.**
 > (i) The lemma requires $`M,N_1\ge e^{(\log X)^\varepsilon}`$ for some fixed
-> $`\varepsilon\gt0`$. In a block, $`m\in[M,2M)`$ and $`n\in[N_1,2N_1)`, and the
+> $`\varepsilon\gt0`$. In a block, $`m\in[M,2M)`$ and $`n\in[N_1,2N_1)`$, and the
 > two sequences are supported on $`m\gt z^2`$ and $`n\ge z`$, so
 > $`M\gt z^2/2`$ and $`N_1\gt z/2`$: the smaller of the two is $`\asymp z=N^{1/5}`$.
 > Since $`\log X\le\log N`$, it suffices to have
@@ -732,8 +732,8 @@ $`mn\in(N/3,2N/3]`$, which is the region $`\Delta^{u,v}`$ singles out. Taking th
 > bookkeeping. The second sum inside $`\Delta_{\alpha,\beta}`$ runs over
 > $`(mn,q)=1`$; for $`d\mid\mathcal P(z)`$ that restriction is *automatic*, because
 > $`p\mid d`$ forces $`p\le z`$ while $`mn`$ is $`z`$-rough. So $`\Delta`$ really is
-> "count minus $`|\mathcal A_N^{(block)}|/\varphi(d)`", and summing the blocks gives
-> "count minus $`|\mathcal A_N|/\varphi(d)`" — which is only a *small* difference
+> "count minus $`|\mathcal A_N^{(block)}|/\varphi(d)`$", and summing the blocks gives
+> "count minus $`|\mathcal A_N|/\varphi(d)`$" — which is only a *small* difference
 > when $`(d,N)=1`$. If $`p\mid N`$ with $`p\le z`$, then $`mn\equiv N\equiv0\pmod p`$
 > has **no** solution ($`p\nmid m`$ because $`I_z`$ is $`p`$-rough, and $`p\nmid n`$
 > because $`n\gt z\ge p`$ is prime), while $`|\mathcal A_N|/\varphi(d)\gt0\`$: the
