@@ -1,3 +1,15 @@
+## 2026-12-06（第十六轮）— `FORMALIZATION.md` 的两处不准确
+
+- **改了什么**：`FORMALIZATION.md` 的 "What is machine-checked" 与 "NOT verified by machine" 两节。
+- **错在哪**：(1) 正文说机器验证了「the 40-line arithmetic inequality」，并只列了**三项**初等引理；
+  实际是 39 条定理，其中也包括 `|fibre W|=ω(W)` 与缺陷恒等式。(2) 「Siegel–Walsz」是拼写错误，
+  应为 **Siegel–Walfisz**（出现两次）。(3) 「数值包围」一行写「`hscale` is an assumption, so the Lean
+  file does not check this number」，容易被读成 Lean 对常数什么都没查；实际上 `p3f52_inflated_le`、
+  `p3f52_le_inflated_ceiling`、`p3f52_le_plain`、`eta0_lt_eps`、`main_bound_concrete` 都在 Lean 里
+  把 `0.1446572 × 1.424858` 推到 `≤ 0.206248`，**唯一由人负责的是「Python 区间 → 这两个有理数」这一步**。
+- **结论是否受影响**：不受影响，是描述不准。
+- **证据在哪**：`Combined.lean` 的 34 条 `#print axioms`；`lean/P3/*.lean` 扫描 `sorry`/`axiom` 全 0。
+
 ## 2026-12-06（第十五轮）— `final/24` 低估了自己的形式化成果
 
 - **改了什么**：`final/24-PROOF-定理与证明.md` §11 的「仍然诚实的保留 (ii)」、§14 的「当前状态」、§13 的可复现性表。

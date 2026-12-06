@@ -108,23 +108,25 @@ and nothing else means success.
 | Input | Where used | Why not formalised |
 |---|---|---|
 | **Fouvry–Tenenbaum, Lemma 4.10** (convolution principle; level `Q ≤ X^{1/2}/(log X)^A`) | §5, hypothesis of `density_bound` | Not in Mathlib. Formalising a 2022 Trans. AMS paper on multiplicative functions in APs is a multi-year project on its own. |
-| **Siegel–Walsz** (`ψ(x;q,a) = x/φ(q) + O(x exp(−c√log x))`, uniform `q ≤ (log x)^A`) | §5 | Not in Mathlib. The standard proof needs the Landau–Page theorem and a zero-free region; Mathlib has neither as of v4.36.0. |
+| **Siegel–Walfisz** (`ψ(x;q,a) = x/φ(q) + O(x exp(−c√log x))`, uniform `q ≤ (log x)^A`) | §5 | Not in Mathlib. The standard proof needs the Landau–Page theorem and a zero-free region; Mathlib has neither as of v4.36.0. |
 | **Brun–Titchmarsh** | §6 | Not in Mathlib. |
 | **Volume asymptotics** `N_k = (N/3L)J_k(1+θ_k)`, `\|θ_k\| ≤ C₁/L = 16/L` | §3, `hP3` | Elementary but long: four-dimensional lattice-point/volume estimates with six tracked error terms (`final/25-补篇A-体积渐近.md` §A.8). Not attempted. |
 | **`Σ_k J_k = 5ω(5)`** as an identity | §3 | The numerical check (`final/27-补篇C-数值包围.md`) is a script, not a proof. The closed form is proved in prose in `final/25-补篇A-体积渐近.md` Lemma A.8 only. (`J₅ = 0` because `𝒟₅` is a null set — this is the analytic shadow of the machine-checked `cardFactors_le_four_of_rough`.) |
-| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206115827491` | §3, `hscale` | Interval arithmetic done in Python (`scripts/h21C1.py`, `final/27-补篇C-数值包围.md`), not in Lean. `hscale` is an *assumption* of `density_bound`, so the Lean file does not check this number. |
+| **The numerical enclosures** `J₃, J₄ ∈ [·,·]`, `P₃F(5/2) ≤ 0.206115827491` | §3, `hscale` | The *interval arithmetic* is Python (`scripts/h20rigor3.py`, `h20rigor4.py`, `h20rigor5_iv.py`, `final/27-补篇C-数值包围.md`), not Lean. What Lean *does* check is the arithmetic **on** the enclosure: `p3f52_inflated_le`, `p3f52_le_inflated_ceiling`, `p3f52_le_plain`, `eta0_lt_eps` and `main_bound_concrete` take `P₃_upper = 0.1446572` and `F52_upper = 1.424858` and derive `≤ 0.206248` inside the proof assistant. The step from the Python interval to those two rationals is human. |
 | **The linear sieve with weights** (Rosser–Iwaniec, `F(5/2) = (4/5)e^γ`) | §6 | Not in Mathlib. `final/26-补篇B-带权线性筛.md` fills the gap in prose. |
 | **Selberg upper-bound strengthening** (§8) | §8 | Not formalised, and depends on a numerical `G(N^{1/4})` that is not enclosed. |
 
 So: **the paper's Theorem is not machine-checked.** What is machine-checked is the
-40-line arithmetic inequality at its centre, plus the elementary counting lemmas that
-are usually waved through with "obviously":
+arithmetic inequality at its centre, plus the elementary counting lemmas that are
+usually waved through with "obviously":
 
 - `Ω(m) ≤ 4` for `z`-rough `m < (z+1)^5` (`P3/Basic.lean`), which is why `J₅ = 0`;
 - `g(p) = 1/(p−1)` for the sieve density, i.e. `κ = 1` and not `2` (`P3/Density.lean`);
-- `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`).
+- `|𝒜_N| ≤ 3N₃`, the fibre bound behind the tripling count (`P3/Triple.lean`);
+- `|fibre W| = ω(W)` exactly, and `3|S| − |⋃_W fibre W| = Σ_W (3 − |fibre W|)`, i.e. the
+  deficit `e(N)` of (3.1) is a sum of local deficits (`P3/Triple.lean`).
 
-None of the three is deep. They are formalised because each is a place where an
+None of them is deep. They are formalised because each is a place where an
 off-by-one would silently change a constant in the final bound. (There are 39 named
 theorems in all: **6** in `P3/Basic.lean` — four roughness lemmas and two bridging
 `Ω_z` to Mathlib's `Ω`; **5** in `P3/Density.lean` — the mod-`p` unit-pair count and its
@@ -149,7 +151,7 @@ Ordered by decreasing tractability.
    is the largest piece that is *merely* laborious.
 2. **The weighted linear sieve.** Months. Rosser–Iwaniec is not in Mathlib in any form;
    `final/26-补篇B-带权线性筛.md` would have to be turned into a development from scratch.
-3. **Siegel–Walsz.** Many months to years. Requires Landau–Page; Mathlib has no
+3. **Siegel–Walfisz.** Many months to years. Requires Landau–Page; Mathlib has no
    zero-free region machinery.
 4. **Fouvry–Tenenbaum Lemma 4.10.** Years. A 2022 research paper; nothing close exists
    in any proof assistant.
