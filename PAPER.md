@@ -757,6 +757,27 @@ dyadic blocks; for a fixed block $`N_1\asymp N/M`$ and the $`n`$-interval is **n
 sub-divided (sub-dividing would put $`s`$ below $`5/2`$; see `final/31-有效化-链条闭合.md` §5). The number
 of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^2)`$.
 
+> **The $`X`$ of a block is not the $`X`$ of the sieve, and the difference costs $`\log 12`$.**
+> Lemma 7.1 bounds $`Q`$ by $`X^{1/2}/(\log X)^A`$ with $`X=MN_1`$ the *product of the two
+> block lengths*, not the mass of $`\mathcal A_N`$. For a block, $`m\in[M,2M)`$ and
+> $`n\in[N_1,2N_1)`$ give $`X\le mn\le 2N/3`$ on the one hand, and $`mn\lt 4X`$ on the
+> other, so
+> ```math
+> \frac{N}{12}\ \lt\ X\ \le\ \frac{2N}{3}
+> ```
+> (the bound is attained: at $`N=10^8`$ the smallest block has $`X/N=0.0839`$). So the
+> smallest level a block supplies is $`(N/12)^{1/2}/(\log N)^A=D/\sqrt{12}`$, not
+> $`D=N^{1/2}/(\log N)^A`$. That is harmless, but it must be said rather than assumed:
+> in the notation of §6.2 it shifts
+> ```math
+> s=\frac{\log D}{\log z}=\frac52-\frac52\thinspace\frac{\log12}{L}-5A\thinspace\frac{\log L}{L},
+> ```
+> and $`\tfrac52\log12/L=O(1/L)`$ is an order *smaller* than the $`5A\log L/L`$ already
+> paid for there, so it enters the same single $`(1+o(1))`$ of (6.1) and is absorbed.
+> Concretely $`F(s)=F(5/2)(1+O(\log L/L))`$, which is the factor §6.2 already charges.
+> The point of writing it down is that a referee looking at $`X=MN_1\asymp N`$ in the
+> line above will otherwise ask whether the two $`X`$'s were confused.
+
 ---
 
 ## 8. Constants, and the numerical evidence
