@@ -221,7 +221,7 @@ $`p\le z`$，而 $`m`$ 是 $`z`$-粗糙的、$`n\gt z`$ 是素数，故 $`p\nmid
 
 ## 5. 分布水平 $`\theta=1/2`$
 
-**引理 5.1（Fouvry–Tenenbaum 卷积原理 = Lemma 4.10）.** 设 $`A,K\gt 0`$，$`\alpha\in\mathcal{CN}^{\ast}`$、$`\beta\in\mathcal{CN}^{\ast}\cap SW(D,K)`$，$`|\alpha_m|\le\tau_K(m)`$、$`|\beta_n|\le\tau_K(n)`$，$`M,N_1\ge e^{(\log X)^\varepsilon}`$，$`Q\le X^{1/2}/(\log X)^A`$。则
+**引理 5.1（Fouvry–Tenenbaum 卷积原理 = Lemma 4.10）.** 设 $`A,K\gt 0`$，$`\alpha\in\mathbb C^{\mathbb N^{\ast}}`$、$`\beta\in\mathbb C^{\mathbb N^{\ast}}\cap SW(D,K)`$，$`|\alpha_m|\le\tau_K(m)`$、$`|\beta_n|\le\tau_K(n)`$，$`M,N_1\ge e^{(\log X)^\varepsilon}`$，$`Q\le X^{1/2}/(\log X)^A`$。则
 ```math
 \sum_{q\le Q,(q,D)=1}\max_{(a,q)=1}\bigl\vert\Delta_{\alpha,\beta}(M,N_1;q,a)\bigr\vert\ll \frac{X}{(\log X)^A},\qquad X:=MN_1,
 ```
@@ -293,6 +293,14 @@ n\in\Bigl(\frac{N}{6M},\ \frac{2N}{3M}\Bigr]\cap(z,\infty),
 
 > **注意 $`Q`$ 的位置.** 引理 5.1 的界 $`X/(\log X)^A`$ **已在内部对 $`\sum_{q\le Q}`$ 求和**，故取出单个 $`d`$ 的界时不能再用 $`N/L^A`$（会丢掉 $`Q`$ 个模数的平均化）；好在 (5.1) 本身就是求和形式，直接可用。
 
+**引理 5.1 / 5.2 的三个附加假设，逐条核对。**
+
+- **(i) $`M,N_1\ge e^{(\log X)^\varepsilon}`$（$`\varepsilon>0`$ 固定）.** 在 $`m`$ 的任何一块上 $`M\ge z^2`$（因 $`m\gt z^2`$），且 $`N_1\gt z`$（$`n\gt z`$）。而 $`z\ge e^{(\log X)^{1/5}}`$ 等价于 $`(\log N)^{4/5}\ge5`$，即 $`N\ge e^{5^{5/4}}=1766`$；又 $`X\asymp N`$，故 $`\varepsilon=1/5`$ 可用（更小的 $`\varepsilon`$ 当然更可以）。
+- **(ii) 为什么 (5.1) 必须带 $`(d,N)=1`$.** 这不是记账细节。$`\Delta_{\alpha,\beta}`$ 的第二个和带 $`(mn,q)=1`$，而对 $`d\mid\mathcal P(z)`$ 这个限制是**自动满足**的：$`p\mid d\Rightarrow p\le z`$，而 $`mn`$ 是 $`z`$-粗糙的。于是 $`\Delta`$ 就是「计数减 $`|\mathcal A_N^{(\text{块})}|/\varphi(d)`$」，各块相加得「计数减 $`|\mathcal A_N|/\varphi(d)`$」，只有当 $`(d,N)=1`$ 时这个差才应当是小的。若 $`p\mid N`$ 且 $`p\le z`$，则 $`mn\equiv N\equiv0\pmod p`$ **无解**（$`m\in I_z`$ 是 $`p`$-粗糙故 $`p\nmid m`$；$`n\gt z\ge p`$ 为素数故 $`p\nmid n`$），而 $`|\mathcal A_N|/\varphi(d)\gt0`$：被求和项就等于整个主项。实测（$`N=10^6`$、$`z=15`$）：$`d=5`$ 真值 $`0`$ 而 $`|\mathcal A_N|/\varphi(5)=5{,}241`$；$`d=15`$（$`5\mid N`$）真值 $`0`$ 而期望 $`2{,}620.5`$。这正是 (5.1) 限定 $`(d,N)=1`$ 的原因，与 $`V_1`$ 排除 $`p\mid N`$ 完全一致。
+- **(iii) 内层的 $`\max_{(a,q)=1}`$.** 它支配我们需要的单个类 $`a=N`$，而 $`N`$ 属于 $`(\mathbb Z/d\mathbb Z)^{\ast}`$ 正是因为 $`(d,N)=1`$。
+
+**引理 7.1 的区间一致性与这里的用法.** 我们在 $`u=N/3`$、$`v=2N/3`$ 处使用 $`\Delta^{u,v}`$，它按定义只对满足 $`u\lt mn\le v`$ 的 $`(m,n)`$ 求和，而 $`\mathcal A_N`$ 中每对都满足。$`(u,v)`$ 的**一致性**是引理条文的一部分（"The bound persists, uniformly for $`1\le u\lt v`$"），没有它就必须把区间放大成完整的二进区间，那时统计的是**全部** $`m\asymp M`$、$`n\asymp N_1`$ 的对，而不是我们的这些对。
+
 ### 5.4 $`\beta\in SW(1,K)`$ 的逐项核验
 
 引理 5.1 要求 $`\beta\in SW(D,K)`$。取 $`D=1`$，即需对**一切** $`d,k\ge1`$、$`(\ell,k)=1`$、
@@ -356,7 +364,7 @@ n\in\Bigl(\frac{N}{6M},\ \frac{2N}{3M}\Bigr]\cap(z,\infty),
 
 > **为什么这一步不能省.** 经典 SW 定理的一致性范围只到 $`k\le(\log N_1)^C`$；而 $`SW(D,K)`$ 的定义要求对**一切** $`k\ge1`$ 成立。大 $`k`$ 情形必须靠 Brun–Titchmarsh 加上 $`\varphi(k)\gg k/\log\log k`$ 补足，两者缺一不可。
 
-> **$`\mathcal{CN}^{\ast}`$ 与 $`\tau_K`$.** $`\alpha_m=1_{\lbrace P^-(m)\gt z,\ \Omega_z(m)=2\rbrace}`$ 是 $`0/1`$ 序列，$`\beta_n=1_{\lbrace n\gt z\ \text{素}\rbrace}`$ 亦然。故 (4.11) 的 $`|\alpha_m|\le\tau_K(m)`$、$`|\beta_n|\le\tau_K(n)`$ 对 $`K=2`$ 平凡成立（$`\tau_2(m)\ge1`$ 恒真），两者都属 $`\mathcal{CN}^{\ast}`$。
+> **$`\mathbb C^{\mathbb N^{\ast}}`$ 与 $`\tau_K`$.** $`\alpha_m=1_{\lbrace P^-(m)\gt z,\ \Omega_z(m)=2\rbrace}`$ 是 $`0/1`$ 序列，$`\beta_n=1_{\lbrace n\gt z\ \text{素}\rbrace}`$ 亦然。故 (4.11) 的 $`|\alpha_m|\le\tau_K(m)`$、$`|\beta_n|\le\tau_K(n)`$ 对 $`K=2`$ 平凡成立（$`\tau_2(m)\ge1`$ 恒真），两者都属 $`\mathbb C^{\mathbb N^{\ast}}`$（FT 1.1 节定义 $`\mathbb N^{\ast}:=\mathbb N\setminus\lbrace0\rbrace`$，故这只是「定义在正整数上的复序列」的记号，不是某个特殊的序列类）。
 
 ### 5.5 筛维数是 1（不是 2）
 

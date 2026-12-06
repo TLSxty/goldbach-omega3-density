@@ -628,7 +628,7 @@ have to be decomposed further, which §7.4 explains we must not do.
 > $`A\gt 0`$, $`K\gt 0`$, $`\varepsilon\gt 0`$. There is $`B=B(A,K,\varepsilon)`$ such that,
 > uniformly for $`D\ge1`$, $`M,N\ge e^{(\log X)^\varepsilon}`$,
 > $`Q\le X^{1/2}/(\log X)^A`$, and all sequences
-> $`\alpha=(\alpha_m)\in CN^{\ast}`$, $`\beta=(\beta_n)\in CN^{\ast}\cap SW(D,K)`$ with
+> $`\alpha=(\alpha_m)\in\mathbb C^{\mathbb N^{\ast}}`$, $`\beta=(\beta_n)\in\mathbb C^{\mathbb N^{\ast}}\cap SW(D,K)`$ with
 > $`|\alpha_m|\le\tau_K(m)`$, $`|\beta_n|\le\tau_K(n)`$,
 > ```math
 > \sum_{\substack{q\le Q\cr(q,D)=1}}\max_{(a,q)=1}\bigl\vert\Delta_{\alpha,\beta}(M,N;q,a)\bigr\vert
@@ -712,6 +712,38 @@ $`\beta_n=1_{\lbrace n\gt z\ \text{prime}\rbrace}`$, $`K=2`$, $`A=10`$, $`X=MN_1
 and $`u=N/3`$, $`v=2N/3`$. Both are $`0/1`$ sequences, so
 $`|\alpha_m|,|\beta_n|\le\tau_K`$ is trivial, and every pair in $`\mathcal A_N`$ has
 $`mn\in(N/3,2N/3]`$, which is the region $`\Delta^{u,v}`$ singles out. Taking the
+> **Two hypotheses of Lemma 7.1 that are easy to overlook, and why they hold here.**
+> (i) The lemma requires $`M,N_1\ge e^{(\log X)^\varepsilon}`$ for some fixed
+> $`\varepsilon\gt0`$; here $`M`$ runs from $`(z+1)^2`$ up to $`2N/3`$ and
+> $`N_1\asymp N/M`$, so the smallest of the two at the top of the $`m`$-range is
+> $`\asymp z=N^{1/5}`$, and $`z\ge e^{(\log X)^{1/5}}`$ holds as soon as
+> $`(\log N)^{4/5}\ge5`$, i.e. for $`N\ge e^{5^{5/4}}=1766`$. So $`\varepsilon=1/5`$
+> is available, and any smaller $`\varepsilon`$ works a fortiori.
+> (ii) Here is why (7.1) carries the condition $`(d,N)=1`$, and it is not
+> bookkeeping. The second sum inside $`\Delta_{\alpha,\beta}`$ runs over
+> $`(mn,q)=1`$; for $`d\mid\mathcal P(z)`$ that restriction is *automatic*, because
+> $`p\mid d`$ forces $`p\le z`$ while $`mn`$ is $`z`$-rough. So $`\Delta`$ really is
+> "count minus $`|\mathcal A_N^{(block)}|/\varphi(d)`", and summing the blocks gives
+> "count minus $`|\mathcal A_N|/\varphi(d)`" — which is only a *small* difference
+> when $`(d,N)=1`$. If $`p\mid N`$ with $`p\le z`$, then $`mn\equiv N\equiv0\pmod p`$
+> has **no** solution ($`p\nmid m`$ because $`I_z`$ is $`p`$-rough, and $`p\nmid n`$
+> because $`n\gt z\ge p`$ is prime), while $`|\mathcal A_N|/\varphi(d)\gt0\`$: the
+> summand equals the *whole main term* for that modulus. Measured at $`N=10^6`$,
+> $`z=15`$: for $`d=5`$ the truth is $`0`$ against $`|\mathcal A_N|/\varphi(5)=5241`$,
+> and for $`d=15`$ it is $`0`$ against $`2620.5`$. That is why the sum in (7.1) is
+> restricted to $`(d,N)=1`$ — matching $`V_1`$, which also excludes $`p\mid N`$.
+> (iii) The $`\max_{(a,q)=1}`$ of the lemma dominates our single class $`a=N`$,
+> available precisely because $`(d,N)=1`$.
+
+> **Why the indicator of a single interval is not circular here.** In the Fibonacci
+> table of dependence at the end of this paper, the interval constraint is listed
+> as a *constraint on the objects*, not as an input to the theorem: $`\Delta^{u,v}`$
+> by definition ranges only over pairs with $`u\lt mn\le v`$, and our pairs satisfy
+> that with $`u=N/3`$, $`v=2N/3`$. The uniformity in $`(u,v)`$ is what lets us take
+> that particular pair of endpoints; without it one would have to enlarge the
+> interval to a full dyadic range, and then the count is over *all* pairs
+> $`m\asymp M`$, $`n\asymp N_1`$, not just ours.
+
 uniformity in $`(u,v)`$ supplied by Lemma 7.1, its conclusion reads
 $`\sum_{d\le D}\bigl\vert\Delta^{u,v}_d\bigr\vert\ll N/L^{A}`$ for each dyadic block,
 and this is exactly the left side of (7.1).
