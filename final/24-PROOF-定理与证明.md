@@ -627,7 +627,7 @@ $`N=10^8`$：$`|I_z|=4{,}957{,}370`$、$`N_3=618{,}183`$、$`V_1=0.263290`$、$`
 **不需要**：GRH、Elliott–Halberstam、Bombieri–Vinogradov、BFI、well-factorable 权、
 Selberg 特征值猜想、$`\tau_3`$ 的分布水平 $`21/41`$、$`x^{2/7}`$ 门槛、任何 $`z\gt N^{2/7}`$ 假设。
 
-**仍然诚实的保留.** (i) 引理 5.2 中 $`A`$ 所依赖的隐含常数 $`C(A,K,\varepsilon)`$ 未显式化——它藏在 Fouvry–Tenenbaum 引理 4.10 的证明内部（引理 3.1 的 $`C_1=16`$ 已显式化，见补篇 A §A.8；基本引理的 $`\eta_0=3.2\times10^{-4}`$ 是显式常数，见引理 9.1）；结论有 $`31.25\%`$ 余量，任何固定的 $`C`$ 只推大 $`N_0`$、不改不等式的真值；(ii) 全部结果为解析证明，**已形式化条件性主定理与四个初等引理（`P3/Basic.lean`、`P3/Density.lean`、`P3/Main.lean`、`P3/Triple.lean`，无 `sorry`），未做完整 Lean 形式化、未同行评议**。
+**仍然诚实的保留.** (i) 引理 5.2 中 $`A`$ 所依赖的隐含常数 $`C(A,K,\varepsilon)`$ 未显式化——它藏在 Fouvry–Tenenbaum 引理 4.10 的证明内部（引理 3.1 的 $`C_1=16`$ 已显式化，见补篇 A §A.8；基本引理的 $`\eta_0=3.2\times10^{-4}`$ 是显式常数，见引理 9.1）；结论有 $`31.25\%`$ 余量，任何固定的 $`C`$ 只推大 $`N_0`$、不改不等式的真值；(ii) 全部结果为解析证明，**已形式化条件性主定理与全部初等部分**（`P3/Basic.lean`、`P3/Density.lean`、`P3/Main.lean`、`P3/Triple.lean` 四个文件共 **39 条定理**，`P3/Combined.lean` 里 34 条 `#print axioms` 全部只列 `propext`、`Classical.choice`、`Quot.sound`，源码无 `sorry`、无 `axiom` 声明；逐一清单见 `FORMALIZATION.md`），未做解析输入的 Lean 形式化、未同行评议**。
 
 > **一处已改正的记账（重要，供审稿者优先核查）.** 本文早期版本把基本引理写成 $`|C_N|=|I_z|V_1(1+O(1/L))`$，**这是错的**：FL 在该层级（$`s=\log X/\log z\to5`$）的误差是 $`e^{-s\log s+O(s)}\to3.2\times10^{-4}`$，不是 $`O(1/L)\approx10^{-7}`$，相差三个数量级。改正后结论不变（$`\S7`$ 的 $`1/(1-2\eta_0)=1+6.4\times10^{-4}`$），但**它同时排除了"改用下界筛"这个看似更稳的替代**：下界给 $`|C_N|\ge|I_z|V_1f(5/2)`$，代入得 $`0.3568\gt 0.30`$，直接失败。详见引理 9.1 后的说明。
 
@@ -657,7 +657,10 @@ Selberg 特征值猜想、$`\tau_3`$ 的分布水平 $`21/41`$、$`x^{2/7}`$ 门
 |---|---|---|
 | $`N_3,T_N,\mathcal A_N,\mathcal A_N^{\ast}`$ 的四重一致（$`N=10^7,10^8`$） | `h16v4.py` | `python h16v4.py 7` / `8` |
 | $`\mathcal B(N)=O(L)`$ 二进块数 | `h17dyadic.py` | `python h17dyadic.py` |
-| $`J_3,J_4`$ 严格区间、$`P_3F(\frac52)`$ | **`h20rigor3.py`** | `python h20rigor3.py`（约 5 分钟） |
+| $`J_3,J_4`$ 严格区间、$`P_3F(\frac52)`$（区间端点极值 + 朴素累加） | **`h20rigor3.py`** | `python h20rigor3.py`（约 5 分钟） |
+| 同上，改 `math.fsum` + 显式浮点误差界 | `h20rigor4.py` | `python h20rigor4.py`（约 20 秒） |
+| 同上，`mpmath.iv` 真区间算术（dps=60） | `h20rigor5_iv.py` | `python h20rigor5_iv.py`（约 40 秒） |
+| 归一化 $`\sum_{k\le n}J_k(n)=n\,\omega(n)`$ 对 $`n=3,4,5`$ 的直接数值核对 | `chk_norm2.py` | `python chk_norm2.py`（约 3 分钟） |
 | Möbius 账本自洽 $`\sum_d\mu(d)A_d=T_N`$ | `h8ledger.py` | `python h8ledger.py 7` |
 | $`\sum\chi_4`$ 型 $`L`$ 函数无关性（本定理不需要） | — | — |
 
@@ -674,7 +677,7 @@ Selberg 特征值猜想、$`\tau_3`$ 的分布水平 $`21/41`$、$`x^{2/7}`$ 门
 
 ## 14. 状态与后续
 
-**当前状态.** 一条无条件的解析证明，结构完整：全部逻辑环节已写出；引理 3.1 的常数已显式化为 $`C_1=16`$（补篇 A §A.8），基本引理的误差已显式化为 $`\eta_0=3.2\times10^{-4}`$（引理 9.1），线性筛带权形式已补齐（补篇 B），数值常数 $`J_3,J_4`$ 由补篇 C 给出严格区间；**条件性主定理与四个初等引理（含三倍计数的纤维界 $`|\mathcal A_N|\le3N_3`$）已在 Lean 4.36.0 + Mathlib 中机器验证，无 `sorry`，公理只有 `propext / Classical.choice / Quot.sound`**。**未做**：解析输入的 Lean 形式化、同行评议、独立复核。
+**当前状态.** 一条无条件的解析证明，结构完整：全部逻辑环节已写出；引理 3.1 的常数已显式化为 $`C_1=16`$（补篇 A §A.8），基本引理的误差已显式化为 $`\eta_0=3.2\times10^{-4}`$（引理 9.1），线性筛带权形式已补齐（补篇 B），数值常数 $`J_3,J_4`$ 由补篇 C 给出严格区间；**条件性主定理与全部初等部分（含三倍计数的纤维界 $`|\mathcal A_N|\le3N_3`$、纤维的精确基数 $`=\omega(W)`$、缺陷恒等式 $`3|S|-|\bigcup_W\mathrm{fibre}\,W|=\sum_W(3-|\mathrm{fibre}\,W|)`$、以及附录 C 的常数算术）已在 Lean 4.36.0 + Mathlib 中机器验证：四个文件共 39 条定理，`P3/Combined.lean` 的 34 条 `#print axioms` 全部只列 `propext / Classical.choice / Quot.sound`，源码无 `sorry` 无 `axiom`**。**未做**：解析输入的 Lean 形式化、同行评议、独立复核。
 
 **若要投稿，剩余工作按优先级：**
 1. **显式化引理 5.2 中 $`A`$ 的隐含常数**：即 Fouvry–Tenenbaum 引理 4.10 证明里的 $`C(A,K,\varepsilon)`$。这不是缺口（见 §11 保留说明），但若审稿人要求一个具体的 $`N_0`$ 就必须做。工作量：需拆开 FT §5–§7 的递推。
