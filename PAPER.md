@@ -428,19 +428,25 @@ one-dimensional: $`\kappa=1`$, $`g(p)=1/(p-1)`$, $`V(z)=V_1(z)`$. It is **not**
 two-dimensional — a genuine two-dimensional sieve would have $`g(p)\approx2/p`$ and
 the constant would be $`(2e^\gamma/s)^2`$, larger by a factor $`1.42`$.
 
-> **A notational debt, paid here.** Strictly, the distribution input of §7.2 gives
-> moduli only up to $`X^{1/2}/(\log X)^A`$, so the sieve level is
-> $`D=X^{1/2}/(\log X)^A`$ rather than $`X^{1/2}`$, and
+> **A notational debt, paid here.** Strictly, the distribution input of §7.2 bounds
+> $`Q`$ by $`X^{1/2}/(\log X)^A`$ where $`X`$ is the *product of the two sequence lengths*
+> in the block, and §7.4 shows that a dyadic block can only guarantee $`X\gt N/12`$.
+> We therefore fix once and for all
 > ```math
-> s=\frac{\log D}{\log z}=\frac52-5A\thinspace\frac{\log L}{L}\lt \frac52 .
-> 
+> D:=\frac{N^{1/2}}{\sqrt{12}\thinspace(\log N)^A},
+> ```
+> which is exactly the level every contributing block supplies. Then
+> ```math
+> s=\frac{\log D}{\log z}=\frac52-\frac52\thinspace\frac{\log12}{L}-5A\thinspace\frac{\log L}{L}\lt \frac52 .
 > ```
 > Since $`F`$ is *decreasing*, $`F(s)\gt F(5/2)`$: quoting $`F(5/2)`$ is legitimate only
 > because $`F(s)=F(5/2)\thinspace(1+O(\log L/L))`$, and that factor is absorbed into the
 > $`(1+o(1))`$ of (6.1) — the same $`o(1)`$ that absorbs the $`O(L)`$ dyadic blocks of
 > §7.4. Everywhere in this paper "$`s=5/2`$" is shorthand for "$`s=5/2-o(1)`$". What
-> must not be done is to treat the two corrections as *separate*: they are not
-> independent, they both live inside one $`(1+o(1))`$.
+> must not be done is to treat the corrections as *separate*: they are not
+> independent, they all live inside one $`(1+o(1))`$. Numerically, at $`L=1000`$ and
+> $`A=10`$ the two correction terms are $`0.0062`$ and $`0.345`$, so the constant
+> $`\sqrt{12}`$ costs under two per cent of what $`A=10`$ already costs.
 
 ### 6.3 The weight, honestly
 
@@ -584,7 +590,7 @@ same inequality.
 
 ### 7.1 What has to be shown
 
-The sieve of §6 needs, for $`D=N^{1/2}/(\log N)^A`$ and *only* for admissible
+The sieve of §6 needs, for the $`D`$ fixed in (6.2) and *only* for admissible
 moduli — those with $`(d,N)=1`$, on which the sieve density $`g(d)=\prod_{p\mid d}g(p)`$
 is non-zero —
 
@@ -765,18 +771,31 @@ of blocks is $`\mathcal B(N)\le3(2L/(5\log2)+2)`$, which is $`O(L)`$, not $`O(L^
 > ```math
 > \frac{N}{12}\ \lt\ X\ \le\ \frac{2N}{3}
 > ```
-> (the bound is attained: at $`N=10^8`$ the smallest block has $`X/N=0.0839`$). So the
-> smallest level a block supplies is $`(N/12)^{1/2}/(\log N)^A=D/\sqrt{12}`$, not
-> $`D=N^{1/2}/(\log N)^A`$. That is harmless, but it must be said rather than assumed:
-> in the notation of §6.2 it shifts
+> (the bound is attained: at $`N=10^8`$ the smallest block has $`X/N=0.0839`$; and it
+> is not an artefact of our decomposition — Fouvry–Tenenbaum note right after their
+> (4.7) that $`\Delta^{u,v}_{\alpha,\beta}`$ *vanishes* when $`u\gt 4X`$, so a block with
+> $`X\le N/12`$ contributes nothing at all, and every block that does contribute
+> satisfies the bound above). So the smallest level a block supplies is
+> $`(N/12)^{1/2}/(\log N)^A`$, not $`N^{1/2}/(\log N)^A`$.
+>
+> **The repair is the $`\sqrt{12}`$ already folded into $`D`$ in §6.2.** With that
+> definition every contributing block supplies the same $`D`$ (for $`X\ge N/12`$,
+> $`X^{1/2}/(\log X)^A\ge (N/12)^{1/2}/(\log N)^A=D`$), so Lemma 7.1 applies uniformly
+> across the decomposition with a single $`Q=D`$. In the notation of §6.2 this costs
 > ```math
-> s=\frac{\log D}{\log z}=\frac52-\frac52\thinspace\frac{\log12}{L}-5A\thinspace\frac{\log L}{L},
+> s=\frac{\log D}{\log z}=\frac52-\frac52\thinspace\frac{\log12}{L}-5A\thinspace\frac{\log L}{L}.
 > ```
-> and $`\tfrac52\log12/L=O(1/L)`$ is an order *smaller* than the $`5A\log L/L`$ already
-> paid for there, so it enters the same single $`(1+o(1))`$ of (6.1) and is absorbed.
-> Concretely $`F(s)=F(5/2)(1+O(\log L/L))`$, which is the factor §6.2 already charges.
-> The point of writing it down is that a referee looking at $`X=MN_1\asymp N`$ in the
-> line above will otherwise ask whether the two $`X`$'s were confused.
+> Both correction terms are $`O(\log L/L)`$; at $`L=1000`$ ($`A=10`$) they are $`0.0062`$ and
+> $`0.345`$, so the new one is under two per cent of the one §6.2 already pays for
+> (and the ratio only improves as $`L`$ grows). It therefore enters the same single
+> $`(1+o(1))`$ of (6.1) and changes nothing:
+> $`F(s)=F(5/2)(1+O(\log L/L))`$, which is the factor §6.2 already charges, and $`F`$ is
+> decreasing, so quoting $`F(5/2)`$ remains the conservative choice.
+>
+> The point of writing this down is that a referee reading $`X=MN_1\asymp N`$ in the
+> line above is entitled to ask which $`X`$ the level is measured against, and the
+> answer — the product of the block lengths, with a constant $`\sqrt{12}`$ lost — should
+> be on the page rather than in a footnote.
 
 ---
 
