@@ -627,7 +627,7 @@ $`N=10^8`$：$`|I_z|=4{,}957{,}370`$、$`N_3=618{,}183`$、$`V_1=0.263290`$、$`
 **不需要**：GRH、Elliott–Halberstam、Bombieri–Vinogradov、BFI、well-factorable 权、
 Selberg 特征值猜想、$`\tau_3`$ 的分布水平 $`21/41`$、$`x^{2/7}`$ 门槛、任何 $`z\gt N^{2/7}`$ 假设。
 
-**仍然诚实的保留.** (i) 引理 5.2 中 $`A`$ 所依赖的隐含常数 $`C(A,K,\varepsilon)`$ 未显式化——它藏在 Fouvry–Tenenbaum 引理 4.10 的证明内部（引理 3.1 的 $`C_1=16`$ 已显式化，见补篇 A §A.8；基本引理的 $`\eta_0=3.2\times10^{-4}`$ 是显式常数，见引理 9.1）；结论有 $`31.25\%`$ 余量，任何固定的 $`C`$ 只推大 $`N_0`$、不改不等式的真值；(ii) 全部结果为解析证明，**已形式化条件性主定理与全部初等部分**（`P3/Basic.lean`、`P3/Density.lean`、`P3/Main.lean`、`P3/Triple.lean` 四个文件共 **39 条定理**，`P3/Combined.lean` 里 34 条 `#print axioms` 全部只列 `propext`、`Classical.choice`、`Quot.sound`，源码无 `sorry`、无 `axiom` 声明；逐一清单见 `FORMALIZATION.md`），未做解析输入的 Lean 形式化、未同行评议**。
+**仍然诚实的保留.** (i) 引理 5.2 中 $`A`$ 所依赖的隐含常数 $`C(A,K,\varepsilon)`$ 未显式化——它藏在 Fouvry–Tenenbaum 引理 4.10 的证明内部（引理 3.1 的 $`C_1=16`$ 已显式化，见补篇 A §A.8；基本引理的 $`\eta_0=3.2\times10^{-4}`$ 是显式常数，见引理 9.1）；结论有 $`31.25\%`$ 余量，任何固定的 $`C`$ 只推大 $`N_0`$、不改不等式的真值。(ii) 全部结果为解析证明：**已形式化条件性主定理与全部初等部分**（`P3/Basic.lean`、`P3/Density.lean`、`P3/Main.lean`、`P3/Triple.lean` 四个文件共 39 条定理，`P3/Combined.lean` 里 34 条 `#print axioms` 全部只列 `propext`、`Classical.choice`、`Quot.sound`，源码无 `sorry`、无 `axiom` 声明；逐条清单见 `FORMALIZATION.md`），**未做**解析输入的 Lean 形式化，**未**同行评议。
 
 > **一处已改正的记账（重要，供审稿者优先核查）.** 本文早期版本把基本引理写成 $`|C_N|=|I_z|V_1(1+O(1/L))`$，**这是错的**：FL 在该层级（$`s=\log X/\log z\to5`$）的误差是 $`e^{-s\log s+O(s)}\to3.2\times10^{-4}`$，不是 $`O(1/L)\approx10^{-7}`$，相差三个数量级。改正后结论不变（$`\S7`$ 的 $`1/(1-2\eta_0)=1+6.4\times10^{-4}`$），但**它同时排除了"改用下界筛"这个看似更稳的替代**：下界给 $`|C_N|\ge|I_z|V_1f(5/2)`$，代入得 $`0.3568\gt 0.30`$，直接失败。详见引理 9.1 后的说明。
 
