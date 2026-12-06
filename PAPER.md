@@ -720,11 +720,14 @@ $`|\alpha_m|,|\beta_n|\le\tau_K`$ is trivial, and every pair in $`\mathcal A_N`$
 $`mn\in(N/3,2N/3]`$, which is the region $`\Delta^{u,v}`$ singles out. Taking the
 > **Two hypotheses of Lemma 7.1 that are easy to overlook, and why they hold here.**
 > (i) The lemma requires $`M,N_1\ge e^{(\log X)^\varepsilon}`$ for some fixed
-> $`\varepsilon\gt0`$; here $`M`$ runs from $`(z+1)^2`$ up to $`2N/3`$ and
-> $`N_1\asymp N/M`$, so the smallest of the two at the top of the $`m`$-range is
-> $`\asymp z=N^{1/5}`$, and $`z\ge e^{(\log X)^{1/5}}`$ holds as soon as
-> $`(\log N)^{4/5}\ge5`$, i.e. for $`N\ge e^{5^{5/4}}=1766`$. So $`\varepsilon=1/5`$
-> is available, and any smaller $`\varepsilon`$ works a fortiori.
+> $`\varepsilon\gt0`$. In a block, $`m\in[M,2M)`$ and $`n\in[N_1,2N_1)`, and the
+> two sequences are supported on $`m\gt z^2`$ and $`n\ge z`$, so
+> $`M\gt z^2/2`$ and $`N_1\gt z/2`$: the smaller of the two is $`\asymp z=N^{1/5}`$.
+> Since $`\log X\le\log N`$, it suffices to have
+> $`\tfrac15\log N-\log2\ge(\log N)^\varepsilon`$, which holds with
+> $`\varepsilon=1/5`$ for $`\log N\ge11.63`$, i.e. $`N\ge1.13\times10^{5}`$; with
+> $`\varepsilon=1/4`$ for $`\log N\ge12.95`$, i.e. $`N\ge4.22\times10^{5}`$. Any
+> constant below the threshold is absorbed in "for all sufficiently large $`N`$".
 > (ii) Here is why (7.1) carries the condition $`(d,N)=1`$, and it is not
 > bookkeeping. The second sum inside $`\Delta_{\alpha,\beta}`$ runs over
 > $`(mn,q)=1`$; for $`d\mid\mathcal P(z)`$ that restriction is *automatic*, because

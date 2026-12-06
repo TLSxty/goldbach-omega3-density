@@ -313,7 +313,7 @@ s=\frac{\log D}{\log z}=\frac52-\frac52\thinspace\frac{\log12}{L}-5A\thinspace\f
 
 **引理 5.1 / 5.2 的三个附加假设，逐条核对。**
 
-- **(i) $`M,N_1\ge e^{(\log X)^\varepsilon}`$（$`\varepsilon>0`$ 固定）.** 在 $`m`$ 的任何一块上 $`M\ge z^2`$（因 $`m\gt z^2`$），且 $`N_1\gt z`$（$`n\gt z`$）。而 $`z\ge e^{(\log X)^{1/5}}`$ 等价于 $`(\log N)^{4/5}\ge5`$，即 $`N\ge e^{5^{5/4}}=1766`$；又 $`X\asymp N`$，故 $`\varepsilon=1/5`$ 可用（更小的 $`\varepsilon`$ 当然更可以）。
+- **(i) $`M,N_1\ge e^{(\log X)^\varepsilon}`$（$`\varepsilon>0`$ 固定）.** 块内 $`m\in[M,2M)`$、$`n\in[N_1,2N_1)`$，而两个序列分别在 $`m\gt z^2`$、$`n\ge z`$ 上有支撑，故 $`M\gt z^2/2`$、$`N_1\gt z/2`$：较小者 $`\asymp z=N^{1/5}`$。又 $`\log X\le\log N`$，只需 $`\tfrac15\log N-\log2\ge(\log N)^\varepsilon`$；$`\varepsilon=1/5`$ 时需 $`\log N\ge11.63`$（$`N\ge1.13\times10^{5}`$），$`\varepsilon=1/4`$ 时需 $`\log N\ge12.95`$（$`N\ge4.22\times10^{5}`$）。低于阈值的常数被「充分大的 $`N`$」吸收。
 - **(ii) 为什么 (5.1) 必须带 $`(d,N)=1`$.** 这不是记账细节。$`\Delta_{\alpha,\beta}`$ 的第二个和带 $`(mn,q)=1`$，而对 $`d\mid\mathcal P(z)`$ 这个限制是**自动满足**的：$`p\mid d\Rightarrow p\le z`$，而 $`mn`$ 是 $`z`$-粗糙的。于是 $`\Delta`$ 就是「计数减 $`|\mathcal A_N^{(\text{块})}|/\varphi(d)`$」，各块相加得「计数减 $`|\mathcal A_N|/\varphi(d)`$」，只有当 $`(d,N)=1`$ 时这个差才应当是小的。若 $`p\mid N`$ 且 $`p\le z`$，则 $`mn\equiv N\equiv0\pmod p`$ **无解**（$`m\in I_z`$ 是 $`p`$-粗糙故 $`p\nmid m`$；$`n\gt z\ge p`$ 为素数故 $`p\nmid n`$），而 $`|\mathcal A_N|/\varphi(d)\gt0`$：被求和项就等于整个主项。实测（$`N=10^6`$、$`z=15`$）：$`d=5`$ 真值 $`0`$ 而 $`|\mathcal A_N|/\varphi(5)=5{,}241`$；$`d=15`$（$`5\mid N`$）真值 $`0`$ 而期望 $`2{,}620.5`$。这正是 (5.1) 限定 $`(d,N)=1`$ 的原因，与 $`V_1`$ 排除 $`p\mid N`$ 完全一致。
 - **(iii) 内层的 $`\max_{(a,q)=1}`$.** 它支配我们需要的单个类 $`a=N`$，而 $`N`$ 属于 $`(\mathbb Z/d\mathbb Z)^{\ast}`$ 正是因为 $`(d,N)=1`$。
 
