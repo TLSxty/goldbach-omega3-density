@@ -3,7 +3,7 @@
 ## 一句话
 
 `T_N ≤ 0.30|C_N|` 的证明已完成，写在 `24-PROOF-定理与证明.md`，**无条件**——只依赖
-已发表的定理（Fouvry–Tenenbaum 引理 4.10、Siegel–Walsz、Brun–Titchmarsh、Rosser–Iwaniec
+已发表的定理（Fouvry–Tenenbaum 引理 4.10、Siegel–Walfisz、Brun–Titchmarsh、Rosser–Iwaniec
 线性筛），不假设 GRH / ELLIOTT–HALBERSTAM / Bombieri–Vinogradov / BFI / Selberg 特征值猜想。
 
 ```math
@@ -90,7 +90,7 @@ $`T_N=\#\lbrace m\in C_N:\Omega(N-m)=3\rbrace`$，$`N_3=\#\lbrace m\in I_z:\Omeg
 - **三倍计数的纤维界** $`|\mathcal A_N|\le 3N_3`$（`card_biUnion_fibre_le`，`P3/Triple.lean`）
 - **主定理的算术内核** `density_bound`：由筛界 + 基本引理 + 体积渐近推出 $`T\le(3/10)C`$
 
-**未形式化**：Fouvry–Tenenbaum 引理 4.10、Siegel–Walsz、Brun–Titchmarsh、
+**未形式化**：Fouvry–Tenenbaum 引理 4.10、Siegel–Walfisz、Brun–Titchmarsh、
 体积渐近的 $`C_1=16`$、线性筛带权形式、Selberg 加强、全部数值包围。
 
 **所以：定理是纸面证明，不是机器验证的定理。** 机器验证的是中间那段算术不等式

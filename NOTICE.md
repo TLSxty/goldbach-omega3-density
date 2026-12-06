@@ -102,7 +102,7 @@ arithmetic progressions (Siegel–Walfisz) and Brun–Titchmarsh.
   DOI [10.1090/tran/8442](https://doi.org/10.1090/tran/8442) (arXiv:2004.04766).
   **Formally published**, so it may be cited by journal. **Lemma 4.10 (the convolution
   principle)** is the one external analytic input: it gives level of distribution `1/2`
-  for convolutions `α ∗ β` with `β` of Siegel–Walsz type, `Q ≤ X^{1/2}/(log X)^A`.
+  for convolutions `α ∗ β` with `β` of Siegel–Walfisz type, `Q ≤ X^{1/2}/(log X)^A`.
   The lemma numbering was checked against arXiv **v4** and is identical to v2; the
   paper's own `x^{2/7}` threshold appears **only** in Lemmas 4.7/4.8/4.9 (which
   additionally require the sifting condition (4.9) `P⁻(n) > e^{(log₂ n)²}`) and does

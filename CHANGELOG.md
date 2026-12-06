@@ -1,3 +1,15 @@
+## 2026-12-06（第十八轮）— 拼写：`Siegel–Walsz` 还剩 5 处
+
+- **改了什么**：`NOTICE.md`、`README.md`、`final/00-STATUS.md`（2 处）、`archive/11-形式化可行性.md`
+  里的 `Siegel–Walsz` → `Siegel–Walfisz`。
+- **错在哪**：第十七轮我只改了 `final/24` 与 `FORMALIZATION.md` 里的两处，没有全仓扫。
+  `Walsz` 是漏掉 `fi` 的拼写错误，在英文读者眼里很显眼——尤其 `NOTICE.md` 和 `README.md`
+  是外部访问者最先读到的两个文件。
+- **刻意保留的 2 处**：`CHANGELOG.md`（本文件，记录这次修正本身）与
+  `archive/28-GAP-H-verdict-superseded.md`（**逐字引用旧稿原文**，改了就不是引用了）。
+- **结论是否受影响**：不受影响。
+- **证据在哪**：全仓 `Select-String -Pattern "Walsz"` 复核，除上述 2 处外为 0。
+
 ## 2026-12-06（第十七轮）— §11 保留段落的加粗标记又出错一次
 
 - **改了什么**：`final/24-PROOF-定理与证明.md` §11「仍然诚实的保留」那一段。

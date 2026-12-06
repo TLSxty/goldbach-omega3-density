@@ -265,7 +265,7 @@ Draft, unpublished, not peer reviewed. Compiled `2026-12-04`.
 | | |
 |---|---|
 | **Machine-checked (Lean 4.36.0 + Mathlib)** | `Ω ≤ 4`; sieve density `g(p) = 1/(p−1)`; the tripling-count fibre bound `\|𝒜_N\| ≤ 3N₃`; `density_bound` — the 40-line arithmetic implication that turns the sieve bound + Fundamental Lemma + volume asymptotics into `T ≤ (3/10)C` |
-| **Paper only** | Fouvry–Tenenbaum Lemma 4.10; Siegel–Walsz; Brun–Titchmarsh; the volume asymptotics `C₁ = 16`; the weighted linear sieve; the Selberg strengthening; every numerical enclosure |
+| **Paper only** | Fouvry–Tenenbaum Lemma 4.10; Siegel–Walfisz; Brun–Titchmarsh; the volume asymptotics `C₁ = 16`; the weighted linear sieve; the Selberg strengthening; every numerical enclosure |
 
 So: **the theorem is proved on paper, not verified by machine.** What the machine
 checks is the place where a stray factor of 3 or a missed `1/(1−2η₀)` would hide.
